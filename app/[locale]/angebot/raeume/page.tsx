@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { getContent } from "@/lib/db";
+import { Media } from "@/components/ui/Media";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
 
@@ -22,6 +24,7 @@ export default async function RaeumePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const content = await getContent();
 
   return (
     <>
@@ -35,7 +38,7 @@ export default async function RaeumePage({
       <section className="section section--tight">
         <div className="container">
           <div className="split split--wide-l">
-            <div className="split__media reveal"><div className="ph ph--sky" /></div>
+            <div className="split__media reveal"><Media src={content["raeume.hauptbild"]?.[0]} color="sky" /></div>
             <div className="reveal d1">
               <span className="eyebrow">Für wen?</span>
               <h2 className="h2 mt-s">Kursleiter, Künstler &amp; Kreative</h2>
@@ -69,9 +72,13 @@ export default async function RaeumePage({
                 <p className="muted mt-s">Sag uns deinen Wunschtermin und wozu du den Raum brauchst, wir prüfen die Verfügbarkeit und melden uns rasch.</p>
                 <div className="btn-row mt-m"><Link href="/kontakt" className="btn btn--coral">Raum anfragen <span className="arr">→</span></Link></div>
                 <div className="masonry mt-m" style={{ columns: 2 }}>
-                  {[["green", "t2"], ["yellow", "t1"], ["teal", "t1"], ["coral", "t2"]].map(([c, t], i) => (
-                    <div className="masonry__item" key={i}><div className={`ph ph--${c} ${t}`} /></div>
-                  ))}
+                  {content["raeume.galerie"]?.length
+                    ? content["raeume.galerie"].map((src) => (
+                        <div className="masonry__item" key={src}><Media src={src} color="teal" /></div>
+                      ))
+                    : [["green", "t2"], ["yellow", "t1"], ["teal", "t1"], ["coral", "t2"]].map(([c, t], i) => (
+                        <div className="masonry__item" key={i}><div className={`ph ph--${c} ${t}`} /></div>
+                      ))}
                 </div>
               </div>
             </div>

@@ -8,9 +8,10 @@ const WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const fmt = (y: number, m: number, d: number) =>
   `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
+const WD_LONG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const pretty = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
-  return `${d}. ${MONTHS[m - 1]} ${y}`;
+  return `${WD_LONG[new Date(y, m - 1, d).getDay()]} ${d}. ${MONTHS[m - 1]} ${y}`;
 };
 
 export function DatePicker({

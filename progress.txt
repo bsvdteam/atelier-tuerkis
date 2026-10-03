@@ -5,6 +5,87 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-10-03] RUNDE 3 · Datum sichtbar, Kalender-Export, Bearbeiten wie Website, Porto, Deploy
+--------------------------------------------------------------------------------
+- Inhaberinnen schrieben Daten in die Titel → Kursseite zeigt Datum/Zeit/Preis direkt unter
+  dem Titel; Termin-Block mit Monatskalender + "In meinem Kalender speichern" (.ics via
+  /api/kalender/[slug], Google-Link pro Termin). Assistent/Editor warnen bei Datum im Titel
+  (titleHasDate/stripTitleDate) mit Ein-Klick-Korrektur.
+- Neu anlegen = Assistent (Kurs: CourseWizard, Werk: ProductWizard). Bearbeiten = Seiten-
+  Editor, der wie die echte Seite aussieht (CourseEditor, InlineProductEditor), Einstellungen
+  sichtbar oben statt "Weitere Einstellungen". Gemeinsame Logik: wizard/course-form.ts,
+  inline/product-form.ts, wizard/ui.tsx.
+- Preise: festes "CHF" vor dem Eingabefeld, gespeichert als "CHF 90" (lib/price.ts withChf).
+- Werke: Portokosten (products.shipping, Migration 0005), Anzeige auf der Produktseite.
+- Bilder: überall dasselbe Titelbild (coverOf: Titelbild sonst erstes Eindrücke-Bild);
+  Detailseiten zeigen das ganze Bild (nicht beschnitten), Admin-Editor identisch.
+- Admin-Kursliste filterbar: Suche, Monat/Zeitraum, Zielgruppe, Sichtbarkeit; Vorschaubild.
+
+OPEN (next): (1) Migration 0005 im Supabase SQL-Editor ausführen (falls noch nicht).
+  (2) Nach Deploy: Datumsangaben aus Kurstiteln entfernen (Skript, siehe Session).
+  (3) Optional: Texte pro Seite über site_content editierbar.
+
+--------------------------------------------------------------------------------
+[2026-10-02] RUNDE 2 · Kurse synchron, Jugendliche/Für alle, Seiten-Editor, Kurs-Assistent
+--------------------------------------------------------------------------------
+- Ursache "nicht synchron": Termine standen bis zu 4x pro Kurs (Kalender, Eckdaten
+  "Termine", Start-Badge, Zeit-Text) und widersprachen sich; Kalender riet Termine aus
+  "Mi 18–20 Uhr"; /angebot zeigte fest einprogrammierte Fantasie-Termine; Startseite
+  fest einprogrammierte Slugs. → Einzige Quelle jetzt: dates + time_start/time_end
+  (lib/course-dates.ts). Alles andere wird daraus abgeleitet. Altdaten werden beim
+  Lesen bereinigt (normalizeCourseRow) und beim nächsten Speichern sauber geschrieben.
+- Zielgruppen: erwachsene | jugendliche | kinder | alle (lib/audiences.ts). "alle"
+  erscheint in jeder Zielgruppen-Liste. Neue Seite /angebot/jugendliche.
+- Einheitliche Kursseite /angebot/kurse/[slug]; alte /angebot/{erwachsene,kinder}/[slug]
+  leiten permanent weiter. Vergangene Kurse verschwinden automatisch von der Website.
+- CourseBrowser (Liste nach Monaten + Kalender) auf /angebot, /erwachsene, /jugendliche,
+  /kinder. /angebot neu: Zielgruppen-Kacheln, Kurse & Termine, Weitere Angebote.
+- Parkplätze: SITE.parking → Footer, Kontakt, Über uns, Kursseite, JSON-LD.
+- Admin: "Seiten & Bilder" (lib/site-content.ts = Liste aller Seiten/Abschnitte/Bildplätze,
+  Tabelle site_content), sofort gespeichert. Kursliste nach Datum (kommend/offen/vergangen)
+  mit "Kopieren". Kurs-Assistent in 8 Schritten (components/admin/wizard/CourseWizard.tsx)
+  mit Vorschau jederzeit, Optionales markiert, Termine nur im Kalender, externe
+  Kursleitung (courses.instructor_external). Admin-Startseite mit Schnellaktionen.
+- InlineCourseEditor + ErwachseneView entfernt.
+
+OPEN (next): (1) MIGRATION 0005 im Supabase SQL-Editor ausführen (enthält 0004) – ohne sie
+  scheitern: Kurs speichern (neue Spalten), Zielgruppen Jugendliche/Für alle, Seiten-Bilder,
+  WhatsApp-Nummern. (2) "Engel aus Pappmaché" hat keine Kalendertage → im Assistenten setzen.
+  (3) Datumsangaben aus Kurstiteln entfernen (z.B. "Kreativwerkstatt 4.11."), zeigt jetzt der Kalender.
+  (4) Optional: Texte der Seiten ebenfalls über site_content editierbar machen.
+  (5) Commit/Deploy.
+
+--------------------------------------------------------------------------------
+[2026-10-02] KUNDEN-FEEDBACK-RUNDE · Website + Admin
+--------------------------------------------------------------------------------
+- Hinweis: progress.txt war seit Phase 4 nicht mehr nachgeführt; dazwischen kamen
+  Supabase-CMS, Admin-Dashboard, Inline-Editor, SEO, Coming-Soon (siehe git log).
+- Coming-Soon komplett entfernt (Seite, Gate in proxy.ts, CSS). Seite ist öffentlich.
+- Footer: schlichter "Login"-Link (→ /admin/login), Öffnungszeiten überall raus
+  (SITE.hours, Footer, Atelier, Kontakt, JSON-LD).
+- E-Mail überall kreativ@atelier-tuerkis.ch (zentral SITE.email).
+- WhatsApp: Personen-Modal (components/whatsapp/*). Kontakte = Team-Mitglieder mit
+  Nummer (neues Feld team_members.whatsapp, Admin → Team). Begrüssung "Hallo <Vorname>, …"
+  automatisch. Ohne Nummern → Fallback SITE.whatsapp direkt.
+- Galerie liest jetzt gallery_images aus Supabase (war hartkodiert!). Atelier "Die Räume"
+  zeigt Galerie-Kategorie "atelier". Farbe im Galerie-Admin entfernt.
+- Titelbilder (image_url) von Kursen/Produkten/Team wurden öffentlich NIE angezeigt →
+  jetzt auf Karten, Kurs-Hero, Shop, Werk-Galerie, Team (components/ui/Media.tsx).
+- Menü neu: Farbkreis → links Hauptpunkte, Klick zeigt rechts Unterseiten (auch mobil).
+- Über uns: Team zentriert als Karten mit Foto/Initialen, Bio in Absätzen.
+- Admin: Vorschau-Button bei Kurs & Produkt (echte Detailseite mit ungespeicherten Daten,
+  CourseDetailView/ArtworkDetailView). Slug = "Web-Adresse", automatisch aus Titel,
+  serverseitig bereinigt + eindeutig (saveRecord). Speichern revalidiert die ganze Seite.
+- Daten-Fix (Service-Role): kaputte Slugs (leer, Leerzeichen, "g") neu aus Titeln,
+  Team-Slugs elena-borlini / marianne-holenstein, verwaiste Kursleitungs-Verweise
+  (sofia-meier, lena-baumann, mara-kunz) entfernt.
+
+OPEN (next): (1) Migration supabase/migrations/0004_team_whatsapp.sql im Supabase-SQL-
+  Editor ausführen (MCP/CLI hatten keinen Access-Token) → erst dann WhatsApp-Nummern im
+  Admin speicherbar + Modal aktiv. (2) Marianne-Nummer im Admin eintragen.
+  (3) Admin-Vorschau mit echtem Login durchklicken. (4) Commit/Deploy.
+
+--------------------------------------------------------------------------------
 [2026-08-14] PHASE 4 — ALLE UNTERSEITEN FAITHFUL + BUG-FIXES
 --------------------------------------------------------------------------------
 - Kunde: Unterseiten müssen 1:1 wie Prototyp aussehen; Bugs fixen.

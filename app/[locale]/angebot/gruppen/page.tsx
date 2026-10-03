@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { getContent } from "@/lib/db";
+import { Media } from "@/components/ui/Media";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
 
@@ -19,6 +21,7 @@ export default async function GruppenPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const content = await getContent();
 
   return (
     <>
@@ -65,7 +68,7 @@ export default async function GruppenPage({
                 <h3 className="h3 mt-s">Erzählt uns von eurem Anlass</h3>
                 <p className="muted mt-s">Gruppengrösse, Wunschtermin und Idee, wir melden uns mit einem passenden Vorschlag und Preis.</p>
                 <div className="btn-row mt-m"><Link href="/kontakt" className="btn btn--coral">Anfrage senden <span className="arr">→</span></Link></div>
-                <div className="split__media" style={{ aspectRatio: "16/9", marginTop: "22px" }}><div className="ph ph--violet" /></div>
+                <div className="split__media" style={{ aspectRatio: "16/9", marginTop: "22px" }}><Media src={content["gruppen.bild"]?.[0]} color="violet" /></div>
               </div>
             </div>
           </div>

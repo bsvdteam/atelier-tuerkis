@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+import { getGalleryImages } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Galerie" };
 
@@ -13,6 +14,7 @@ export default async function GaleriePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const images = await getGalleryImages();
 
   return (
     <>
@@ -25,7 +27,11 @@ export default async function GaleriePage({
 
       <section className="section section--tight">
         <div className="container">
-          <GalleryGrid />
+          {images.length > 0 ? (
+            <GalleryGrid images={images} />
+          ) : (
+            <p className="lead center maxw muted">Bald findest du hier Eindrücke aus dem Atelier.</p>
+          )}
         </div>
       </section>
 

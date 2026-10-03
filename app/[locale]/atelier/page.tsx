@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { getTeam } from "@/lib/db";
+import { getContent, getGalleryImages, getTeam } from "@/lib/db";
+import { Media } from "@/components/ui/Media";
+import { SITE } from "@/lib/site";
+import { buildMailtoUrl } from "@/lib/whatsapp";
+import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
 import { getLocalised } from "@/lib/localise";
 import type { Locale } from "@/types";
 
@@ -33,7 +37,11 @@ export default async function AtelierPage({
   const { locale: raw } = await params;
   setRequestLocale(raw);
   const locale = raw as Locale;
-  const team = await getTeam();
+  const [team, gallery, content] = await Promise.all([getTeam(), getGalleryImages("atelier"), getContent()]);
+  // Räume: eigene Bilder aus "Seiten" – sonst die Galerie-Kategorie "Atelier"
+  const rooms = content["atelier.raeume"]?.length
+    ? content["atelier.raeume"].map((src, i) => ({ id: src + i, src, alt: "" }))
+    : gallery;
 
   return (
     <>
@@ -48,7 +56,7 @@ export default async function AtelierPage({
       <section className="section">
         <div className="container">
           <div className="split">
-            <div className="split__media reveal"><div className="ph ph--teal" /></div>
+            <div className="split__media reveal"><Media src={content["atelier.geschichte"]?.[0]} color="teal" alt="Atelier Türkis" /></div>
             <div className="reveal d1">
               <span className="eyebrow">Unsere Geschichte</span>
               <h2 className="h2 mt-s">Aus Freude entstanden</h2>
@@ -92,9 +100,17 @@ export default async function AtelierPage({
             <Link href="/angebot/raeume" className="btn btn--outline">Räume mieten <span className="arr">→</span></Link>
           </div>
           <div className="masonry reveal">
-            {MASONRY.map((m, i) => (
-              <div className="masonry__item" key={i}><div className={`ph ph--${m.c} ${m.t}`} /></div>
-            ))}
+            {rooms.length > 0
+              ? rooms.map((img) => (
+                  <figure className="masonry__item gallery-photo" key={img.id}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={img.src} alt={img.alt} loading="lazy" />
+                    {img.alt && <figcaption>{img.alt}</figcaption>}
+                  </figure>
+                ))
+              : MASONRY.map((m, i) => (
+                  <div className="masonry__item" key={i}><div className={`ph ph--${m.c} ${m.t}`} /></div>
+                ))}
           </div>
           <div className="grid grid-3 mt-l">
             {["Viel Tageslicht & Platz", "Hochwertiges Material", "Ruhige, freundliche Umgebung"].map((txt, i) => (
@@ -114,17 +130,29 @@ export default async function AtelierPage({
             <h2 className="h2 mt-s">Wer dich begleitet</h2>
             <p className="lead mt-s">Menschen, die ihr Handwerk lieben, und es mit Geduld und Freude weitergeben.</p>
           </div>
-          <div className="grid grid-3 mt-l">
-            {team.map((m, i) => (
-              <article key={m.slug} className={`card team-card reveal${d(i)}`}>
-                <div className="card__media"><div className={`ph ph--${m.color}`} /></div>
-                <div className="card__body">
-                  <span className="role">{getLocalised(m.role, locale)}</span>
-                  <h3>{m.name}</h3>
-                  <p className="card__desc">{getLocalised(m.bio, locale)}</p>
-                </div>
-              </article>
-            ))}
+          <div className="team-grid mt-l">
+            {team.map((m, i) => {
+              const bio = getLocalised(m.bio, locale).split(/\n+/).map((p) => p.trim()).filter(Boolean);
+              return (
+                <article key={m.slug} className={`team-member reveal${d(i)}`}>
+                  <div className={`team-member__photo ph ph--${m.color}`}>
+                    {m.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={m.image} alt={m.name} />
+                    ) : (
+                      <span aria-hidden="true">{m.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("")}</span>
+                    )}
+                  </div>
+                  <span className={`tag tag--${m.color}`}>{getLocalised(m.role, locale)}</span>
+                  <h3 className="team-member__name">{m.name}</h3>
+                  {bio.length > 0 && (
+                    <div className="team-member__bio">
+                      {bio.map((p, j) => <p key={j}>{p}</p>)}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -139,15 +167,15 @@ export default async function AtelierPage({
                 <h2 className="h2 mt-s">Besuch uns im Atelier</h2>
                 <p className="lead mt-s" style={{ maxWidth: "34ch" }}>Komm vorbei oder schreib uns, am liebsten per WhatsApp.</p>
                 <div className="btn-row mt-m">
-                  <a href="https://wa.me/41796561126?text=Hallo%20Elena%2C%20ich%20h%C3%A4tte%20eine%20Frage." target="_blank" rel="noopener noreferrer" className="btn btn--primary">Auf WhatsApp schreiben <span className="arr">→</span></a>
+                  <WhatsAppButton message="ich hätte eine Frage." className="btn btn--primary">Auf WhatsApp schreiben <span className="arr">→</span></WhatsAppButton>
                   <Link href="/kontakt" className="btn btn--ghost">Kontaktseite</Link>
                 </div>
               </div>
               <div className="contact-grid">
-                <div className="contact-card"><span className="label">Adresse</span><p>Wolfensbergstrasse 9<br />9113 Degersheim</p></div>
-                <div className="contact-card"><span className="label">Öffnungszeiten</span><p>Mi–Fr 9–18 Uhr<br />Sa 9–13 Uhr</p></div>
-                <div className="contact-card"><span className="label">Telefon</span><a href="tel:+41796561126">+41 79 656 11 26</a></div>
-                <div className="contact-card"><span className="label">E-Mail</span><a href="mailto:hallo@atelier-tuerkis.ch">hallo@atelier-tuerkis.ch</a></div>
+                <div className="contact-card"><span className="label">Adresse</span><p>{SITE.address.street}<br />{SITE.address.city}</p></div>
+                <div className="contact-card"><span className="label">Parkplätze</span><p>Direkt beim<br />Atelier</p></div>
+                <div className="contact-card"><span className="label">Telefon</span><a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a></div>
+                <div className="contact-card"><span className="label">E-Mail</span><a href={buildMailtoUrl()}>{SITE.email}</a></div>
               </div>
             </div>
           </div>

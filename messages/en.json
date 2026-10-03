@@ -15,7 +15,9 @@
     "faq": "FAQ",
     "contactCta": "Kontakt",
     "openMenu": "Menü öffnen",
-    "closeMenu": "Menü schliessen"
+    "closeMenu": "Menü schliessen",
+    "angebotAlle": "Alle Kurse & Termine",
+    "jugendliche": "Jugendliche"
   },
   "footer": {
     "discover": "Entdecken",
@@ -23,7 +25,8 @@
     "rights": "Alle Rechte vorbehalten.",
     "impressum": "Impressum",
     "datenschutz": "Datenschutz",
-    "agb": "AGB"
+    "agb": "AGB",
+    "login": "Login"
   },
   "common": {
     "anmelden": "Anmelden",
@@ -65,5 +68,10 @@
     "textil": "Textil & Nähen",
     "experimentell": "Experimentell",
     "kinder": "Für Kinder"
+  },
+  "whatsapp": {
+    "title": "Wem möchtest du schreiben?",
+    "lead": "Wähle eine Person, WhatsApp öffnet sich mit einer vorbereiteten Nachricht.",
+    "close": "Schliessen"
   }
 }

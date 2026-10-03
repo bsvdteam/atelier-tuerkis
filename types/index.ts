@@ -17,9 +17,14 @@ export type PlaceholderColor =
   | "pink";
 
 /** Ein Kurs (Erwachsene oder Kinder). */
+export type Audience = "erwachsene" | "jugendliche" | "kinder" | "alle";
+
+/** Kursleitung ausserhalb des Teams. */
+export type ExternalInstructor = { name: string; role?: string; image?: string };
+
 export type Course = {
   slug: string;
-  audience: "erwachsene" | "kinder";
+  audience: Audience;
   title: Localised;
   category: Localised;
   /** Kurzbeschreibung für Karten. */
@@ -36,11 +41,15 @@ export type Course = {
   }[];
   schedule?: Localised; // z.B. "Di 18–20 Uhr"
   dates?: string[]; // konkrete Termine als ISO-Daten ["2026-09-14", ...]
+  timeStart?: string; // "14:00" – gilt für alle Termine
+  timeEnd?: string; // "17:00"
+  external?: ExternalInstructor;
   start?: Localised; // z.B. "14. September"
   availability?: Localised; // z.B. "noch 3 Plätze"
   isNew?: boolean;
   instructor?: string; // Team-Slug (erste Kursleitung, Abwärtskompatibilität)
   instructors?: string[]; // mehrere Kursleitungen (Team-Slugs)
+  image?: string; // Titelbild (URL)
   images?: string[]; // eigene Eindrücke-Bilder (URLs)
   faq?: { q: Localised; a: Localised }[];
   color: PlaceholderColor;
@@ -56,12 +65,14 @@ export type Artwork = {
   /** Filter-Gruppe: werke | produkte | material */
   group: "werke" | "produkte" | "material";
   price: string;
+  shipping?: string; // Portokosten, z.B. "CHF 9"
   teaser: Localised;
   description?: Localised;
   story?: Localised;
   specs?: { label: Localised; value: Localised }[];
   availability?: Localised;
   instructor?: string;
+  image?: string; // Titelbild (URL)
   images?: string[]; // eigene Produktbilder (URLs)
   color: PlaceholderColor;
 };
@@ -72,6 +83,15 @@ export type TeamMember = {
   role: Localised;
   bio: Localised;
   color: PlaceholderColor;
+  image?: string; // Foto (URL)
+};
+
+/** Ein Bild aus der Galerie (im Admin gepflegt). */
+export type GalleryImage = {
+  id: string;
+  src: string;
+  alt: string;
+  category: string;
 };
 
 export type Testimonial = {

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CourseCard } from "@/components/ui/CourseCard";
+import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
 import { Testimonials } from "@/components/home/Testimonials";
 import { TESTIMONIALS } from "@/content";
-import { getCourses } from "@/lib/db";
+import { getContent, getCourses } from "@/lib/db";
+import { Media } from "@/components/ui/Media";
 import { alternatesFor, absoluteUrl } from "@/lib/seo";
-import type { Course, Locale } from "@/types";
+import type { Locale } from "@/types";
 
 export const dynamic = "force-dynamic";
 
@@ -45,11 +47,10 @@ export default async function HomePage({
   setRequestLocale(raw);
   const locale = raw as Locale;
 
-  const adults = await getCourses("erwachsene");
-  const featuredSlugs = ["aquarell-fuer-einsteiger", "handlettering-kalligrafie", "naehen-fuer-einsteiger"];
-  const featured = (featuredSlugs
-    .map((s) => adults.find((c) => c.slug === s))
-    .filter(Boolean) as Course[]).concat(adults).slice(0, 3);
+  // Die nächsten 3 Kurse nach Datum (alle Zielgruppen), Kurse ohne Termin zuletzt
+  const [courses, content] = await Promise.all([getCourses(), getContent()]);
+  const featured = courses.slice(0, 3);
+  const insta = content["home.instagram"] ?? [];
 
   return (
     <>
@@ -166,6 +167,7 @@ export default async function HomePage({
             <Link href="/angebot/erwachsene" className="btn btn--coral">Alle Kurse für Erwachsene <span className="arr">→</span></Link>
           </div>
           <div className="agerow reveal" style={{ marginTop: "36px" }}>
+            <Link href="/angebot/jugendliche" className="agerow__link"><strong>Jugendliche</strong><span>Eigene Projekte, neue Techniken</span></Link>
             <Link href="/angebot/kinder" className="agerow__link"><strong>Kinderkurse</strong><span>Kreativwerkstatt, Ferien &amp; Geburtstage</span></Link>
             <Link href="/angebot/gruppen" className="agerow__link"><strong>Gruppenkurse</strong><span>Firmen, Vereine, Geburtstage</span></Link>
           </div>
@@ -204,7 +206,7 @@ export default async function HomePage({
           </div>
           <div className="insta__grid reveal">
             {["sky", "coral", "green", "yellow", "violet", "orange"].map((c, i) => (
-              <a className="insta__tile" href="https://instagram.com/atelier.tuerkis" target="_blank" rel="noopener noreferrer" key={i} aria-label="Instagram-Beitrag"><div className={`ph ph--${c}`} /></a>
+              <a className="insta__tile" href="https://instagram.com/atelier.tuerkis" target="_blank" rel="noopener noreferrer" key={i} aria-label="Instagram-Beitrag"><Media src={insta[i]} color={c} /></a>
             ))}
           </div>
           <div className="center" style={{ marginTop: "22px" }}>
@@ -239,7 +241,7 @@ export default async function HomePage({
               <h2 className="h2 mt-s">Fragen? Schreib uns.</h2>
               <p className="lead mt-s">Am schnellsten per WhatsApp oder E-Mail. Wir freuen uns auf dich.</p>
               <div className="btn-row mt-m">
-                <a href="https://wa.me/41796561126?text=Hallo%20Elena%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20Kurs.%20K%C3%B6nnt%20ihr%20mir%20mehr%20Infos%20geben%3F" target="_blank" rel="noopener noreferrer" className="btn btn--primary">Auf WhatsApp schreiben <span className="arr">→</span></a>
+                <WhatsAppButton message="ich interessiere mich für einen Kurs. Könnt ihr mir mehr Infos geben?" className="btn btn--primary">Auf WhatsApp schreiben <span className="arr">→</span></WhatsAppButton>
                 <Link href="/kontakt" className="btn btn--ghost">Alle Kontakt-Wege</Link>
               </div>
             </div>

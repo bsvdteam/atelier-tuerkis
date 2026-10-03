@@ -10,7 +10,7 @@ export function Footer() {
   const t = useTranslations();
   const locale = useLocale() as Locale;
   const pathname = usePathname();
-  if (pathname.startsWith("/admin") || pathname.startsWith("/coming-soon")) return null;
+  if (pathname.startsWith("/admin")) return null;
 
   const discover = [
     { href: "/atelier", label: t("nav.ueberUns") },
@@ -63,11 +63,9 @@ export function Footer() {
               <a href="#">
                 {SITE.address.street}, {SITE.address.city}
               </a>
+              <span className="footer__note">🅿️ {SITE.parking}</span>
               <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a>
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-              <p className="muted" style={{ marginTop: "8px" }}>
-                {SITE.hours[locale] ?? SITE.hours.de}
-              </p>
             </div>
           </div>
 
@@ -76,7 +74,8 @@ export function Footer() {
             <span>
               <Link href="/impressum">{t("footer.impressum")}</Link> ·{" "}
               <Link href="/datenschutz">{t("footer.datenschutz")}</Link> ·{" "}
-              <Link href="/agb">{t("footer.agb")}</Link> · <CookieSettingsButton />
+              <Link href="/agb">{t("footer.agb")}</Link> · <CookieSettingsButton /> ·{" "}
+              <Link href="/admin/login" className="footer__login">{t("footer.login")}</Link>
             </span>
           </div>
         </div>

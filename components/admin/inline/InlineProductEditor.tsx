@@ -3,184 +3,163 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { saveRecord } from "@/app/[locale]/admin/actions";
-import { cn } from "@/lib/utils";
 import type { Lookups } from "@/components/admin/ResourceForm";
+import { PreviewFrame } from "./PreviewFrame";
+import { ArtworkDetailView } from "@/components/detail/ArtworkDetailView";
+import { PriceInput, Quick } from "@/components/admin/wizard/ui";
+import { AreaField, GalleryField, ImageField, RowsField, SelectField, TextField } from "./primitives";
 import {
-  TextField, AreaField, ImageField, GalleryField, SelectField, ComboField, RowsField,
-} from "./primitives";
+  AVAILABILITY, draftArtist, draftProduct, GROUPS, initProduct, PRODUCT_COLORS, productRow, SPEC_SUGGEST, type PV,
+} from "./product-form";
+import { cn } from "@/lib/utils";
 
-const COLORS = ["teal", "coral", "yellow", "violet", "green", "sky", "orange", "pink"];
-const SPECS_DEFAULT = [
-  { label: "Technik", value: "" }, { label: "Masse", value: "" }, { label: "Jahr", value: "" },
-];
-const GROUPS = [
-  { value: "werke", label: "Werke (Originale)" },
-  { value: "produkte", label: "Handgemachtes" },
-  { value: "material", label: "Kreativmaterial" },
-];
-
-type Row = { label: string; value: string };
-type V = {
-  title: string; slug: string; group_name: string; category: string;
-  price: string; teaser: string; description: string; story: string;
-  availability: string; instructor_slug: string; color: string;
-  image_url: string; images: string[]; specs: Row[];
-  is_published: boolean; sort_order: number;
-};
-
-function initValues(record: Record<string, unknown> | null): V {
-  const r = record ?? {};
-  const arr = <T,>(x: unknown): T[] => (Array.isArray(x) ? (x as T[]) : []);
-  return {
-    title: (r.title as string) ?? "",
-    slug: (r.slug as string) ?? "",
-    group_name: (r.group_name as string) ?? "werke",
-    category: (r.category as string) ?? "",
-    price: (r.price as string) ?? "",
-    teaser: (r.teaser as string) ?? "",
-    description: (r.description as string) ?? "",
-    story: (r.story as string) ?? "",
-    availability: (r.availability as string) ?? "",
-    instructor_slug: (r.instructor_slug as string) ?? "",
-    color: (r.color as string) ?? "teal",
-    image_url: (r.image_url as string) ?? "",
-    images: arr<string>(r.images),
-    specs: arr<Row>(r.specs).length ? arr<Row>(r.specs) : (record ? [] : SPECS_DEFAULT),
-    is_published: record ? Boolean(r.is_published) : true,
-    sort_order: Number(r.sort_order ?? 0),
-  };
-}
-
-export function InlineProductEditor({
-  record, lookups,
-}: {
-  record: Record<string, unknown> | null;
-  lookups: Lookups;
-}) {
+/** Bestehendes Werk bearbeiten: sieht aus wie die echte Produktseite, alles direkt anklickbar. */
+export function InlineProductEditor({ record, lookups }: { record: Record<string, unknown>; lookups: Lookups }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const [v, setV] = useState<V>(() => initValues(record));
-  const set = <K extends keyof V>(k: K, val: V[K]) => setV((s) => ({ ...s, [k]: val }));
+  const [v, setV] = useState<PV>(() => initProduct(record));
+  const [preview, setPreview] = useState(false);
+  const set = <K extends keyof PV>(k: K, val: PV[K]) => setV((s) => ({ ...s, [k]: val }));
 
-  const submit = () => {
+  const save = () => {
     setError(null);
+    if (!v.title.trim()) { setError("Bitte einen Titel eingeben."); return; }
     start(async () => {
-      const res = await saveRecord("products", (record?.id as string) ?? null, v);
+      const res = await saveRecord("products", record.id as string, productRow(v));
       if (res?.error) setError(res.error);
       else router.push("/admin/products");
     });
   };
 
-  const catOptions = lookups.productCategories.map((c) => ({ value: c, label: c }));
-  const mainImg = v.image_url || v.images[0] || "";
+  const bar = (
+    <div className="ie-savebar">
+      {preview
+        ? <button type="button" className="btn btn--ghost" onClick={() => setPreview(false)}>← Weiter bearbeiten</button>
+        : <button type="button" className="btn btn--ghost" onClick={() => setPreview(true)}>👁 Vorschau</button>}
+      <span className="ie-savebar__spacer" />
+      {!preview && <button type="button" className="btn btn--ghost" onClick={() => router.push("/admin/products")}>Abbrechen</button>}
+      <button type="button" className="btn btn--admin" onClick={save} disabled={pending}>
+        {pending ? "Speichert …" : v.is_published ? "Speichern & veröffentlichen" : "Speichern (Entwurf)"}
+      </button>
+    </div>
+  );
+
+  if (preview) {
+    return (
+      <>
+        <PreviewFrame>
+          <ArtworkDetailView artwork={draftProduct(v)} locale="de" artist={draftArtist(v, lookups)} related={[]} />
+        </PreviewFrame>
+        {error && <div className="admin-error ce-error">{error}</div>}
+        {bar}
+      </>
+    );
+  }
 
   return (
-    <div className="ie-page">
-      <p className="ie-hint">Klicke direkt in die Texte, um sie zu ändern. Bilder per Klick wechseln.</p>
+    <div className="ie-page ce">
+      <div className="ce-settings">
+        <div className="ce-settings__group">
+          <span className="ce-settings__label">Art</span>
+          <div className="wz-quick">
+            {GROUPS.map((g) => (
+              <button type="button" key={g.value} className={cn("wz-pill", v.group_name === g.value && "is-on")} onClick={() => set("group_name", g.value)}>
+                {g.emoji} {g.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <label className="wz-switch">
+          <input type="checkbox" checked={v.is_published} onChange={(e) => set("is_published", e.target.checked)} />
+          <span>Im Shop sichtbar</span>
+        </label>
+        <div className="ce-settings__group">
+          <span className="ce-settings__label">Farbe</span>
+          <div className="wz-colors">
+            {PRODUCT_COLORS.map((c) => (
+              <button type="button" key={c} aria-label={c} className={cn("wz-color wz-color--sm", `ph ph--${c}`, v.color === c && "is-on")} onClick={() => set("color", c)} />
+            ))}
+          </div>
+        </div>
+      </div>
+      <p className="ie-hint">So sieht die Produktseite aus. Klicke direkt in Texte und Bilder, um sie zu ändern.</p>
 
-      <section className="section" style={{ paddingTop: "20px" }}>
+      <section className="section" style={{ paddingTop: 20 }}>
         <div className="container">
-          <p className="crumbs" style={{ marginBottom: "26px" }}>Home · Shop · Vorschau</p>
-
+          <p className="crumbs" style={{ marginBottom: 26 }}>Home · Shop · {v.title || "Neues Werk"}</p>
           <div className="kunst-layout">
-            {/* Bilder */}
             <div>
               <div className="ie-artmain">
-                <ImageField value={mainImg} onChange={(x) => set("image_url", x)} folder="products" color={v.color} />
+                <ImageField value={v.image_url} onChange={(x) => set("image_url", x)} folder="products" color={v.color} />
               </div>
-              <div style={{ marginTop: "12px" }}>
-                <div className="ie-block-label">Weitere Bilder</div>
+              <div style={{ marginTop: 12 }}>
+                <div className="ie-block-label">Weitere Ansichten <em className="ce-opt">optional</em></div>
                 <GalleryField value={v.images} onChange={(x) => set("images", x)} folder="products" />
               </div>
             </div>
 
-            {/* Info */}
             <aside className="artinfo">
               <div className="ie-tagline">
-                <span className={`tag tag--${v.color}`}></span>
-                <ComboField id="pcat" value={v.category} onChange={(x) => set("category", x)}
-                  options={catOptions} className="ie-input--tag" placeholder="Kategorie" />
+                <input className="ie-input ie-input--tag" list="pe-cats" value={v.category} placeholder="Kategorie, z.B. Buchbinden"
+                  onChange={(e) => set("category", e.target.value)} />
+                <datalist id="pe-cats">{lookups.productCategories.map((c) => <option key={c} value={c} />)}</datalist>
               </div>
-              <h1 className="artinfo__title"><TextField value={v.title} onChange={(x) => set("title", x)}
-                className="ie-input--h1" placeholder="Werktitel" /></h1>
+              <h1 className="artinfo__title">
+                <AreaField value={v.title} onChange={(x) => set("title", x.replace(/\n/g, " "))} className="ie-input--h1" placeholder="Titel" />
+              </h1>
               <div className="ie-badge-edit">
                 <span className="spots"><span className="spots__dot" /></span>
-                <TextField value={v.availability} onChange={(x) => set("availability", x)}
-                  placeholder="Verfügbarkeit (z.B. Unikat)" />
+                <TextField value={v.availability} onChange={(x) => set("availability", x)} placeholder="Verfügbarkeit (z.B. Unikat)" />
               </div>
-              <AreaField value={v.teaser} onChange={(x) => set("teaser", x)} className="lead"
-                placeholder="Kurzbeschreibung …" />
+              <Quick options={AVAILABILITY} value={v.availability} onPick={(x) => set("availability", x)} />
+              <AreaField value={v.teaser} onChange={(x) => set("teaser", x)} className="lead" placeholder="Kurzbeschreibung …" />
 
               <div className="artinfo__buy">
                 <div className="ie-price-row">
                   <span className="muted" style={{ fontWeight: 700 }}>Preis</span>
-                  <TextField value={v.price} onChange={(x) => set("price", x)}
-                    className="ie-input--price" placeholder="CHF …" />
+                  <PriceInput inline value={v.price} onChange={(x) => set("price", x)} />
                 </div>
-                <div className="btn btn--coral ie-cta-preview">Interesse? Auf WhatsApp schreiben</div>
+                <div className="pe-ship">
+                  <label className="wz-switch">
+                    <input type="checkbox" checked={v.shipping_on} onChange={(e) => set("shipping_on", e.target.checked)} />
+                    <span>📦 Versand möglich</span>
+                  </label>
+                  {v.shipping_on && (
+                    <span className="pe-ship__price">Porto <PriceInput value={v.shipping} onChange={(x) => set("shipping", x)} placeholder="9" /></span>
+                  )}
+                </div>
+                <div className="btn btn--coral btn--block ie-cta-preview">Interesse? Auf WhatsApp schreiben</div>
               </div>
 
-              <div className="ie-block-label" style={{ marginTop: "20px" }}>Details</div>
-              <RowsField rows={v.specs} onChange={(x) => set("specs", x)} addLabel="Detail-Zeile" />
+              <div className="ie-block-label" style={{ marginTop: 20 }}>Details <em className="ce-opt">optional</em></div>
+              <div className="wz-quick" style={{ marginBottom: 8 }}>
+                {SPEC_SUGGEST.filter((l) => !v.specs.some((s) => s.label === l)).map((l) => (
+                  <button type="button" key={l} className="wz-pill" onClick={() => set("specs", [...v.specs, { label: l, value: "" }])}>＋ {l}</button>
+                ))}
+              </div>
+              <RowsField rows={v.specs} onChange={(x) => set("specs", x)} addLabel="Eigene Zeile" />
 
-              <div className="ie-block-label" style={{ marginTop: "16px" }}>Urheber:in</div>
+              <div className="ie-block-label" style={{ marginTop: 16 }}>Gemacht von <em className="ce-opt">optional</em></div>
               <SelectField options={lookups.team} value={v.instructor_slug} onChange={(x) => set("instructor_slug", x)} />
             </aside>
           </div>
-        </div>
-      </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <div className="frost" style={{ padding: "34px" }}>
-            <div className="split" style={{ alignItems: "start", gap: "40px" }}>
-              <div>
-                <span className="eyebrow">Über das Werk</span>
-                <AreaField value={v.description} onChange={(x) => set("description", x)}
-                  className="muted mt-s" placeholder="Beschreibe das Werk …" />
-              </div>
-              <div>
-                <span className="eyebrow">Die Geschichte dahinter</span>
-                <AreaField value={v.story} onChange={(x) => set("story", x)}
-                  className="muted mt-s" placeholder="Die Geschichte dahinter …" />
-              </div>
+          <div className="frost pe-story">
+            <div>
+              <span className="eyebrow">Über das Werk <em className="ce-opt">optional</em></span>
+              <AreaField value={v.description} onChange={(x) => set("description", x)} placeholder="Material, Technik, Grösse …" />
+            </div>
+            <div>
+              <span className="eyebrow">Die Geschichte dahinter <em className="ce-opt">optional</em></span>
+              <AreaField value={v.story} onChange={(x) => set("story", x)} placeholder="Wie ist es entstanden?" />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="container">
-        <details className="ie-settings" open={!record}>
-          <summary>Weitere Einstellungen</summary>
-          <div className="ie-settings__grid">
-            <label>Slug (URL-Teil)
-              <input className="ie-plain" value={v.slug} onChange={(e) => set("slug", e.target.value)} /></label>
-            <label>Gruppe
-              <select className="ie-plain" value={v.group_name} onChange={(e) => set("group_name", e.target.value)}>
-                {GROUPS.map((g) => <option key={g.value} value={g.value}>{g.label}</option>)}
-              </select></label>
-            <label>Farbe
-              <select className="ie-plain" value={v.color} onChange={(e) => set("color", e.target.value)}>
-                {COLORS.map((c) => <option key={c} value={c}>{c}</option>)}
-              </select></label>
-            <label>Reihenfolge
-              <input className="ie-plain" type="number" value={v.sort_order}
-                onChange={(e) => set("sort_order", Number(e.target.value))} /></label>
-            <label className="ie-check"><input type="checkbox" checked={v.is_published}
-              onChange={(e) => set("is_published", e.target.checked)} /> Sichtbar im Shop</label>
-          </div>
-        </details>
-      </section>
-
-      {error && <div className="admin-error" style={{ margin: "0 auto", maxWidth: "1100px" }}>{error}</div>}
-
-      <div className="ie-savebar">
-        <button type="button" className="btn btn--admin" onClick={submit} disabled={pending}>
-          {pending ? "Speichert …" : "Speichern"}
-        </button>
-        <button type="button" className="btn btn--ghost" onClick={() => router.push("/admin/products")}>Abbrechen</button>
-      </div>
+      {error && <div className="admin-error ce-error">{error}</div>}
+      {bar}
     </div>
   );
 }

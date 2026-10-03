@@ -16,7 +16,12 @@ import { GrainOverlay } from "@/components/experience/GrainOverlay";
 import { SmoothScroll } from "@/components/experience/SmoothScroll";
 import { ScrollFX } from "@/components/experience/ScrollFX";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { WhatsAppProvider } from "@/components/whatsapp/WhatsAppProvider";
 import { BASE_URL, localBusinessLd } from "@/lib/seo";
+import { getWhatsAppContacts } from "@/lib/db";
+
+// Inhalte kommen live aus Supabase (Admin) → immer frisch rendern.
+export const dynamic = "force-dynamic";
 
 const DEFAULT_DESCRIPTION =
   "Kreativkurse und Workshops für Kinder und Erwachsene in Degersheim: Aquarell, Lettering, Nähen, Cyanotypie und mehr. Kleine Gruppen, persönliche Begleitung.";
@@ -62,6 +67,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const contacts = await getWhatsAppContacts();
 
   return (
     <html
@@ -73,17 +79,19 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <JsonLd data={localBusinessLd()} />
         <NextIntlClientProvider>
-          <Intro />
-          <Header />
-          <main>{children}</main>
-          <Footer />
-          <SmoothScroll />
-          <ScrollFX />
-          <RevealObserver />
-          <GrainOverlay />
-          <PaintCursor />
-          <CookieBanner />
-          <Toaster position="top-center" richColors />
+          <WhatsAppProvider contacts={contacts}>
+            <Intro />
+            <Header />
+            <main>{children}</main>
+            <Footer />
+            <SmoothScroll />
+            <ScrollFX />
+            <RevealObserver />
+            <GrainOverlay />
+            <PaintCursor />
+            <CookieBanner />
+            <Toaster position="top-center" richColors />
+          </WhatsAppProvider>
         </NextIntlClientProvider>
       </body>
     </html>

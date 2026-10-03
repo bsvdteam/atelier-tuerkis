@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { RESOURCES, type ResourceKey } from "@/lib/admin/resources";
 import { ResourceForm } from "@/components/admin/ResourceForm";
-import { InlineCourseEditor } from "@/components/admin/inline/InlineCourseEditor";
+import { CourseEditor } from "@/components/admin/inline/CourseEditor";
 import { InlineProductEditor } from "@/components/admin/inline/InlineProductEditor";
 import { getAdminLookups } from "@/lib/db";
 
@@ -29,7 +29,7 @@ export default async function EditRecordPage({
         <h1 className="admin__title">{config.singular} bearbeiten: {String(record[config.titleField] ?? "")}</h1>
       </div>
       {key === "courses" ? (
-        <InlineCourseEditor record={record} lookups={lookups} />
+        <CourseEditor record={record} lookups={lookups} />
       ) : key === "products" ? (
         <InlineProductEditor record={record} lookups={lookups} />
       ) : (

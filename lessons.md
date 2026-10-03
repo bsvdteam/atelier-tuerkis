@@ -48,3 +48,51 @@ Finding:  Next 16 warnt: „middleware file convention is deprecated, use proxy"
           ist aber veraltet.
 Fix:      Datei zu proxy.ts umbenannt (Inhalt unverändert: createMiddleware(routing) + config.matcher).
 Takeaway: In Next 16 heisst die Konvention proxy.ts.
+
+### [2026-10-02] — CMS — Admin-Felder ohne Ausgabe auf der Website
+Context:  Admin erlaubte Titelbilder (image_url) und Galerie-Uploads; Daten lagen korrekt in Supabase.
+Finding:  Öffentliche Seiten haben die Felder nie gelesen (GalleryGrid hartkodiert, toCourse/
+          toArtwork/toTeam ohne image_url). Für die Inhaberinnen sah es aus wie "Speichern geht nicht".
+Fix:      Mapper in lib/mappers.ts inkl. image; GalleryGrid bekommt Bilder aus getGalleryImages().
+Takeaway: Jedes neue Admin-Feld bis zur öffentlichen Ausgabe durchziehen und im Browser prüfen.
+
+### [2026-10-02] — CMS — Freitext-Slugs gehen kaputt
+Context:  Slug war ein freies Pflichtfeld im Admin.
+Finding:  Real eingegeben: "", "Kreativwerkstatt 18.11", "g", Slugs mit Leerzeichen am Ende,
+          alte Slugs nach Umbenennung (stempel-selber-machen = "Engel basteln"). Leerer Slug →
+          Detailseite unerreichbar; Team-Slug mit Leerzeichen bricht Kursleitungs-Verweise.
+Fix:      lib/slug.ts slugify + uniqueSlug() in saveRecord; Editor erzeugt aus Titel.
+          Team-Slug wird nur beim Anlegen erzeugt (Kurse referenzieren ihn).
+Takeaway: Technische Schlüssel nie von Laien frei tippen lassen; serverseitig normalisieren.
+
+### [2026-10-02] — SUPABASE — MCP/CLI ohne Access-Token
+Context:  DDL (neue Spalte) per Supabase-MCP geplant.
+Finding:  MCP antwortet "Unauthorized" (SUPABASE_ACCESS_TOKEN fehlt), CLI ebenso. Der
+          Service-Role-Key kann nur DML, kein DDL.
+Fix:      Migration als Datei anlegen und im SQL-Editor ausführen lassen; Code so bauen,
+          dass er ohne die Spalte weiterläuft. Daten-Fixes per Node-Skript mit Service-Key.
+Takeaway: Vor DDL prüfen, ob ein Token da ist; sonst SQL an den Menschen übergeben.
+
+### [2026-10-02] — KURSE — Eine Information, eine Quelle
+Context:  Kurs-Termine konnten als Kalendertage, Eckdaten-Zeile "Termine", Start-Badge und
+          Zeit-Text ("Mi 18–20 Uhr") gepflegt werden; der Kalender riet zusätzlich Wochentage.
+Finding:  Die Inhaberinnen füllten jeweils andere Felder → Liste, Kalender und Kursseite
+          widersprachen sich ("nicht synchron"). Zusätzlich hartkodierte Termine auf /angebot.
+Fix:      Nur noch dates + time_start/time_end; lib/course-dates.ts leitet alles ab.
+          normalizeCourseRow() räumt Altdaten beim Lesen auf.
+Takeaway: Im CMS jede Information genau EIN Eingabefeld; Anzeigen nur ableiten.
+
+### [2026-10-02] — UI — Reveal-Animation bei nachträglich gemountetem Inhalt
+Context:  Admin-Vorschau rendert die echte Kursseite in einem Overlay.
+Finding:  Elemente mit .reveal blieben unsichtbar: RevealObserver/ScrollFX erfassen nur
+          Elemente beim Laden bzw. Scrollen der Seite.
+Fix:      .admin-preview .reveal { opacity:1 !important; transform:none !important }.
+Takeaway: Öffentliche Komponenten in anderen Kontexten wiederverwenden → Animationen prüfen.
+
+### [2026-10-03] — UX — Wenn Nutzer Felder zweckentfremden, fehlt eine Anzeige
+Context:  Nach der Termin-Umstellung schrieben die Inhaberinnen das Datum in den Kurstitel.
+Finding:  Grund: Auf Karte/Kursseite war das Datum nicht prominent genug sichtbar. Sie haben
+          die fehlende Anzeige selbst "gebaut".
+Fix:      Datum/Zeit/Preis direkt unter dem Titel + Hinweis im Editor mit Ein-Klick-Korrektur.
+Takeaway: Zweckentfremdete Felder sind ein Signal für eine fehlende Darstellung, nicht für
+          falsche Bedienung. Erst die Anzeige reparieren, dann die Daten.

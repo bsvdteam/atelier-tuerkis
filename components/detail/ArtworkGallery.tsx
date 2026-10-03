@@ -3,7 +3,13 @@
 import { useState } from "react";
 import type { PlaceholderColor } from "@/types";
 
-export function ArtworkGallery({ colors, images }: { colors: PlaceholderColor[]; images?: string[] }) {
+export function ArtworkGallery({
+  colors,
+  images,
+}: {
+  colors: PlaceholderColor[];
+  images?: string[];
+}) {
   const [active, setActive] = useState(0);
   const imgs = (images ?? []).filter(Boolean);
   const useImages = imgs.length > 0;
@@ -30,9 +36,21 @@ export function ArtworkGallery({ colors, images }: { colors: PlaceholderColor[];
           >
             {useImages ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={c} alt="" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
+              <img
+                src={c}
+                alt=""
+                style={{
+                  display: "block",
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                }}
+              />
             ) : (
-              <span className={`ph ph--${c}`} style={{ display: "block", width: "100%", height: "100%" }} />
+              <span
+                className={`ph ph--${c}`}
+                style={{ display: "block", width: "100%", height: "100%" }}
+              />
             )}
           </button>
         ))}

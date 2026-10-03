@@ -3,6 +3,9 @@ import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { RESOURCES, type ResourceKey } from "@/lib/admin/resources";
 import { DeleteButton } from "@/components/admin/DeleteButton";
+import { CourseList } from "@/components/admin/CourseList";
+import { toCourse } from "@/lib/mappers";
+import { todayIso } from "@/lib/course-dates";
 
 export default async function ResourceListPage({
   params,
@@ -34,11 +37,16 @@ export default async function ResourceListPage({
       <div className="admin__head">
         <h1 className="admin__title">{config.plural}</h1>
         <Link href={`/admin/${key}/new`} className="btn btn--admin btn--sm">
-          + Neu
+          {key === "courses" ? "+ Neuer Kurs" : "+ Neu"}
         </Link>
       </div>
 
-      {!rows || rows.length === 0 ? (
+      {key === "courses" && rows && rows.length > 0 ? (
+        <CourseList
+          today={todayIso()}
+          items={rows.map((r) => ({ ...toCourse(r), id: r.id as string, published: Boolean(r.is_published), rawTitle: (r.title as string) ?? "" }))}
+        />
+      ) : !rows || rows.length === 0 ? (
         <div className="admin-card">Noch keine Einträge. Leg mit „+ Neu" den ersten an.</div>
       ) : (
         <div className="admin-tablewrap">

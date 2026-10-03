@@ -1,79 +1,30 @@
+import { createClient as createAnonClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
-import type { Artwork, Course, Localised, TeamMember } from "@/types";
-
-/* Mappt deutsche DB-Strings auf die Localised-Struktur der öffentlichen Komponenten. */
-const L = (s: string | null | undefined): Localised => ({ de: s ?? "" });
-const Lo = (s: string | null | undefined): Localised | undefined => (s ? { de: s } : undefined);
-
-type Row = Record<string, any>;
-
-function toCourse(r: Row): Course {
-  return {
-    slug: r.slug,
-    audience: r.audience,
-    title: L(r.title),
-    category: L(r.category),
-    teaser: L(r.teaser),
-    description: L(r.description),
-    takeaway: Lo(r.takeaway),
-    price: r.price ?? "",
-    priceNote: Lo(r.price_note),
-    meta: (r.meta ?? []).map((m: Row) => ({ label: L(m.label), value: L(m.value) })),
-    schedule: Lo(r.schedule),
-    dates: Array.isArray(r.dates) ? r.dates : [],
-    start: Lo(r.start_label),
-    availability: Lo(r.availability),
-    isNew: r.is_new ?? false,
-    instructor: r.instructor_slug ?? undefined,
-    instructors: instructorList(r),
-    images: Array.isArray(r.images) ? r.images.filter(Boolean) : [],
-    faq: (r.faq ?? []).map((f: Row) => ({ q: L(f.q), a: L(f.a) })),
-    color: r.color,
-    ctaTo: r.cta_to ?? "detail",
-  };
-}
-
-/** Liest die Kursleitungs-Slugs, mit Fallback auf das alte Einzelfeld. */
-function instructorList(r: Row): string[] {
-  const many = Array.isArray(r.instructor_slugs) ? r.instructor_slugs.filter(Boolean) : [];
-  if (many.length) return many;
-  return r.instructor_slug ? [r.instructor_slug] : [];
-}
-
-function toArtwork(r: Row): Artwork {
-  return {
-    slug: r.slug,
-    title: L(r.title),
-    category: L(r.category),
-    group: r.group_name,
-    price: r.price ?? "",
-    teaser: L(r.teaser),
-    description: Lo(r.description),
-    story: Lo(r.story),
-    specs: (r.specs ?? []).map((s: Row) => ({ label: L(s.label), value: L(s.value) })),
-    availability: Lo(r.availability),
-    instructor: r.instructor_slug ?? undefined,
-    images: Array.isArray(r.images) ? r.images.filter(Boolean) : [],
-    color: r.color,
-  };
-}
-
-function toTeam(r: Row): TeamMember {
-  return { slug: r.slug, name: r.name, role: L(r.role), bio: L(r.bio), color: r.color };
-}
+import { toWaNumber, type WhatsAppContact } from "@/lib/whatsapp";
+import { toArtwork, toCourse, toTeam, url } from "@/lib/mappers";
+import { isPast, sortByDate, todayIso } from "@/lib/course-dates";
+import type { SiteContent } from "@/lib/site-content";
+import type { Artwork, Audience, Course, GalleryImage, TeamMember } from "@/types";
 
 // ---------------------------------------------------------------- Kurse
-export async function getCourses(audience?: Course["audience"]): Promise<Course[]> {
+/**
+ * Öffentliche Kurse: veröffentlicht, nicht vorbei, nach nächstem Termin sortiert.
+ * Mit Zielgruppe gefiltert erscheinen "Für alle"-Kurse überall mit.
+ */
+export async function getCourses(audience?: Audience, opts: { includePast?: boolean } = {}): Promise<Course[]> {
   const supabase = await createClient();
   let q = supabase.from("courses").select("*").eq("is_published", true).order("sort_order");
-  if (audience) q = q.eq("audience", audience);
+  if (audience && audience !== "alle") q = q.in("audience", [audience, "alle"]);
+  else if (audience === "alle") q = q.eq("audience", "alle");
   const { data } = await q;
-  return (data ?? []).map(toCourse);
+  const today = todayIso();
+  const list = (data ?? []).map(toCourse).filter((c) => opts.includePast || !isPast(c, today));
+  return sortByDate(list, today);
 }
 
-export async function getCourse(audience: Course["audience"], slug: string): Promise<Course | null> {
+export async function getCourseBySlug(slug: string): Promise<Course | null> {
   const supabase = await createClient();
-  const { data } = await supabase.from("courses").select("*").eq("audience", audience).eq("slug", slug).maybeSingle();
+  const { data } = await supabase.from("courses").select("*").eq("slug", slug).maybeSingle();
   return data ? toCourse(data) : null;
 }
 
@@ -114,22 +65,73 @@ export async function getTeamMembers(slugs?: string[]): Promise<TeamMember[]> {
   return list.map((s) => bySlug.get(s)).filter(Boolean) as TeamMember[];
 }
 
+// ---------------------------------------------------------------- Galerie
+export async function getGalleryImages(category?: string): Promise<GalleryImage[]> {
+  const supabase = await createClient();
+  let q = supabase.from("gallery_images").select("*").eq("is_published", true)
+    .order("sort_order").order("created_at", { ascending: false });
+  if (category) q = q.eq("category", category);
+  const { data } = await q;
+  return (data ?? [])
+    .filter((r) => url(r.image_url))
+    .map((r) => ({ id: r.id, src: r.image_url, alt: r.alt ?? "", category: r.category }));
+}
+
+// ---------------------------------------------------------------- Seiten-Bilder
+/** Alle Seiten-Bilder (site_content). Fehlt die Tabelle noch, gibt's einfach keine. */
+export async function getContent(): Promise<SiteContent> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("site_content").select("key, value");
+  if (error) return {};
+  const out: SiteContent = {};
+  for (const r of data ?? []) {
+    const v = Array.isArray(r.value) ? r.value.filter((x): x is string => typeof x === "string" && !!x) : [];
+    if (v.length) out[r.key as string] = v;
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- WhatsApp
+/**
+ * Team-Mitglieder mit hinterlegter WhatsApp-Nummer (für das Personen-Modal).
+ * Läuft ohne Cookies (öffentliche Daten), damit das Layout statisch bleiben kann.
+ */
+export async function getWhatsAppContacts(): Promise<WhatsAppContact[]> {
+  const supabase = createAnonClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    { auth: { persistSession: false } },
+  );
+  const { data } = await supabase.from("team_members").select("*").eq("is_published", true).order("sort_order");
+  return (data ?? [])
+    .map((r) => ({
+      name: r.name as string,
+      role: (r.role as string) ?? "",
+      phone: toWaNumber(r.whatsapp as string | undefined),
+      color: (r.color as string) ?? "teal",
+      image: url(r.image_url),
+    }))
+    .filter((c) => c.phone);
+}
+
 /** Alle im Admin verwendbaren Optionen (Team + bestehende Kategorien). */
 export async function getAdminLookups(): Promise<{
-  team: { value: string; label: string; color: string }[];
+  team: { value: string; label: string; color: string; role: string; image?: string }[];
   courseCategories: string[];
   productCategories: string[];
 }> {
   const supabase = await createClient();
   const [team, courses, products] = await Promise.all([
-    supabase.from("team_members").select("slug, name, color").order("sort_order"),
+    supabase.from("team_members").select("slug, name, color, role, image_url").order("sort_order"),
     supabase.from("courses").select("category"),
     supabase.from("products").select("category"),
   ]);
   const uniq = (rows: { category: string | null }[] | null) =>
     Array.from(new Set((rows ?? []).map((r) => r.category).filter((c): c is string => Boolean(c)))).sort();
   return {
-    team: (team.data ?? []).map((t) => ({ value: t.slug, label: t.name, color: t.color })),
+    team: (team.data ?? []).map((t) => ({
+      value: t.slug, label: t.name, color: t.color, role: t.role ?? "", image: url(t.image_url),
+    })),
     courseCategories: uniq(courses.data),
     productCategories: uniq(products.data),
   };

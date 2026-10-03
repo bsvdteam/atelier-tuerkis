@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { GalleryImage } from "@/types";
 
 const FILTERS = [
   { key: "all", label: "Alle" },
@@ -11,39 +12,32 @@ const FILTERS = [
   { key: "atelier", label: "Atelier" },
 ];
 
-const TILES: { cat: string; ph: string; t: string }[] = [
-  { cat: "kinder", ph: "yellow", t: "t3" }, { cat: "erwachsene", ph: "coral", t: "t1" },
-  { cat: "atelier", ph: "teal", t: "t2" }, { cat: "workshop", ph: "violet", t: "t4" },
-  { cat: "ferien", ph: "green", t: "t2" }, { cat: "kinder", ph: "pink", t: "t3" },
-  { cat: "erwachsene", ph: "sky", t: "t1" }, { cat: "atelier", ph: "orange", t: "t2" },
-  { cat: "workshop", ph: "teal", t: "t3" }, { cat: "kinder", ph: "coral", t: "t1" },
-  { cat: "ferien", ph: "yellow", t: "t4" }, { cat: "erwachsene", ph: "violet", t: "t2" },
-  { cat: "atelier", ph: "green", t: "t1" }, { cat: "workshop", ph: "pink", t: "t3" },
-  { cat: "kinder", ph: "sky", t: "t2" }, { cat: "ferien", ph: "orange", t: "t1" },
-];
-
-export function GalleryGrid() {
+/** Galerie aus dem Admin. Filter erscheinen nur für Kategorien, die Bilder haben. */
+export function GalleryGrid({ images }: { images: GalleryImage[] }) {
   const [filter, setFilter] = useState("all");
+  const present = new Set(images.map((i) => i.category));
+  const filters = FILTERS.filter((f) => f.key === "all" || present.has(f.key));
+  const shown = filter === "all" ? images : images.filter((i) => i.category === filter);
 
   return (
     <>
-      <div className="filters reveal in">
-        {FILTERS.map((f) => (
-          <button key={f.key} className={filter === f.key ? "active" : ""} onClick={() => setFilter(f.key)}>
-            {f.label}
-          </button>
-        ))}
-      </div>
+      {filters.length > 2 && (
+        <div className="filters reveal in">
+          {filters.map((f) => (
+            <button key={f.key} className={filter === f.key ? "active" : ""} onClick={() => setFilter(f.key)}>
+              {f.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="masonry">
-        {TILES.map((tile, i) => (
-          <div
-            key={i}
-            className="masonry__item reveal in"
-            style={{ display: filter === "all" || filter === tile.cat ? "" : "none" }}
-          >
-            <div className={`ph ph--${tile.ph} ${tile.t}`} />
-          </div>
+        {shown.map((img) => (
+          <figure key={img.id} className="masonry__item gallery-photo reveal in">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={img.src} alt={img.alt} loading="lazy" />
+            {img.alt && <figcaption>{img.alt}</figcaption>}
+          </figure>
         ))}
       </div>
     </>

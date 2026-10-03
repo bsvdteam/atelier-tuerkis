@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { ErwachseneView } from "@/components/angebot/ErwachseneView";
+import { CourseBrowser } from "@/components/angebot/CourseBrowser";
+import { todayIso } from "@/lib/course-dates";
 import { getCourses } from "@/lib/db";
 import type { Locale } from "@/types";
 
@@ -30,7 +31,7 @@ export default async function ErwachsenePage({
 
       <section className="section section--tight">
         <div className="container">
-          <ErwachseneView courses={courses} locale={locale} />
+          <CourseBrowser courses={courses} locale={locale} today={todayIso()} />
 
           <div className="frost reveal mt-l" style={{ padding: "24px 28px", display: "flex", flexWrap: "wrap", gap: "14px", alignItems: "center", justifyContent: "space-between" }}>
             <span className="pill-info">

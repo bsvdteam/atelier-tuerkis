@@ -1,17 +1,22 @@
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { RESOURCES, RESOURCE_KEYS } from "@/lib/admin/resources";
+import { toCourse } from "@/lib/mappers";
+import { fmtShort, nextDate, sortByDate, timeLabel, todayIso } from "@/lib/course-dates";
 
 export default async function AdminHome() {
   const supabase = await createClient();
-
-  const counts: Record<string, number> = {};
-  for (const key of RESOURCE_KEYS) {
-    const { count } = await supabase
-      .from(RESOURCES[key].table)
-      .select("*", { count: "exact", head: true });
-    counts[key] = count ?? 0;
-  }
+  const [counts, { data: courseRows }] = await Promise.all([
+    Promise.all(RESOURCE_KEYS.map(async (key) => {
+      const { count } = await supabase.from(RESOURCES[key].table).select("*", { count: "exact", head: true });
+      return [key, count ?? 0] as const;
+    })),
+    supabase.from("courses").select("*"),
+  ]);
+  const today = todayIso();
+  const upcoming = sortByDate((courseRows ?? []).map((r) => ({ ...toCourse(r), id: r.id as string, published: r.is_published as boolean })), today)
+    .filter((c) => nextDate(c, today))
+    .slice(0, 4);
 
   return (
     <>
@@ -19,15 +24,40 @@ export default async function AdminHome() {
         <h1 className="admin__title">Willkommen im Atelier-Admin 🎨</h1>
       </div>
 
-      <p style={{ color: "var(--ink-soft)", marginBottom: "22px" }}>
-        Hier verwaltet ihr Kurse, Shop-Produkte, Galerie-Bilder und das Team. Klickt einen Bereich
-        an, um Einträge zu bearbeiten, hinzuzufügen oder auszublenden.
-      </p>
+      <div className="admin-actions">
+        <Link href="/admin/courses/new" className="admin-action admin-action--main">
+          <span>＋</span><strong>Neuen Kurs anlegen</strong><small>Schritt für Schritt, mit Vorschau</small>
+        </Link>
+        <Link href="/admin/seiten" className="admin-action">
+          <span>🖼️</span><strong>Bilder auf den Seiten</strong><small>Über uns, Räume, Startseite …</small>
+        </Link>
+        <a href="/" target="_blank" rel="noopener noreferrer" className="admin-action">
+          <span>↗</span><strong>Website ansehen</strong><small>in neuem Tab</small>
+        </a>
+      </div>
 
+      <h2 className="acourses__h" style={{ marginTop: 30 }}>Die nächsten Kurse</h2>
+      {upcoming.length ? (
+        <ul className="admin-next">
+          {upcoming.map((c) => (
+            <li key={c.id}>
+              <Link href={`/admin/courses/${c.id}`}>
+                <strong>{fmtShort(nextDate(c, today)!)}</strong>
+                <span>{c.title.de}</span>
+                <small>{timeLabel(c)}{!c.published && " · versteckt"}</small>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="admin-card">Keine kommenden Termine.</p>
+      )}
+
+      <h2 className="acourses__h" style={{ marginTop: 30 }}>Bereiche</h2>
       <div className="admin-stats">
-        {RESOURCE_KEYS.map((key) => (
+        {counts.map(([key, n]) => (
           <Link key={key} href={`/admin/${key}`} className="admin-stat">
-            <div className="admin-stat__num">{counts[key]}</div>
+            <div className="admin-stat__num">{n}</div>
             <div className="admin-stat__label">{RESOURCES[key].plural}</div>
           </Link>
         ))}

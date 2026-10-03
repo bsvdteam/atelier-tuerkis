@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getCourses } from "@/lib/db";
-import { getLocalised } from "@/lib/localise";
+import { CourseBrowser } from "@/components/angebot/CourseBrowser";
+import { todayIso } from "@/lib/course-dates";
 import type { Locale } from "@/types";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Kinderangebote" };
 
-const EMOJI = ["🖌️", "✂️", "🌈", "🏖️", "🎂", "🖐️", "🎨", "✨"];
 const d = (i: number) => (i % 3 === 1 ? " d1" : i % 3 === 2 ? " d2" : "");
 
 export default async function KinderPage({
@@ -37,27 +37,7 @@ export default async function KinderPage({
 
       <section className="section section--tight">
         <div className="container">
-          <div className="grid grid-3">
-            {courses.map((c, i) => {
-              const href = c.ctaTo === "kontakt" ? "/kontakt" : `/angebot/kinder/${c.slug}`;
-              return (
-                <article key={c.slug} className={`card kids-card reveal${d(i)}`}>
-                  <div className="kids-card__top" style={{ background: `var(--${c.color})` }}>
-                    <span className="kids-card__emoji wiggle">{EMOJI[i % EMOJI.length]}</span><br />
-                    <span className="kids-card__age">{getLocalised(c.category, locale)}</span>
-                  </div>
-                  <div className="card__body">
-                    <h3 className="card__title">{getLocalised(c.title, locale)}</h3>
-                    <p className="card__desc">{getLocalised(c.teaser, locale)}</p>
-                    <div className="card__foot">
-                      <span className="card__price">{c.price}</span>
-                      <Link className="btn btn--coral btn--sm" href={href}>{c.ctaTo === "kontakt" ? "Anfragen" : "Los!"}</Link>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <CourseBrowser courses={courses} locale={locale} today={todayIso()} />
         </div>
       </section>
 

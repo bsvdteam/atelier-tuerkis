@@ -5,6 +5,7 @@ import { logout } from "@/app/[locale]/admin/actions";
 
 const LINKS = [
   { href: "/admin", label: "Übersicht", exact: true },
+  { href: "/admin/seiten", label: "Seiten & Bilder" },
   { href: "/admin/courses", label: "Kurse" },
   { href: "/admin/products", label: "Shop" },
   { href: "/admin/gallery", label: "Galerie" },

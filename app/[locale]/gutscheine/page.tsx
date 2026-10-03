@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { getContent } from "@/lib/db";
+import { Media } from "@/components/ui/Media";
 import { Link } from "@/i18n/navigation";
 
 export const metadata: Metadata = { title: "Gutscheine" };
@@ -17,6 +19,7 @@ export default async function GutscheinePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const content = await getContent();
 
   return (
     <>
@@ -60,7 +63,9 @@ export default async function GutscheinePage({
                 <div className="btn-row mt-m"><Link href="/kontakt" className="btn btn--coral btn--lg">Gutschein bestellen <span className="arr">→</span></Link></div>
               </div>
               <div className="split__media" style={{ aspectRatio: "4/3" }}>
-                <div className="ph ph--coral" style={{ position: "relative" }}><span className="ph-label">🎁 Gutschein</span></div>
+                {content["gutscheine.bild"]?.[0]
+                  ? <Media src={content["gutscheine.bild"][0]} color="coral" alt="Gutschein vom Atelier Türkis" />
+                  : <div className="ph ph--coral" style={{ position: "relative" }}><span className="ph-label">🎁 Gutschein</span></div>}
               </div>
             </div>
           </div>

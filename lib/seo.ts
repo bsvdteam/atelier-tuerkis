@@ -1,3 +1,4 @@
+import { AUDIENCES } from "@/lib/audiences";
 import { SITE } from "./site";
 import type { Artwork, Course, FaqItem, Locale } from "@/types";
 import { getLocalised } from "./localise";
@@ -64,10 +65,7 @@ export function localBusinessLd() {
     areaServed: "Degersheim, Toggenburg, St. Gallen",
     priceRange: "CHF",
     sameAs: [SITE.instagram.url],
-    openingHoursSpecification: [
-      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "13:00" },
-    ],
+    amenityFeature: [{ "@type": "LocationFeatureSpecification", name: "Parkplätze", value: true }],
   };
 }
 
@@ -89,14 +87,14 @@ export function courseLd(course: Course, locale: Locale, path: string) {
             priceCurrency: "CHF",
             url,
             availability: "https://schema.org/InStock",
-            category: course.audience === "kinder" ? "Kinderkurs" : "Erwachsenenkurs",
+            category: `Kurs · ${AUDIENCES[course.audience].label}`,
           },
         }
       : {}),
-    hasCourseInstance: {
+    hasCourseInstance: (course.dates?.length ? course.dates : [undefined]).map((d) => ({
       "@type": "CourseInstance",
       courseMode: "onsite",
-      ...(course.dates && course.dates.length ? { startDate: course.dates[0] } : {}),
+      ...(d ? { startDate: course.timeStart ? `${d}T${course.timeStart}` : d } : {}),
       location: {
         "@type": "Place",
         name: SITE.name,
@@ -108,7 +106,7 @@ export function courseLd(course: Course, locale: Locale, path: string) {
           addressCountry: "CH",
         },
       },
-    },
+    })),
   };
 }
 

@@ -12,7 +12,7 @@ type Values = Record<string, unknown>;
 type Opt = { value: string; label: string; color?: string };
 
 export type Lookups = {
-  team: Opt[];
+  team: (Opt & { role?: string; image?: string })[];
   courseCategories: string[];
   productCategories: string[];
 };
@@ -69,7 +69,7 @@ export function ResourceForm({
     });
   };
 
-  const required = (name: string) => ["title", "slug", "name"].includes(name);
+  const required = (name: string) => ["title", "name"].includes(name);
 
   // Felder nach Abschnitt gruppieren (Reihenfolge nach erstem Auftreten).
   const sections: { title: string; fields: Field[] }[] = [];

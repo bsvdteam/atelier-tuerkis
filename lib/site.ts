@@ -12,13 +12,10 @@ export const SITE = {
     street: "Wolfensbergstrasse 9",
     city: "9113 Degersheim",
   },
+  parking: "Parkplätze direkt beim Atelier",
   phone: "+41 79 656 11 26",
   whatsapp: "41796561126", // nur Ziffern, für wa.me
-  email: "hallo@atelier-tuerkis.ch",
-  hours: {
-    de: "Mi–Fr 9–18 Uhr · Sa 9–13 Uhr",
-    en: "Wed–Fri 9am–6pm · Sat 9am–1pm",
-  },
+  email: "kreativ@atelier-tuerkis.ch",
   instagram: {
     handle: "@atelier.tuerkis",
     url: "https://instagram.com/atelier.tuerkis",

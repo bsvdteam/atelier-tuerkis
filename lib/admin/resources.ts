@@ -81,7 +81,7 @@ export const RESOURCES = {
     fields: [
       // — Kopf —
       { name: "title", label: "Titel", type: "text", section: "Kopf" },
-      { name: "slug", label: "Slug (URL-Teil, z.B. aquarell-fuer-einsteiger)", type: "text", section: "Kopf" },
+      { name: "slug", label: "Web-Adresse (leer lassen = automatisch aus dem Titel)", type: "text", section: "Kopf" },
       { name: "audience", label: "Zielgruppe", type: "select", section: "Kopf", options: [
         { value: "erwachsene", label: "Erwachsene" },
         { value: "kinder", label: "Kinder" },
@@ -135,7 +135,7 @@ export const RESOURCES = {
     fields: [
       // — Kopf —
       { name: "title", label: "Titel", type: "text", section: "Kopf" },
-      { name: "slug", label: "Slug (URL-Teil)", type: "text", section: "Kopf" },
+      { name: "slug", label: "Web-Adresse (leer lassen = automatisch aus dem Titel)", type: "text", section: "Kopf" },
       { name: "group_name", label: "Gruppe", type: "select", section: "Kopf", options: [
         { value: "werke", label: "Werke (Originale)" },
         { value: "produkte", label: "Handgemachtes" },
@@ -189,7 +189,6 @@ export const RESOURCES = {
         { value: "workshop", label: "Workshops" },
         { value: "atelier", label: "Atelier" },
       ] },
-      { name: "color", label: "Farbe (Fallback)", type: "select", section: "Bild", options: COLORS },
       { name: "is_published", label: "Sichtbar in der Galerie", type: "boolean", section: "Sichtbarkeit", default: true },
       { name: "sort_order", label: "Reihenfolge", type: "number", section: "Sichtbarkeit", default: 0 },
     ],
@@ -207,9 +206,10 @@ export const RESOURCES = {
     ],
     fields: [
       { name: "name", label: "Name", type: "text", section: "Person" },
-      { name: "slug", label: "Slug (z.B. lena-baumann)", type: "text", section: "Person" },
       { name: "role", label: "Rolle (z.B. Leitung · Malerei)", type: "text", section: "Person" },
-      { name: "bio", label: "Kurzbeschreibung", type: "textarea", section: "Person" },
+      { name: "whatsapp", label: "WhatsApp-Nummer (z.B. 079 123 45 67)", type: "text", section: "Person",
+        help: "Erscheint im WhatsApp-Fenster der Website zur Auswahl. Leer lassen, wenn diese Person keine Anfragen bekommen soll." },
+      { name: "bio", label: "Über mich (Absätze mit Leerzeile trennen)", type: "textarea", section: "Person" },
       { name: "color", label: "Farbe", type: "select", section: "Person", options: COLORS },
       { name: "image_url", label: "Foto", type: "image", section: "Person" },
       { name: "is_published", label: "Sichtbar auf der Über-uns-Seite", type: "boolean", section: "Sichtbarkeit", default: true },

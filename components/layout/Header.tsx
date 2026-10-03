@@ -1,8 +1,10 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { SITE } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 type Group = { key: string; label: string; href: string; sub: { href: string; label: string }[] };
 
@@ -61,7 +63,9 @@ export function Header() {
       label: t("angebot"),
       href: "/angebot",
       sub: [
+        { href: "/angebot", label: t("angebotAlle") },
         { href: "/angebot/erwachsene", label: t("erwachsene") },
+        { href: "/angebot/jugendliche", label: t("jugendliche") },
         { href: "/angebot/kinder", label: t("kinder") },
         { href: "/angebot/gruppen", label: t("gruppen") },
         { href: "/angebot/raeume", label: t("raeume") },
@@ -69,6 +73,8 @@ export function Header() {
       ],
     },
   ];
+
+  const active = groups.find((g) => g.key === activeGroup);
 
   const openMenu = () => {
     const b = burgerRef.current;
@@ -86,7 +92,7 @@ export function Header() {
     if (next !== locale) router.replace(pathname, { locale: next });
   };
 
-  if (pathname.startsWith("/admin") || pathname.startsWith("/coming-soon")) return null;
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <>
@@ -160,30 +166,51 @@ export function Header() {
           </button>
         </div>
 
-        {groups.map((g) => (
-          <Fragment key={g.key}>
+        <div className="mmenu__body">
+          <nav className="mmenu__main" aria-label="Hauptnavigation">
+            {groups.map((g, i) => (
+              <button
+                key={g.key}
+                type="button"
+                className={cn("mmenu__item", activeGroup === g.key && "is-active")}
+                style={{ "--i": i } as React.CSSProperties}
+                aria-expanded={activeGroup === g.key}
+                aria-controls="mmenu-sub"
+                onClick={() => setActiveGroup(g.key)}
+              >
+                {g.label}
+                <span className="mmenu__chev" aria-hidden="true">→</span>
+              </button>
+            ))}
             <Link
-              href={g.href}
-              className={activeGroup === g.key ? "is-active" : ""}
-              onMouseEnter={() => setActiveGroup(g.key)}
-              onFocus={() => setActiveGroup(g.key)}
+              href="/shop"
+              className="mmenu__item"
+              style={{ "--i": groups.length } as React.CSSProperties}
               onClick={() => setOpen(false)}
             >
-              {g.label}
+              {t("shop")}
             </Link>
-            <div className={`sub${open && activeGroup === g.key ? " show" : ""}`}>
-              {g.sub.map((s) => (
-                <Link key={s.href} href={s.href} onClick={() => setOpen(false)}>
-                  {s.label}
-                </Link>
-              ))}
-            </div>
-          </Fragment>
-        ))}
+          </nav>
 
-        <Link href="/shop" onClick={() => setOpen(false)} onMouseEnter={() => setActiveGroup(null)}>
-          {t("shop")}
-        </Link>
+          <div className="mmenu__subs" id="mmenu-sub" aria-live="polite">
+            {active ? (
+              <div key={active.key} className="mmenu__sublist">
+                <span className="mmenu__eyebrow">{active.label}</span>
+                {active.sub.map((s) => (
+                  <Link key={s.href} href={s.href} onClick={() => setOpen(false)}>
+                    {s.label}
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="mmenu__hint">
+                <span className="mmenu__eyebrow">Atelier Türkis</span>
+                <p>{SITE.address.street}<br />{SITE.address.city}</p>
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </>
   );
