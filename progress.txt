@@ -21,9 +21,15 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
   Detailseiten zeigen das ganze Bild (nicht beschnitten), Admin-Editor identisch.
 - Admin-Kursliste filterbar: Suche, Monat/Zeitraum, Zielgruppe, Sichtbarkeit; Vorschaubild.
 
-OPEN (next): (1) Migration 0005 im Supabase SQL-Editor ausführen (falls noch nicht).
-  (2) Nach Deploy: Datumsangaben aus Kurstiteln entfernen (Skript, siehe Session).
-  (3) Optional: Texte pro Seite über site_content editierbar.
+UPDATE 2026-10-03: Migrationen 0005 + 0006 über Management-API ausgeführt (neuer Access
+  Token in ~/.zshrc, der alte war ungültig) und geprüft. Deploy via Push auf main → Vercel,
+  atelier-tuerkis.ch ist LIVE (Coming-Soon weg). Datumsangaben aus allen Kurstiteln entfernt
+  (Backup im Session-Scratchpad), "Engel aus Pappmaché" bekam Kalendertage 17./24.11.
+
+OPEN (next): (1) Marianne: WhatsApp-Nummer im Admin (Team) eintragen, Tippfehler in Bio.
+  (2) Supabase Dashboard: Auth → "Leaked password protection" einschalten (Advisor-Hinweis).
+  (3) Optional: Texte pro Seite über site_content editierbar machen.
+  (4) Der Supabase-MCP in Claude liest den neuen Token erst nach Neustart von Claude Code.
 
 --------------------------------------------------------------------------------
 [2026-10-02] RUNDE 2 · Kurse synchron, Jugendliche/Für alle, Seiten-Editor, Kurs-Assistent

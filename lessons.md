@@ -96,3 +96,12 @@ Finding:  Grund: Auf Karte/Kursseite war das Datum nicht prominent genug sichtba
 Fix:      Datum/Zeit/Preis direkt unter dem Titel + Hinweis im Editor mit Ein-Klick-Korrektur.
 Takeaway: Zweckentfremdete Felder sind ein Signal für eine fehlende Darstellung, nicht für
           falsche Bedienung. Erst die Anzeige reparieren, dann die Daten.
+
+### [2026-10-03] — SUPABASE — Ungültiger Access Token sieht aus wie "kein Zugriff"
+Context:  SUPABASE_ACCESS_TOKEN stand in ~/.zshrc, MCP und CLI meldeten trotzdem "Unauthorized".
+Finding:  Der Token war abgelaufen/widerrufen. Ausserdem erben Tool-Shells die .zshrc nicht
+          (nicht interaktiv) und der MCP-Server liest den Token nur beim Start.
+Fix:      Token per `zsh -ic 'printf %s "$SUPABASE_ACCESS_TOKEN"'` lesen, mit
+          GET /v1/projects testen (401 = ungültig), SQL über POST /v1/projects/<ref>/database/query.
+          Neuer Token: fein granular, nur Projekt, Database + Migrations Read/Write.
+Takeaway: Bei "Unauthorized" zuerst den Token selbst testen, nicht die Berechtigung annehmen.
