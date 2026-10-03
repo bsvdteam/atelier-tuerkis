@@ -7,6 +7,8 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { TESTIMONIALS } from "@/content";
 import { getContent, getCourses } from "@/lib/db";
 import { Media } from "@/components/ui/Media";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
 import { alternatesFor, absoluteUrl } from "@/lib/seo";
 import type { Locale } from "@/types";
 
@@ -51,6 +53,11 @@ export default async function HomePage({
   const [courses, content] = await Promise.all([getCourses(), getContent()]);
   const featured = courses.slice(0, 3);
   const insta = content["home.instagram"] ?? [];
+  // Kennzahlen aus dem Admin; leere Zahl = ausgeblendet, "+" bzw. "★" am Ende hochgestellt
+  const stats = [1, 2, 3, 4]
+    .map((i) => ({ value: txt(content, `home.zahl${i}.wert`).trim(), label: txt(content, `home.zahl${i}.text`) }))
+    .filter((st) => st.value)
+    .map((st) => ({ ...st, num: st.value.replace(/[+★]$/, ""), sup: st.value.match(/[+★]$/)?.[0] }));
 
   return (
     <>
@@ -70,14 +77,11 @@ export default async function HomePage({
         </span>
 
         <div className="container hero__inner">
-          <span className="eyebrow reveal">Kunst- &amp; Kreativatelier · Degersheim</span>
+          <span className="eyebrow reveal">{txt(content, "home.hero.oben")}</span>
           <h1 className="display reveal d1">
-            Kreativität <span className="squiggle-word">erleben</span>,<br />entdecken &amp; gestalten.
+            <Rich text={txt(content, "home.hero.titel")} />
           </h1>
-          <p className="lead reveal d2">
-            Ein heller, ruhiger Ort für Kinder und Erwachsene. Hier zählt nicht die Perfektion,
-            sondern die Freude am Gestalten.
-          </p>
+          <p className="lead reveal d2">{txt(content, "home.hero.einleitung")}</p>
           <div className="btn-row hero__ctas reveal d3">
             <Link href="/angebot" className="btn btn--coral btn--lg">
               Kurse entdecken <span className="arr">→</span>
@@ -95,11 +99,8 @@ export default async function HomePage({
           <div className="split split--wide-l">
             <div className="reveal">
               <span className="eyebrow">Willkommen</span>
-              <h2 className="h2 mt-s">Ein Atelier, das Mut zum Gestalten macht.</h2>
-              <p className="lead mt-s">
-                Wir glauben: Jeder Mensch kann kreativ sein. Bei uns findest du Raum zum Abschalten,
-                zum Ausprobieren und zum Wachsen.
-              </p>
+              <h2 className="h2 mt-s"><Rich text={txt(content, "home.willkommen.titel")} /></h2>
+              <p className="lead mt-s">{txt(content, "home.willkommen.text")}</p>
               <div className="btn-row mt-m">
                 <Link href="/atelier" className="btn btn--outline">
                   Mehr über uns <span className="arr">→</span>
@@ -131,18 +132,22 @@ export default async function HomePage({
       </section>
 
       {/* VERTRAUENS-ZAHLEN */}
+      {stats.length > 0 && (
       <section className="section section--tight">
         <div className="container">
           <div className="frost reveal" style={{ padding: "34px 28px" }}>
             <div className="stats">
-              <div className="stat"><div className="stat__num">12</div><div className="stat__label">Jahre Erfahrung</div></div>
-              <div className="stat"><div className="stat__num">40<sup>+</sup></div><div className="stat__label">Kurse &amp; Workshops</div></div>
-              <div className="stat"><div className="stat__num">2000<sup>+</sup></div><div className="stat__label">Teilnehmende</div></div>
-              <div className="stat"><div className="stat__num">4.9<sup>★</sup></div><div className="stat__label">auf Google</div></div>
+              {stats.map((st) => (
+                <div className="stat" key={st.label}>
+                  <div className="stat__num">{st.num}{st.sup && <sup>{st.sup}</sup>}</div>
+                  <div className="stat__label">{st.label}</div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
+      )}
 
       {/* KURSANGEBOT */}
       <section className="section">

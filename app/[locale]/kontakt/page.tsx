@@ -4,6 +4,8 @@ import { getContent } from "@/lib/db";
 import { Media } from "@/components/ui/Media";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
 import { buildMailtoUrl } from "@/lib/whatsapp";
 import { SITE } from "@/lib/site";
 import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
@@ -24,8 +26,8 @@ export default async function KontaktPage({
       <PageHeader
         crumbs={[{ label: "Home", href: "/" }, { label: "Kontakt" }]}
         eyebrow="Kontakt"
-        title={<>Schreib uns <span className="squiggle-word">einfach</span>.</>}
-        lead="Fragen zu einem Kurs, einem Werk oder einem Gutschein? Am schnellsten erreichst du uns per WhatsApp oder E-Mail. Für die Anmeldung genügt eine kurze Nachricht, wir melden uns rasch zurück."
+        title={<Rich text={txt(content, "kontakt.titel")} />}
+        lead={txt(content, "kontakt.einleitung")}
       />
 
       <section className="section section--tight">

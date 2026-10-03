@@ -26,9 +26,16 @@ UPDATE 2026-10-03: Migrationen 0005 + 0006 über Management-API ausgeführt (neu
   atelier-tuerkis.ch ist LIVE (Coming-Soon weg). Datumsangaben aus allen Kurstiteln entfernt
   (Backup im Session-Scratchpad), "Engel aus Pappmaché" bekam Kalendertage 17./24.11.
 
-OPEN (next): (1) Marianne: WhatsApp-Nummer im Admin (Team) eintragen, Tippfehler in Bio.
-  (2) Supabase Dashboard: Auth → "Leaked password protection" einschalten (Advisor-Hinweis).
-  (3) Optional: Texte pro Seite über site_content editierbar machen.
+UPDATE 2026-10-03 (2): Texte aller Seiten im Admin bearbeitbar (Seiten: Texte & Bilder).
+  lib/site-content.ts hält Standardtexte (einzige Quelle), txt()/Rich (*Wort* = Squiggle,
+  Enter = Zeilenumbruch), leerer Text = ausgeblendet, "Ursprünglichen Text wiederherstellen".
+  Startseiten-Kennzahlen (12 Jahre, 2000+, 4.9★ Google) stammen aus dem Prototyp → bearbeitbar.
+  Mariannes Bio-Tippfehler korrigiert.
+
+OPEN (next): (1) Marianne: WhatsApp-Nummer im Admin (Team) eintragen.
+  (2) Inhaberinnen: Startseiten-Zahlen und Stimmen (content/testimonials.ts) auf Echtheit prüfen.
+  (3) Supabase Dashboard: Authentication → "Leaked password protection" einschalten
+      (Token hat bewusst keine Auth-/Projekt-Admin-Rechte).
   (4) Der Supabase-MCP in Claude liest den neuen Token erst nach Neustart von Claude Code.
 
 --------------------------------------------------------------------------------

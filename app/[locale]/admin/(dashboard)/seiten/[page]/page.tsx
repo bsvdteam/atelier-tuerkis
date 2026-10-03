@@ -17,7 +17,7 @@ export default async function PageEditor({ params }: { params: Promise<{ page: s
         <h1 className="admin__title">{def.emoji} {def.label}</h1>
         <a href={def.path} target="_blank" rel="noopener noreferrer" className="btn btn--ghost btn--sm">Seite ansehen ↗</a>
       </div>
-      <p className="admin-lead">Die Abschnitte stehen in derselben Reihenfolge wie auf der Website. Bilder werden sofort gespeichert.</p>
+      <p className="admin-lead">Die Abschnitte stehen in derselben Reihenfolge wie auf der Website. Bilder sind sofort live, Texte nach Klick auf «Speichern».</p>
 
       <div className="page-sections">
         {def.sections.map((s, i) => (

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { getContent } from "@/lib/db";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
 import { ShopFilterList } from "@/components/shop/ShopFilterList";
 import { getProducts } from "@/lib/db";
 import type { Locale } from "@/types";
@@ -16,6 +19,7 @@ export default async function ShopPage({
 }) {
   const { locale: raw } = await params;
   setRequestLocale(raw);
+  const content = await getContent();
   const locale = raw as Locale;
   const artworks = await getProducts();
 
@@ -24,8 +28,8 @@ export default async function ShopPage({
       <PageHeader
         crumbs={[{ label: "Home", href: "/" }, { label: "Shop" }]}
         eyebrow="Shop"
-        title={<>Ein Stück Atelier <span className="squiggle-word">für dich</span>.</>}
-        lead="Originale, handgemachte Kleinigkeiten und Kreativmaterial aus dem Atelier. Alles auf Anfrage erhältlich, ganz unkompliziert per Nachricht."
+        title={<Rich text={txt(content, "shop.titel")} />}
+        lead={txt(content, "shop.einleitung")}
       />
 
       <section className="section section--tight">

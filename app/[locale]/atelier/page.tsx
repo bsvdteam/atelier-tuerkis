@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
 import { getContent, getGalleryImages, getTeam } from "@/lib/db";
 import { Media } from "@/components/ui/Media";
 import { SITE } from "@/lib/site";
@@ -48,8 +50,8 @@ export default async function AtelierPage({
       <PageHeader
         crumbs={[{ label: "Home", href: "/" }, { label: "Atelier" }]}
         eyebrow="Unser Atelier"
-        title={<>Ein Ort zum <span className="squiggle-word">Aufatmen</span><br />und Gestalten.</>}
-        lead="Wir sind ein kleines Kreativatelier mit einem grossen Glauben: Jeder Mensch kann gestalten. Bei uns findest du Ruhe, Material und Menschen, die dich begleiten, egal, ob du zum ersten Mal einen Pinsel hältst oder schon lange malst."
+        title={<Rich text={txt(content, "atelier.titel")} />}
+        lead={txt(content, "atelier.einleitung")}
       />
 
       {/* GESCHICHTE */}
@@ -59,9 +61,9 @@ export default async function AtelierPage({
             <div className="split__media reveal"><Media src={content["atelier.geschichte"]?.[0]} color="teal" alt="Atelier Türkis" /></div>
             <div className="reveal d1">
               <span className="eyebrow">Unsere Geschichte</span>
-              <h2 className="h2 mt-s">Aus Freude entstanden</h2>
-              <p className="lead mt-s">Das Atelier Türkis begann als Idee an einem Küchentisch, mit dem Wunsch, einen Raum zu schaffen, in dem Kreativität nicht bewertet, sondern gefeiert wird.</p>
-              <p className="mt-s muted">Heute ist es ein heller Ort, an dem Kinder ihre ersten Kunstwerke schaffen und Erwachsene neue Techniken entdecken. Was uns geblieben ist: die Überzeugung, dass Gestalten guttut, dem Kopf, dem Herzen und der Gemeinschaft.</p>
+              <h2 className="h2 mt-s">{txt(content, "atelier.geschichte.titel")}</h2>
+              {txt(content, "atelier.geschichte.text1") && <p className="lead mt-s">{txt(content, "atelier.geschichte.text1")}</p>}
+              {txt(content, "atelier.geschichte.text2") && <p className="mt-s muted">{txt(content, "atelier.geschichte.text2")}</p>}
               <div className="btn-row mt-m"><Link href="/angebot" className="btn btn--coral">Unser Angebot <span className="arr">→</span></Link></div>
             </div>
           </div>
@@ -127,8 +129,8 @@ export default async function AtelierPage({
         <div className="container">
           <div className="center maxw reveal">
             <span className="eyebrow">Das Team</span>
-            <h2 className="h2 mt-s">Wer dich begleitet</h2>
-            <p className="lead mt-s">Menschen, die ihr Handwerk lieben, und es mit Geduld und Freude weitergeben.</p>
+            <h2 className="h2 mt-s">{txt(content, "atelier.team.titel")}</h2>
+            {txt(content, "atelier.team.text") && <p className="lead mt-s">{txt(content, "atelier.team.text")}</p>}
           </div>
           <div className="team-grid mt-l">
             {team.map((m, i) => {

@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getAdminUser } from "@/lib/admin/auth";
 import { RESOURCES, type ResourceKey } from "@/lib/admin/resources";
 import { slugify } from "@/lib/slug";
-import { findSlot } from "@/lib/site-content";
+import { findSlot, isTextSlot } from "@/lib/site-content";
 
 /** Woraus der Slug (letzter Teil der Web-Adresse) automatisch entsteht. */
 const SLUG_SOURCE: Partial<Record<ResourceKey, string>> = { courses: "title", products: "title", team: "name" };
@@ -88,7 +88,7 @@ export async function saveContent(key: string, urls: string[]) {
   if (!admin) return { error: "Nicht berechtigt." };
   const slot = findSlot(key);
   if (!slot) return { error: "Unbekannter Bereich." };
-  const value = urls.filter(Boolean).slice(0, slot.max);
+  const value = isTextSlot(slot) ? [String(urls[0] ?? "")] : urls.filter(Boolean).slice(0, slot.max ?? 1);
   const supabase = await createClient();
   const { error } = await supabase
     .from("site_content")
@@ -123,4 +123,16 @@ export async function duplicateCourse(id: string) {
   if (error) return { error: error.message };
   revalidatePath("/", "layout");
   return { ok: true, id: data.id as string };
+}
+
+/** Seiten-Text auf den Standard zurücksetzen (gespeicherten Wert löschen). */
+export async function resetContent(key: string) {
+  const admin = await getAdminUser();
+  if (!admin) return { error: "Nicht berechtigt." };
+  if (!findSlot(key)) return { error: "Unbekannter Bereich." };
+  const supabase = await createClient();
+  const { error } = await supabase.from("site_content").delete().eq("key", key);
+  if (error) return { error: error.message };
+  revalidatePath("/", "layout");
+  return { ok: true };
 }

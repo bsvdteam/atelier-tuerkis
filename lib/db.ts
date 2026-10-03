@@ -85,7 +85,8 @@ export async function getContent(): Promise<SiteContent> {
   if (error) return {};
   const out: SiteContent = {};
   for (const r of data ?? []) {
-    const v = Array.isArray(r.value) ? r.value.filter((x): x is string => typeof x === "string" && !!x) : [];
+    // Leerer Text ("") bleibt erhalten = bewusst ausgeblendet; Bilder ohne URL fallen weg.
+    const v = Array.isArray(r.value) ? r.value.filter((x): x is string => typeof x === "string") : [];
     if (v.length) out[r.key as string] = v;
   }
   return out;

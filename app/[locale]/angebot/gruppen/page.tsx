@@ -4,6 +4,8 @@ import { getContent } from "@/lib/db";
 import { Media } from "@/components/ui/Media";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
 
 export const metadata: Metadata = { title: "Gruppen" };
 
@@ -28,8 +30,8 @@ export default async function GruppenPage({
       <PageHeader
         crumbs={[{ label: "Home", href: "/" }, { label: "Angebot", href: "/angebot" }, { label: "Gruppen" }]}
         eyebrow="Gruppen"
-        title={<>Gemeinsam <span className="squiggle-word">gestalten</span>.</>}
-        lead="Ob Firmenevent, Vereinsausflug, Freundesrunde oder Feier, ein kreativer Nachmittag im Atelier verbindet und bleibt in Erinnerung. Wir stimmen Thema und Technik auf euch ab."
+        title={<Rich text={txt(content, "gruppen.titel")} />}
+        lead={txt(content, "gruppen.einleitung")}
       />
 
       <section className="section section--tight">

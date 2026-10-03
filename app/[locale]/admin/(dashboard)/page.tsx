@@ -29,7 +29,7 @@ export default async function AdminHome() {
           <span>＋</span><strong>Neuen Kurs anlegen</strong><small>Schritt für Schritt, mit Vorschau</small>
         </Link>
         <Link href="/admin/seiten" className="admin-action">
-          <span>🖼️</span><strong>Bilder auf den Seiten</strong><small>Über uns, Räume, Startseite …</small>
+          <span>🖼️</span><strong>Texte &amp; Bilder der Seiten</strong><small>Startseite, Über uns, Kontakt …</small>
         </Link>
         <a href="/" target="_blank" rel="noopener noreferrer" className="admin-action">
           <span>↗</span><strong>Website ansehen</strong><small>in neuem Tab</small>

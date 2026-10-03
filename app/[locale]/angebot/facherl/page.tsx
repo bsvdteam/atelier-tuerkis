@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { getContent } from "@/lib/db";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
 import { ContactCta } from "@/components/ui/ContactCta";
 import { cn } from "@/lib/utils";
 import type { PlaceholderColor } from "@/types";
@@ -36,6 +39,7 @@ export default async function FacherlPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const content = await getContent();
 
   return (
     <>
@@ -46,8 +50,8 @@ export default async function FacherlPage({
           { label: "Facherl" },
         ]}
         eyebrow="Facherl"
-        title={<>Dein eigenes <span className="squiggle-word">Facherl</span></>}
-        lead="In unserem Atelier steht ein Regal voller kleiner Fächer, dein eigenes Schaufenster mitten im Atelier. Stell aus, verkaufe oder zeig einfach, was du gestaltest. Wir kümmern uns um den Ort, du um die Ideen."
+        title={<Rich text={txt(content, "facherl.titel")} />}
+        lead={txt(content, "facherl.einleitung")}
       />
 
       {/* Das Regal */}

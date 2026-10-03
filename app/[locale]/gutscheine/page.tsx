@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
 import { getContent } from "@/lib/db";
 import { Media } from "@/components/ui/Media";
 import { Link } from "@/i18n/navigation";
@@ -27,8 +29,8 @@ export default async function GutscheinePage({
         <div className="container">
           <p className="crumbs reveal"><Link href="/">Home</Link> · Gutscheine</p>
           <span className="badge-fun reveal">🎁 Sehr beliebt</span>
-          <h1 className="display reveal d1" style={{ marginTop: "14px" }}>Kreativität <span className="squiggle-word">verschenken</span>.</h1>
-          <p className="lead reveal d2">Ein Gutschein vom Atelier Türkis ist mehr als ein Geschenk, er ist ein Nachmittag voller Farben, Ruhe und Freude. Für einen bestimmten Kurs oder als frei wählbarer Betrag.</p>
+          <h1 className="display reveal d1" style={{ marginTop: "14px" }}><Rich text={txt(content, "gutscheine.titel")} /></h1>
+          <p className="lead reveal d2">{txt(content, "gutscheine.einleitung")}</p>
         </div>
       </section>
 

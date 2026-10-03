@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
 import { AudTile } from "@/components/angebot/AudTile";
 import { CourseBrowser } from "@/components/angebot/CourseBrowser";
 import { getContent, getCourses } from "@/lib/db";
@@ -42,8 +44,8 @@ export default async function AngebotPage({
       <PageHeader
         crumbs={[{ label: "Home", href: "/" }, { label: "Angebot" }]}
         eyebrow="Unser Angebot"
-        title={<>Finde deinen <span className="squiggle-word">Kurs</span>.</>}
-        lead="Alle Kurse und Termine auf einen Blick. Wähle, für wen du suchst, oder stöbere direkt in den nächsten Terminen."
+        title={<Rich text={txt(content, "angebot.titel")} />}
+        lead={txt(content, "angebot.einleitung")}
       />
 
       <section className="section section--tight">

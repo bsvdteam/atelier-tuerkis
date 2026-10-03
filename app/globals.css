@@ -1868,3 +1868,8 @@ textarea.wz-input { resize: vertical; line-height: 1.55; }
 .acourse__date--past { opacity: .5; }
 @media (max-width: 560px) { .acourse__img { display: none; } }
 .theme-kids .ie-input--h1 { font-family: var(--font-kids); }
+.rich-kids { display: inline-block; color: var(--coral); }
+.slot--text { grid-column: 1 / -1; }
+.slot__badge { font-size: .7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(18,179,166,0.14); color: var(--teal-deep); }
+.slot__badge--off { background: #ffe1e8; color: #c2264f; }
+.slot__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }

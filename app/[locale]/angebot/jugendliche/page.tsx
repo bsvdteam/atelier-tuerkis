@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { getContent } from "@/lib/db";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
 import { CourseBrowser } from "@/components/angebot/CourseBrowser";
 import { getCourses } from "@/lib/db";
 import { todayIso } from "@/lib/course-dates";
@@ -16,6 +19,7 @@ export default async function JugendlichePage({
 }) {
   const { locale: raw } = await params;
   setRequestLocale(raw);
+  const content = await getContent();
   const locale = raw as Locale;
   const courses = await getCourses("jugendliche");
 
@@ -24,8 +28,8 @@ export default async function JugendlichePage({
       <PageHeader
         crumbs={[{ label: "Home", href: "/" }, { label: "Angebot", href: "/angebot" }, { label: "Jugendliche" }]}
         eyebrow="Für Jugendliche"
-        title={<>Deine Ideen, <span className="squiggle-word">dein</span> Stil.</>}
-        lead="Kurse für Jugendliche von etwa 12 bis 16 Jahren: neue Techniken ausprobieren, eigene Projekte umsetzen und Dinge machen, die man wirklich brauchen kann. In kleinen Gruppen, ohne Leistungsdruck."
+        title={<Rich text={txt(content, "jugendliche.titel")} />}
+        lead={txt(content, "jugendliche.einleitung")}
       />
 
       <section className="section section--tight">

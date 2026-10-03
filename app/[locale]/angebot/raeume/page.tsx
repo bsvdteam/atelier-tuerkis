@@ -4,6 +4,8 @@ import { getContent } from "@/lib/db";
 import { Media } from "@/components/ui/Media";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
 
 export const metadata: Metadata = { title: "Räume mieten" };
 
@@ -31,8 +33,8 @@ export default async function RaeumePage({
       <PageHeader
         crumbs={[{ label: "Home", href: "/" }, { label: "Angebot", href: "/angebot" }, { label: "Räume mieten" }]}
         eyebrow="Räume mieten"
-        title={<>Dein <span className="squiggle-word">Raum</span> für Kreatives.</>}
-        lead="Du gibst selbst Kurse oder brauchst einen inspirierenden Ort für dein Projekt? Unsere hellen, gut ausgestatteten Räume kannst du stundenweise oder für ganze Tage mieten."
+        title={<Rich text={txt(content, "raeume.titel")} />}
+        lead={txt(content, "raeume.einleitung")}
       />
 
       <section className="section section--tight">

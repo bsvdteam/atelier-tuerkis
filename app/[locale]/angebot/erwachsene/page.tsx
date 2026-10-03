@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { getContent } from "@/lib/db";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
 import { CourseBrowser } from "@/components/angebot/CourseBrowser";
 import { todayIso } from "@/lib/course-dates";
 import { getCourses } from "@/lib/db";
@@ -17,6 +20,7 @@ export default async function ErwachsenePage({
 }) {
   const { locale: raw } = await params;
   setRequestLocale(raw);
+  const content = await getContent();
   const locale = raw as Locale;
   const courses = await getCourses("erwachsene");
 
@@ -25,8 +29,8 @@ export default async function ErwachsenePage({
       <PageHeader
         crumbs={[{ label: "Home", href: "/" }, { label: "Angebot", href: "/angebot" }, { label: "Erwachsene" }]}
         eyebrow="Für Erwachsene"
-        title={<>Zeit für <span className="squiggle-word">dich</span>.</>}
-        lead="Ob Anfängerin oder Geübter, in unseren Erwachsenenkursen findest du Ruhe, gute Anleitung und Raum für deine eigene Handschrift. Kleine Gruppen, entspannte Atmosphäre."
+        title={<Rich text={txt(content, "erwachsene.titel")} />}
+        lead={txt(content, "erwachsene.einleitung")}
       />
 
       <section className="section section--tight">

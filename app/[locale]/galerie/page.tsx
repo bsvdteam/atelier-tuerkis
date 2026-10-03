@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { getContent } from "@/lib/db";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 import { getGalleryImages } from "@/lib/db";
 
@@ -14,6 +17,7 @@ export default async function GaleriePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const content = await getContent();
   const images = await getGalleryImages();
 
   return (
@@ -21,8 +25,8 @@ export default async function GaleriePage({
       <PageHeader
         crumbs={[{ label: "Home", href: "/" }, { label: "Atelier", href: "/atelier" }, { label: "Galerie" }]}
         eyebrow="Galerie · Impressionen"
-        title={<>Ein Blick <span className="squiggle-word">hinein</span>.</>}
-        lead="Lachende Kinder, konzentrierte Hände, volle Farbpaletten und ruhige Momente. So fühlt sich das Atelier Türkis an."
+        title={<Rich text={txt(content, "galerie.titel")} />}
+        lead={txt(content, "galerie.einleitung")}
       />
 
       <section className="section section--tight">

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { getContent } from "@/lib/db";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FAQ } from "@/content";
 import { getLocalised } from "@/lib/localise";
@@ -31,6 +34,7 @@ export default async function FaqPage({
 }) {
   const { locale: raw } = await params;
   setRequestLocale(raw);
+  const content = await getContent();
   const locale = raw as Locale;
 
   return (
@@ -39,8 +43,8 @@ export default async function FaqPage({
       <PageHeader
         crumbs={[{ label: "Home", href: "/" }, { label: "FAQ" }]}
         eyebrow="Gut zu wissen"
-        title={<>Häufige <span className="squiggle-word">Fragen</span></>}
-        lead="Die wichtigsten Antworten auf einen Blick. Ist deine Frage nicht dabei? Schreib uns einfach."
+        title={<Rich text={txt(content, "faq.titel")} />}
+        lead={txt(content, "faq.einleitung")}
       />
 
       <section className="section section--tight">

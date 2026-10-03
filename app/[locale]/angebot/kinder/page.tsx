@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { Rich } from "@/components/ui/Rich";
+import { txt } from "@/lib/site-content";
+import { getContent } from "@/lib/db";
 import { Link } from "@/i18n/navigation";
 import { getCourses } from "@/lib/db";
 import { CourseBrowser } from "@/components/angebot/CourseBrowser";
@@ -18,6 +21,7 @@ export default async function KinderPage({
 }) {
   const { locale: raw } = await params;
   setRequestLocale(raw);
+  const content = await getContent();
   const locale = raw as Locale;
   const courses = await getCourses("kinder");
 
@@ -29,9 +33,9 @@ export default async function KinderPage({
           <p className="crumbs reveal"><Link href="/">Home</Link> · <Link href="/angebot">Angebot</Link> · Kinder</p>
           <span className="badge-fun reveal">🎨 Für kleine Künstler:innen</span>
           <h1 className="h1 reveal d1" style={{ fontSize: "clamp(2.6rem,7vw,4.4rem)", margin: "16px 0 14px" }}>
-            Hier wird <span className="wiggle" style={{ display: "inline-block", color: "var(--coral)" }}>gematscht</span>,<br />gebaut &amp; gemalt! ✨
+            <Rich kids text={txt(content, "kinder.titel")} />
           </h1>
-          <p className="lead reveal d2">Bei uns dürfen Kinder ausprobieren, staunen und stolz sein. Kein Richtig, kein Falsch, nur ganz viel Farbe, Kleber und gute Laune. Für Kinder von 4 bis 12 Jahren.</p>
+          <p className="lead reveal d2">{txt(content, "kinder.einleitung")}</p>
         </div>
       </section>
 
