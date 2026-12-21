@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { dmSans, fraunces } from "@/app/fonts";
+import { InlineSkript } from "@/components/ui/InlineSkript";
 import { routing } from "@/i18n/routing";
 import { INTRO_SKRIPT } from "@/lib/client/intro";
 import { SITE_URL } from "@/lib/site";
@@ -42,7 +43,7 @@ export default async function WurzelLayout({ children, params }: Props) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: LOOK_SKRIPT + INTRO_SKRIPT }} />
+        <InlineSkript html={LOOK_SKRIPT + INTRO_SKRIPT} />
       </head>
       <body>{children}</body>
     </html>

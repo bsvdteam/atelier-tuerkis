@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Marke } from "@/components/shell/Marke";
 import { Ico } from "@/components/ui/Ico";
 import { rich } from "@/components/ui/rich";
@@ -32,6 +32,7 @@ export function GutscheinBauer({ wa }: { wa: string }) {
   const [von, setVon] = useState("");
   const [text, setText] = useState("");
   const [hinten, setHinten] = useState(false);
+  const vorschau = useRef<HTMLDivElement>(null);
 
   const betrag = wahl.betrag === "anderer" ? anderer : wahl.betrag;
   const titel = art === "betrag" ? (betrag ? t("titel.betrag", { betrag }) : t("titel.offen")) : t(`titel.${art}`);
@@ -50,6 +51,13 @@ export function GutscheinBauer({ wa }: { wa: string }) {
       wegFrage: weg === "abholen" ? "" : `\n${t(`wegFrage.${weg}`)}`,
     }),
   );
+  // Handy und Tablet: Die Vorschau steht über dem Formular und ist beim Tippen nicht im Bild. Der Knopf holt sie zurück,
+  // mit der Seite, auf der das Geschriebene steht.
+  const vorschauZeigen = () => {
+    setHinten(!!(text || von));
+    const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    vorschau.current?.scrollIntoView({ block: "center", behavior: ruhig ? "auto" : "smooth" });
+  };
   const umschalter = <X extends string>(liste: readonly X[], wert: X, label: (x: X) => string, setzen: (x: X) => void) => (
     <div className="seg [--sw:min(124px,calc((100vw_-_48px)/3))]" role="group">
       <span className="seg-ind" style={{ transform: `translateX(calc(var(--sw) * ${liste.indexOf(wert)}))` }} />
@@ -63,7 +71,7 @@ export function GutscheinBauer({ wa }: { wa: string }) {
 
   return (
     <div className="gconf">
-      <div className="gprev">
+      <div className="gprev" ref={vorschau}>
         <div className="gp-stage">
           <div className={clsx("gp-card", hinten && "is-back")} style={{ "--gc": farbe.karte, "--gb": farbe.fleck }}>
             <div className="gp-f gp-front">
@@ -169,6 +177,10 @@ export function GutscheinBauer({ wa }: { wa: string }) {
               <span className="gf-count">{`${text.length} / ${MAX_TEXT}`}</span>
             </div>
           </div>
+          <button className="tl gf-vorschau" type="button" onClick={vorschauZeigen}>
+            <Ico n="auge" s={14} />
+            <span>{t("vorschauAnsehen")}</span>
+          </button>
         </div>
         <div className="gf-row">
           <span className="gf-lab">{t.rich("n4WieKommtDer", rich)}</span>

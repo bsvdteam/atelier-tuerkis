@@ -45,6 +45,14 @@
     padding-right: max(20px, env(safe-area-inset-right));
   }
 }
+/* Querformat am Handy (kaum 400 px hoch): Die Anmelde-Leiste der Kursseite nimmt nur so viel Breite,
+   wie ihr Inhalt braucht, rechts unter dem Daumen. Vorher spannte sie über die ganze Breite. */
+@media (max-width: 1000px) and (orientation: landscape) and (max-height: 520px) {
+  .s-kurs .mbar {
+    width: fit-content;
+    margin-left: auto;
+  }
+}
 
 /* ------------------------------------------------------------------ Handy-Menü */
 @media (max-width: 1000px) {
@@ -605,6 +613,39 @@
   /* Geschichte im Dialog: 100vh ist auf iOS höher als der sichtbare Bereich, der Schluss war abgeschnitten */
   .s-atelier .od-p {
     height: calc(100dvh - 32px);
+  }
+}
+
+/* ------------------------------------------------------------------ Gutscheine */
+/* Einspaltig steht die Vorschau über dem Formular. "Vorschau ansehen" unter den Textfeldern holt sie
+   zurück ins Bild. Auf Desktop klebt die Vorschau ohnehin daneben. */
+.gf-vorschau {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .s-gutscheine .gf-vorschau {
+    display: inline-flex;
+    min-height: 44px;
+  }
+}
+
+/* ------------------------------------------------------------------ Kreativwerkstatt */
+@media (max-width: 1000px) {
+  /* Einspaltig steht die Auswahl-Karte unter der Terminliste. Die feste Höhe mit eigener Scroll-Liste
+     (feinschliff.css, damit der Knopf auf Desktop neben der Liste am Platz bleibt) wäre hier Scroll-in-Scroll. */
+  .s-kreativwerkstatt .kw-sel-w {
+    height: auto;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+@media (pointer: coarse) {
+  /* Termin entfernen: Knopf 30 px, unsichtbarer Rand auf 44 px */
+  .s-kreativwerkstatt .kw-x::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
   }
 }
 

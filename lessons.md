@@ -214,3 +214,12 @@ Takeaway: Scroll-getriebene Animationen nur dort, wo in derselben Richtung gescr
 Der Optimierer vergrössert nie über die Originalbreite. Bei Ausschnitten mit zoom > 1 steht in
 der Adresse oft w=2048/3840, ausgeliefert wird aber höchstens das Original (hier 1672 px).
 Vor einem "zu gross geladen"-Fix die echte Bildbreite (naturalWidth) prüfen, nicht die Adresse.
+
+### [2026-12-21] — React 19 — Inline-Skript im Layout warnt auf der 404-Seite
+Context:  Dev-Konsole auf jeder 404: "Encountered a script tag while rendering React component".
+Finding:  Für die 404 zeichnet React das Wurzel-Layout im Browser neu, samt `<script>` im `<head>`.
+          Dort würde es ohnehin nicht laufen; React warnt deshalb.
+Fix:      components/ui/InlineSkript.tsx (Client-Komponente): auf dem Server type="text/javascript",
+          im Browser "text/plain", suppressHydrationWarning. So steht es in der Next-16-Anleitung
+          "Preventing flash before hydration".
+Takeaway: Skripte, die vor dem ersten Bild laufen müssen, immer über InlineSkript einbinden.

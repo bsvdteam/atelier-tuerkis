@@ -5,6 +5,23 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-21] NEUE WEBSITE · Handy: letzte Punkte (Branch claude/mobil-c96303, ein Commit auf neue-website a511288)
+--------------------------------------------------------------------------------
+- Gutscheine einspaltig (bis 1000 px): Knopf "Vorschau ansehen" unter den Textfeldern scrollt zur
+  Karte und dreht sie auf die Seite mit dem Geschriebenen (Nachricht/Von = Rückseite).
+- Querformat Handy: Anmelde-Leiste der Kursseite nur so breit wie ihr Inhalt, rechts unten.
+- Kopf-Skript (Look, Intro) über components/ui/InlineSkript.tsx (Next-16-Anleitung): keine
+  React-Warnung "Encountered a script tag" mehr auf der 404-Seite. Papier-Look geprüft.
+- Kreativwerkstatt bis 1000 px (Karte steht unter der Liste): gewählte Termine ohne feste Höhe,
+  kein Scroll-in-Scroll. Entfernen-Knopf (30 px) auf Touch mit 44-px-Tippfläche. Desktop unverändert.
+- Zoom-Bild Werkseite unverändert gelassen (siehe Block darunter: Original höchstens 1672 px).
+- iOS-Simulator-Test abgebrochen: Rechner war überlastet (Load 56), Simulator wieder aus.
+- Geprüft: tsc, eslint, build ohne Fehler; Produktionsversion 390 px und Querformat.
+
+OPEN (next): Test auf echtem iPhone (Safari 26) und Android (Chrome): Filterblatt Kurse,
+  Gutschein-Vorschau mit Tastatur, Anmelde-Leiste, Safe Areas im Querformat.
+
+--------------------------------------------------------------------------------
 [2026-12-21] NEUE WEBSITE · Handy-Branch gemergt, Livegang vorbereitet (Branch neue-website)
 --------------------------------------------------------------------------------
 - claude/mobil-c96303 in neue-website gemergt (70256ff). Konflikte nur Ergänzungen (globals.css,
