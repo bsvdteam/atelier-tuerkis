@@ -1,99 +1,50 @@
-import "../globals.css";
-import type { Metadata } from "next";
-import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Toaster } from "sonner";
+import { hasLocale } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { dmSans, fraunces } from "@/app/fonts";
 import { routing } from "@/i18n/routing";
-import { fraunces, nunito, fredoka } from "../fonts";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { Intro } from "@/components/layout/Intro";
-import { RevealObserver } from "@/components/layout/RevealObserver";
-import { CookieBanner } from "@/components/layout/CookieBanner";
-import { PaintCursor } from "@/components/experience/PaintCursor";
-import { GrainOverlay } from "@/components/experience/GrainOverlay";
-import { SmoothScroll } from "@/components/experience/SmoothScroll";
-import { ScrollFX } from "@/components/experience/ScrollFX";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { WhatsAppProvider } from "@/components/whatsapp/WhatsAppProvider";
-import { BASE_URL, localBusinessLd } from "@/lib/seo";
-import { getWhatsAppContacts } from "@/lib/db";
+import { INTRO_SKRIPT } from "@/lib/client/intro";
+import { SITE_URL } from "@/lib/site";
+import "@/app/globals.css";
 
-// Inhalte kommen live aus Supabase (Admin) → immer frisch rendern.
-export const dynamic = "force-dynamic";
+type Props = LayoutProps<"/[locale]">;
 
-const DEFAULT_DESCRIPTION =
-  "Kreativkurse und Workshops für Kinder und Erwachsene in Degersheim: Aquarell, Lettering, Nähen, Cyanotypie und mehr. Kleine Gruppen, persönliche Begleitung.";
+export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
 
-export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
-  title: {
-    default: "Atelier Türkis · Kreativkurse & Workshops in Degersheim",
-    template: "%s · Atelier Türkis",
-  },
-  description: DEFAULT_DESCRIPTION,
-  applicationName: "Atelier Türkis",
-  openGraph: {
-    type: "website",
-    siteName: "Atelier Türkis",
-    locale: "de_CH",
-    alternateLocale: "en_US",
-    title: "Atelier Türkis · Kreativkurse & Workshops in Degersheim",
-    description: DEFAULT_DESCRIPTION,
-    url: "/",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Atelier Türkis · Kreativkurse & Workshops in Degersheim",
-    description: DEFAULT_DESCRIPTION,
-  },
-};
+export const viewport: Viewport = { themeColor: "#C4EEE6", viewportFit: "cover" };
 
-// Setzt vor dem Paint die 'js'- und ggf. 'intro-seen'-Klasse (wie im Prototyp)
-const bootScript = `document.documentElement.classList.add('js');try{if(localStorage.getItem('at_intro_seen')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('intro-seen');}catch(e){}`;
-
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "huelle.seo" });
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: t("titel"), template: t("vorlage") },
+    description: t("beschreibung"),
+    openGraph: { type: "website", siteName: "Atelier Türkis", locale: "de_CH", images: ["/bilder/raum.jpg"] },
+    formatDetection: { telephone: false },
+  };
 }
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
+// Vor dem ersten Bild: gespeicherten Look setzen, damit nichts aufblitzt. Standard ist Türkis, die Verwaltung ist immer Papier.
+const LOOK_SKRIPT = `try{if(location.pathname.startsWith("/verwaltung")||localStorage.getItem("at-look")==="papier")delete document.documentElement.dataset.theme}catch(e){}`;
+
+export default async function WurzelLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  setRequestLocale(locale);
-  const contacts = await getWhatsAppContacts();
-
   return (
     <html
-      lang={locale}
-      className={`${fraunces.variable} ${nunito.variable} ${fredoka.variable}`}
+      lang="de-CH"
+      data-theme="tuerkis"
+      data-scroll-behavior="smooth"
+      className={`${dmSans.variable} ${fraunces.variable}`}
       suppressHydrationWarning
     >
-      <body>
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <JsonLd data={localBusinessLd()} />
-        <NextIntlClientProvider>
-          <WhatsAppProvider contacts={contacts}>
-            <Intro />
-            <Header />
-            <main>{children}</main>
-            <Footer />
-            <SmoothScroll />
-            <ScrollFX />
-            <RevealObserver />
-            <GrainOverlay />
-            <PaintCursor />
-            <CookieBanner />
-            <Toaster position="top-center" richColors />
-          </WhatsAppProvider>
-        </NextIntlClientProvider>
-      </body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LOOK_SKRIPT + INTRO_SKRIPT }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

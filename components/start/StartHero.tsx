@@ -1,0 +1,141 @@
+"use client";
+
+import clsx from "clsx";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Bild } from "@/components/ui/Bild";
+import { Ico } from "@/components/ui/Ico";
+import { Scrib } from "@/components/ui/Scrib";
+import { Link } from "@/i18n/navigation";
+import { introBeendet, introFaellig } from "@/lib/client/intro";
+import { snd } from "@/lib/client/klang";
+import type { Season } from "@/lib/data/types";
+import { Intro } from "./Intro";
+
+const TITEL = ["hier", "wird", "gemalt", "gebastelt", "und", "ausprobiert"];
+
+/**
+ * Startbild mit Aquarell-Intro. Das Intro läuft einmal pro Besuch, wenn man auf der Startseite
+ * ankommt (nicht bei jedem Seitenwechsel), und lässt sich jederzeit wiederholen.
+ */
+export function StartHero({ bild, naechster }: { bild: Season; naechster: { href: string; text: string } | null }) {
+  const t = useTranslations("start");
+  const [intro, setIntro] = useState(introFaellig);
+  const [lauf, setLauf] = useState(0);
+  const [da, setDa] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  const stopp = () => {
+    timer.current.forEach(clearTimeout);
+    timer.current = [];
+  };
+  const ablauf = useCallback(() => {
+    stopp();
+    timer.current.push(
+      setTimeout(() => setDa(true), 5450),
+      setTimeout(() => {
+        setIntro(false);
+        introBeendet();
+      }, 7600),
+    );
+  }, []);
+
+  useEffect(() => {
+    if (document.documentElement.dataset.intro === "ja") ablauf();
+    else
+      timer.current.push(
+        setTimeout(() => {
+          setIntro(false);
+          setDa(true);
+        }, 30),
+      );
+    return stopp;
+  }, [ablauf]);
+
+  const ueberspringen = () => {
+    stopp();
+    setIntro(false);
+    setDa(true);
+    introBeendet();
+  };
+  const nochmal = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    document.documentElement.dataset.intro = "ja";
+    setDa(false);
+    setLauf((n) => n + 1);
+    setIntro(true);
+    ablauf();
+    timer.current.push(
+      setTimeout(() => snd("drop"), 1380),
+      setTimeout(() => snd("soft"), 5100),
+    );
+  };
+
+  return (
+    <>
+      {intro && <Intro key={lauf} onWeiter={ueberspringen} />}
+      <section className={clsx("hero", da && "is-in")} aria-label={t("willkommen")}>
+        <div className="wrap-wide">
+          <div className="hero-frame">
+            <Image className="hero-img" src={bild.src} alt={bild.alt} width={1672} height={941} preload sizes="(max-width: 720px) 180vw, 96vw" style={{ objectPosition: bild.pos }} />
+            <Image className="hero-blur" src={bild.src} alt="" width={1672} height={941} sizes="320px" style={{ objectPosition: bild.pos }} />
+            <div className="hero-veil" />
+            <div className="hero-copy">
+              <span className="label hero-k">{t("kunstUndKreativAtelier")}</span>
+              <h1 className="serif h-hero">
+                {TITEL.map((w, i) => (
+                  <span key={w}>
+                    <span className="w">
+                      <span style={{ "--d": i }}>{i === 5 ? <em>{t(w)}</em> : t(w)}</span>
+                    </span>{" "}
+                    {i === 2 && <br />}
+                  </span>
+                ))}
+              </h1>
+              <p className="hero-p">{t("kurseFuerKinderFamilien")}</p>
+              <div className="actions hero-act">
+                <Link className="btn btn-tq" href="/kurse">
+                  <span>{t("kurseAnsehen")}</span>
+                  <Ico n="pfeil" s={14} />
+                </Link>
+                <Link className="tl" href="/atelier">
+                  <span>{t("ueberUns")}</span>
+                  <Ico n="pfeil" s={14} />
+                  <Scrib />
+                </Link>
+              </div>
+            </div>
+            <button type="button" className="hero-replay" onClick={nochmal} data-snd="none">
+              <Ico n="wiederholen" s={13} />
+              <span>{t("introAnsehen")}</span>
+            </button>
+            {naechster && (
+              <Link className="hero-next" href={naechster.href}>
+                <i className="ping" />
+                <span className="mute">{t("alsNaechstes")}</span>
+                <b>{naechster.text}</b>
+                <Ico n="pfeil" s={13} />
+              </Link>
+            )}
+            <div className="hero-thumbs">
+              <Link className="ht-l" href="/atelier">
+                <span>{t("einblickeInsAtelier")}</span>
+                <Ico n="pfeil" s={12} />
+              </Link>
+              <div className="ht-row">
+                {(["raum", "kreativ", "herz"] as const).map((b) => (
+                  <Link className="ht" href="/atelier" aria-label={t("atelierAnsehen")} key={b}>
+                    <figure className="crop">
+                      <Bild k={b} sizes="172px" />
+                    </figure>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

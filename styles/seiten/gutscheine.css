@@ -1,0 +1,51 @@
+:where(.s-gutscheine) .gsec{padding:8px 0 40px}
+:where(.s-gutscheine) .gconf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+:where(.s-gutscheine) .gprev{position:sticky;top:100px;display:flex;flex-direction:column;align-items:center;gap:16px;padding:56px 40px;border-radius:24px;background:var(--paper-2)}
+:where(.s-gutscheine) .gp-stage{width:100%;perspective:1600px}
+:where(.s-gutscheine) .gp-card{position:relative;width:100%;aspect-ratio:1.6/1;transform-style:preserve-3d;transition:transform 1.1s var(--ease);transform:rotateY(0) rotate(-2deg)}
+:where(.s-gutscheine) .gp-card.is-back{transform:rotateY(180deg) rotate(2deg)}
+:where(.s-gutscheine) .gp-f{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:30px;border-radius:18px;background:var(--gc);color:var(--on-deep);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 50px 70px -46px rgba(14,53,55,.8);transition:background-color .8s var(--ease)}
+:where(.s-gutscheine) .gp-back{transform:rotateY(180deg);justify-content:center}
+:where(.s-gutscheine) .gp-blob{position:absolute;right:-60px;top:-70px;width:280px;height:280px;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;background:var(--gb);opacity:.55;animation:breathe 12s ease-in-out infinite alternate;transition:background-color .8s}
+:where(.s-gutscheine) .gp-b2{right:auto;left:-80px;top:auto;bottom:-120px;width:240px;height:240px;opacity:.28;animation-duration:16s}
+:where(.s-gutscheine) .gp-b3{right:-90px;top:auto;bottom:-110px;opacity:.3}
+:where(.s-gutscheine) .gp-top,:where(.s-gutscheine) .gp-bot{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.06em;color:rgba(232,241,239,.75)}
+:where(.s-gutscheine) .gp-top .label,:where(.s-gutscheine) .gp-back .label{position:relative;color:rgba(232,241,239,.75)}
+:where(.s-gutscheine) .gp-bot{margin-top:auto}
+:where(.s-gutscheine) .gp-bot b{font-weight:500;color:var(--on-deep)}
+:where(.s-gutscheine) .gp-val{position:relative;font-size:46px;line-height:1.02;margin-top:auto}
+:where(.s-gutscheine) .gp-sub{position:relative;font-size:13px;color:rgba(232,241,239,.8)}
+:where(.s-gutscheine) .gp-msg{position:relative;font-size:24px;font-style:italic;line-height:1.3;margin:14px 0}
+:where(.s-gutscheine) .gp-flip{font-size:12px}
+:where(.s-gutscheine) .gform{display:flex;flex-direction:column}
+:where(.s-gutscheine) .gf-row{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:26px 0;border-top:1px solid var(--line)}
+:where(.s-gutscheine) .gf-lab{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+:where(.s-gutscheine) .gf-lab i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-size:11px}
+:where(.s-gutscheine) .chip-lg{height:42px;padding:0 18px;font-size:13px}
+:where(.s-gutscheine) .gf-opts{min-height:42px}
+:where(.s-gutscheine) .gf-sw{display:flex;gap:10px}
+:where(.s-gutscheine) .gsw{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 6px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:12px;font-weight:500;transition:border-color .4s}
+:where(.s-gutscheine) .gsw span:first-child{width:32px;height:32px;border-radius:50%;transition:transform .5s var(--ease)}
+:where(.s-gutscheine) .gsw:hover span:first-child{transform:rotate(30deg) scale(1.08)}
+:where(.s-gutscheine) .gsw.is-on{border-color:var(--ink)}
+:where(.s-gutscheine) .gf-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+:where(.s-gutscheine) .gf-full{grid-column:1/-1}
+:where(.s-gutscheine) .field input,:where(.s-gutscheine) .field textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);padding:24px 16px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.6);outline:none;resize:none;transition:border-color .4s,box-shadow .4s,background-color .4s}
+:where(.s-gutscheine) .field input{height:58px}
+:where(.s-gutscheine) .field input:focus,:where(.s-gutscheine) .field textarea:focus{border-color:var(--tq);box-shadow:0 0 0 4px rgba(46,158,164,.12);background:#fff}
+:where(.s-gutscheine) .field label{position:absolute;left:17px;top:19px;font-size:14px;color:var(--mute);pointer-events:none;transform-origin:left top;transition:transform .45s var(--ease),color .4s}
+:where(.s-gutscheine) .field input:focus+label,:where(.s-gutscheine) .field input:not(:placeholder-shown)+label,:where(.s-gutscheine) .field textarea:focus+label,:where(.s-gutscheine) .field textarea:not(:placeholder-shown)+label{transform:translateY(-10px) scale(.78);color:var(--tq)}
+:where(.s-gutscheine) .gf-count{position:absolute;right:14px;bottom:10px;font-size:10px;color:var(--mute)}
+:where(.s-gutscheine) .gf-cta{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px;border-radius:16px;background:#fff;border:1px solid var(--line);margin-top:10px}
+:where(.s-gutscheine) .gf-sum{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mute)}
+:where(.s-gutscheine) .gf-sum b{font-size:15px;font-weight:500;color:var(--ink)}
+@media (max-width:1000px){
+:where(.s-gutscheine) .gconf{grid-template-columns:minmax(0,1fr)}
+:where(.s-gutscheine) .gprev{position:relative;top:0;padding:32px 20px}
+}
+@media (max-width:720px){
+:where(.s-gutscheine) .gf-two{grid-template-columns:minmax(0,1fr)}
+:where(.s-gutscheine) .gf-cta{flex-direction:column;align-items:flex-start}
+:where(.s-gutscheine) .gp-val{font-size:32px}
+:where(.s-gutscheine) .gp-f{padding:20px}
+}

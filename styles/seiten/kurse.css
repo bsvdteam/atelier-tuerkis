@@ -1,0 +1,55 @@
+:where(.s-kurse) .fbar-wrap{position:sticky;top:92px;z-index:60;margin-bottom:8px;transition:top .7s var(--ease)}
+:where(.s-kurse) .fbar-wrap.is-up{top:12px}
+:where(.s-kurse) .fbar{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:18px;background:rgba(246,244,239,.88);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 40px -34px rgba(14,53,55,.5)}
+:where(.s-kurse) .f-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+:where(.s-kurse) .f-lab{width:64px;flex:none;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:500}
+:where(.s-kurse) .chips{display:flex;flex-wrap:wrap;gap:6px}
+:where(.s-kurse) .f-end{margin-left:auto;display:flex;align-items:center;gap:16px}
+:where(.s-kurse) .klist{padding:16px 0 120px}
+:where(.s-kurse) .k-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 4px;min-height:40px}
+:where(.s-kurse) .k-count{font-size:12px;color:var(--mute)}
+:where(.s-kurse) .k-count .serif{font-size:22px;color:var(--ink);margin-right:4px}
+:where(.s-kurse) .month{margin-top:48px}
+:where(.s-kurse) .month-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 12px 14px}
+:where(.s-kurse) .month-head .serif{font-size:26px;font-style:italic}
+:where(.s-kurse) .rows{border-bottom:1px solid var(--line)}
+:where(.s-kurse) .row{display:grid;grid-template-columns:64px 84px minmax(0,1fr) 160px 140px 120px 40px;align-items:center;gap:22px;padding:16px 12px;border-top:1px solid var(--line);position:relative;border-radius:4px;transition:background-color .5s var(--ease)}
+:where(.s-kurse) .row:hover{background:rgba(255,255,255,.65)}
+:where(.s-kurse) .r-th{display:block;width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--paper-2);position:relative}
+:where(.s-kurse) .r-th .crop{position:absolute;inset:0;border-radius:0}
+:where(.s-kurse) .r-blob{position:absolute;inset:12px;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;opacity:.45;transition:transform 1s var(--ease)}
+:where(.s-kurse) .row:hover .r-blob{transform:rotate(60deg) scale(1.15)}
+:where(.s-kurse) .date{display:flex;align-items:center;gap:10px}
+:where(.s-kurse) .date b{font-size:34px;line-height:1;font-weight:300;transition:color .5s,transform .6s var(--ease)}
+:where(.s-kurse) .row:hover .date b{color:var(--tq);transform:translateX(3px)}
+:where(.s-kurse) .date-s{display:flex;flex-direction:column;font-size:11px;line-height:1.35;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500}
+:where(.s-kurse) .date-req{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--tq-mist);color:var(--tq)}
+:where(.s-kurse) .r-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+:where(.s-kurse) .r-title{font-size:15px;font-weight:500;line-height:1.35}
+:where(.s-kurse) .r-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+:where(.s-kurse) .r-mob{display:none;font-size:12px;color:var(--mute)}
+:where(.s-kurse) .c-seat{display:flex;flex-direction:column;gap:6px}
+:where(.s-kurse) .c-price{font-size:12px}
+:where(.s-kurse) .row:hover .seats i{transform:scale(1.15)}
+:where(.s-kurse) .kpill{display:inline-flex;align-items:center;height:20px;padding:0 8px;margin-left:10px;border-radius:999px;font-size:10px;font-weight:500;letter-spacing:.04em;vertical-align:2px;color:var(--k);background:color-mix(in srgb,var(--k) 12%,transparent)}
+:where(.s-kurse) .f-lab{width:72px}
+:where(.s-kurse) .dd-btn .dot{margin-right:-2px}
+:where(.s-kurse) .empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:80px 20px;border-top:1px solid var(--line);margin-top:40px}
+:where(.s-kurse) .empty svg{width:120px;height:80px;margin-bottom:8px}
+:where(.s-kurse) .empty path{fill:none;stroke:var(--tq-2);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:1;animation:drawIn 1.6s var(--ease) both}
+:where(.s-kurse) .empty .serif{font-size:24px}
+:where(.s-kurse) .empty .mute{font-size:13px;margin-bottom:16px}
+@media (max-width:1100px){
+:where(.s-kurse) .row{grid-template-columns:64px 76px minmax(0,1fr) 40px;gap:16px}
+:where(.s-kurse) .c-aud,:where(.s-kurse) .c-seat,:where(.s-kurse) .c-price{display:none}
+:where(.s-kurse) .r-mob{display:block}
+:where(.s-kurse) .f-end{margin-left:0}
+}
+@media (max-width:720px){
+:where(.s-kurse) .fbar{border-radius:14px}
+:where(.s-kurse) .f-lab{width:auto}
+:where(.s-kurse) .chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:2px}
+:where(.s-kurse) .row{grid-template-columns:52px minmax(0,1fr) 40px}
+:where(.s-kurse) .row .date{display:none}
+:where(.s-kurse) .r-th{width:52px;height:52px}
+}

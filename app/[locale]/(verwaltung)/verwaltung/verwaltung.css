@@ -1,0 +1,4 @@
+/* Nur für /verwaltung geladen. Gleiche Ebenen wie app/globals.css. */
+@layer theme, components, utilities;
+@import "../../../../styles/verwaltung.css" layer(components);
+@import "../../../../styles/verwaltung-zusatz.css" layer(components);

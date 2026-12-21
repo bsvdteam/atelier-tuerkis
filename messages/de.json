@@ -1,77 +1,2286 @@
 {
-  "nav": {
-    "atelier": "Atelier",
-    "ueberUns": "Über uns",
-    "galerie": "Galerie",
-    "angebot": "Angebot",
-    "erwachsene": "Erwachsene",
-    "kinder": "Kinder",
-    "gruppen": "Gruppen",
-    "raeume": "Räume mieten",
-    "facherl": "Facherl",
-    "shop": "Shop",
-    "gutscheine": "Gutscheine",
-    "kontakt": "Kontakt",
-    "faq": "FAQ",
-    "contactCta": "Kontakt",
-    "openMenu": "Menü öffnen",
-    "closeMenu": "Menü schliessen",
-    "angebotAlle": "Alle Kurse & Termine",
-    "jugendliche": "Jugendliche"
+  "daten": {
+    "titelFehlt": "Titel des Kurses",
+    "produktTitelFehlt": "Name des Produkts",
+    "nachWunsch": "Nach Wunsch",
+    "terminNachWunsch": "Termin nach Wunsch",
+    "zeitVereinbaren": "Termin vereinbaren",
+    "nachAbsprache": "Nach Absprache",
+    "mitPausen": "mit Pausen",
+    "termin": "Termin",
+    "vonBis": "{von} bis {bis}",
+    "beginn": "Beginn {zeit}",
+    "stunden": "{n, plural, =1 {1 Stunde} other {{text} Stunden}}",
+    "maxPersonen": "Max. {n} Personen",
+    "monat": {
+      "mittwoch": "Jeden Mittwoch",
+      "wunsch": "Für Gruppen, jederzeit"
+    },
+    "plaetze": {
+      "ausgebucht": "Ausgebucht",
+      "ausgebuchtKlein": "ausgebucht",
+      "noch": "{n, plural, =1 {Noch 1 Platz} other {Noch # Plätze}}",
+      "frei": "{n, plural, =1 {1 Platz frei} other {# Plätze frei}}",
+      "freiKurz": "{n} frei",
+      "anfrage": "Auf Anfrage",
+      "jederzeit": "Einstieg jederzeit",
+      "ohne": "Ohne Anmeldung",
+      "ohneKlein": "ohne Anmeldung",
+      "vorbeikommen": "einfach vorbeikommen",
+      "vorbei": "Termin vorbei"
+    },
+    "preis": {
+      "inkl": "{preis}, inkl. Material",
+      "folgt": "Preis folgt",
+      "gratis": "Gratis",
+      "anfrage": "Preis auf Anfrage",
+      "inklusive": "Inklusive"
+    },
+    "art": {
+      "kurs": "Kurs",
+      "spezial": "Spezialkurs",
+      "saison": "Saisonal",
+      "werkstatt": "Kreativwerkstatt",
+      "event": "Event",
+      "gruppe": "Für Gruppen"
+    },
+    "zielgruppe": {
+      "erw": "Erwachsene",
+      "jug": "Jugendliche",
+      "kin": "Kinder",
+      "fam": "Familien",
+      "grp": "Gruppen",
+      "all": "Für alle"
+    },
+    "zielgruppeLang": {
+      "erw": "Erwachsene",
+      "jug": "Jugendliche 12 bis 16",
+      "kin": "Kinder 6 bis 11",
+      "fam": "Familien",
+      "grp": "Gruppen ab 6",
+      "all": "Für alle"
+    },
+    "ablauf": {
+      "kurs": "So läuft der Kurs",
+      "abend": "So läuft der Abend",
+      "nachmittag": "So läuft der Nachmittag",
+      "morgen": "So läuft der Morgen"
+    },
+    "knopf": {
+      "event": "Per WhatsApp Bescheid geben",
+      "warteliste": "Auf die Warteliste",
+      "anmelden": "Per WhatsApp anmelden",
+      "vorbei": "Nächsten Termin anfragen"
+    },
+    "kategorie": {
+      "buecher": "Bücher",
+      "schachteln": "Schachteln",
+      "bilder": "Bilder",
+      "karten": "Karten",
+      "kleines": "Kleines"
+    },
+    "stand": {
+      "frei": "Verfügbar",
+      "reserviert": "Reserviert",
+      "verkauft": "Verkauft"
+    },
+    "angabe": {
+      "technik": "Technik",
+      "format": "Format",
+      "rahmen": "Rahmen",
+      "entstanden": "Entstanden"
+    },
+    "unikat": "Unikat",
+    "ueberWerk": "Über das Werk",
+    "ueberStueck": "Über das Stück",
+    "pflege": "Pflege",
+    "versand": "Abholung und Versand",
+    "person": {
+      "marianne": {
+        "rolle": "Inhaberin",
+        "bio": "Nach 40 Jahren unterrichten auf verschiedenen Stufen der Volksschule widme ich mich nun meiner Leidenschaft fürs kreative Arbeiten. Ich liebe es, mich mit Materialien zu umgeben und neue Techniken auszuprobieren. Kinder und Erwachsene für eine gestalterische Arbeit anzuregen, bereitet mir grosse Freude."
+      },
+      "elena": {
+        "rolle": "Inhaberin",
+        "bio": "Ich führe das Atelier zusammen mit Marianne. Mich begeistert, wie viel in ganz einfachen Dingen steckt: ein Stück Karton, ein Bogen Papier, ein kleiner Block Stempelgummi. Man muss nur anfangen."
+      }
+    }
   },
-  "footer": {
-    "discover": "Entdecken",
-    "contact": "Kontakt",
-    "rights": "Alle Rechte vorbehalten.",
+  "huelle": {
+    "hauptnavigation": "Hauptnavigation",
+    "zurStartseite": "Atelier Türkis, Startseite",
+    "zumInhalt": "Zum Inhalt springen",
+    "atelierTuerkis": "Atelier Türkis",
+    "tuerkis": "Türkis",
+    "nav": {
+      "kurse": "Kurse",
+      "shop": "Shop",
+      "atelier": "Atelier",
+      "angebot": "Angebot",
+      "techniken": "Techniken",
+      "kreativwerkstatt": "Kreativwerkstatt",
+      "auszeit": "Auszeit",
+      "raeume": "Räume mieten",
+      "firmen": "Für Firmen",
+      "gutscheine": "Gutscheine"
+    },
+    "angebotText": {
+      "auszeit": "Zeit für dich, in deinem Tempo.",
+      "raeume": "Für Anlässe oder für dich allein.",
+      "firmen": "Teamevents und Werke auf Bestellung.",
+      "gutscheine": "Einen Kurs oder einen Betrag schenken."
+    },
+    "kursFinden": "Kurs finden",
+    "menueOeffnen": "Menü öffnen",
+    "menueSchliessen": "Menü schliessen",
+    "klangAusschalten": "Klang ausschalten",
+    "klangEinschalten": "Klang einschalten",
+    "klangAn": "Klang an",
+    "klangAus": "Klang aus",
+    "zurPapierAnsicht": "Zur Papier-Ansicht wechseln",
+    "zurTuerkisAnsicht": "Zur Türkis-Ansicht wechseln",
+    "papierAnsicht": "Papier-Ansicht",
+    "tuerkisAnsicht": "Türkis-Ansicht",
+    "alleTechniken": "Alle Techniken",
+    "mehrAlsTechniken": "Mehr als Techniken",
+    "mehr": {
+      "werkstatt": {
+        "titel": "Kreativwerkstatt",
+        "text": "Jeden Mittwoch für Kinder"
+      },
+      "saison": {
+        "titel": "Saisonale Kurse",
+        "text": "Basteln zur Jahreszeit"
+      },
+      "spezial": {
+        "titel": "Spezialkurse",
+        "text": "Zum Beispiel Nähen"
+      },
+      "events": {
+        "titel": "Events",
+        "text": "Adventskaffee, offene Tür"
+      },
+      "gruppen": {
+        "titel": "Für Gruppen",
+        "text": "Geburtstage und Vereine"
+      }
+    },
+    "baldImAtelier": "Bald im Atelier",
+    "alsNaechstes": "Als Nächstes",
+    "ansehen": "Ansehen",
+    "alleTermine": "Alle Termine",
+    "mehrImAtelier": "Mehr im Atelier",
+    "verschenken": "Verschenken",
+    "gutschein": "Gutschein",
+    "geschenkidee": "Geschenkidee",
+    "geschenkText": "Für einen Kurs oder einen Betrag nach Wahl.",
+    "gutscheinGestalten": "Gutschein gestalten",
+    "whatsappSchreiben": "WhatsApp schreiben",
+    "waHallo": "Hallo Atelier Türkis, ich habe eine Frage: ",
+    "bisBald": "Bis bald<br></br>im <em>Atelier.</em>",
+    "bisBaldText": "Für einen Kurs, eine Auszeit oder einfach auf einen Kaffee. Wir freuen uns auf dich.",
+    "skulptur": {
+      "label": "Atelier Türkis",
+      "titel": "3 200 Schnipsel, <em>eine Form.</em>",
+      "hinweis": "Fahr mit der Maus hindurch. Klick, und sie formen sich neu.",
+      "waehlen": "Form wählen",
+      "pinsel": "Pinsel",
+      "palette": "Palette",
+      "herz": "Herz",
+      "hinweisTouch": "Tippe, und sie formen sich neu."
+    },
+    "ueberUns": "Über uns",
+    "kursAnfragen": "Kurs anfragen",
+    "startseite": "Startseite",
+    "kontakt": "Kontakt",
+    "eMail": "E-Mail",
+    "jetztInDegersheim": "Jetzt in Degersheim",
+    "offen": "Offen zu den Kurszeiten und nach Vereinbarung",
+    "copyright": "© {jahr} Atelier Türkis · Kunst und Kreativ Atelier",
     "impressum": "Impressum",
     "datenschutz": "Datenschutz",
     "agb": "AGB",
-    "login": "Login"
+    "cookieEinstellungen": "Cookie-Einstellungen",
+    "nachOben": "Nach oben",
+    "licht": {
+      "morgen": "Morgenlicht",
+      "tag": "Tageslicht",
+      "abend": "Abendlicht",
+      "daemmerung": "Dämmerung",
+      "nacht": "Nacht"
+    },
+    "wetter": {
+      "klar": "klar",
+      "fastKlar": "fast klar",
+      "leichtBewoelkt": "leicht bewölkt",
+      "bedeckt": "bedeckt",
+      "nebel": "Nebel",
+      "niesel": "Nieselregen",
+      "leichterRegen": "leichter Regen",
+      "regen": "Regen",
+      "starkerRegen": "starker Regen",
+      "eisregen": "Eisregen",
+      "leichterSchnee": "leichter Schneefall",
+      "schnee": "Schneefall",
+      "vielSchnee": "viel Schnee",
+      "schneegriesel": "Schneegriesel",
+      "regenschauer": "Regenschauer",
+      "heftigeSchauer": "heftige Schauer",
+      "schneeschauer": "Schneeschauer",
+      "gewitter": "Gewitter"
+    },
+    "cookies": {
+      "rezept": "Kleines Rezept",
+      "titel": "Tee und <em>Kekse?</em>",
+      "text": "Diese Seite braucht nur ein paar nötige Cookies. Mit deinem Okay zählen wir anonym, was gefällt. Werbung gibt es bei uns nie.",
+      "zutaten": "Zutaten",
+      "noetig": "Nötige Cookies",
+      "noetigText": "Damit alles funktioniert",
+      "immer": "Immer dabei",
+      "statistik": "Statistik",
+      "statistikText": "Anonym, ohne Werbung",
+      "extern": "Externe Inhalte",
+      "externText": "Karte und Videos",
+      "dabei": "Dabei",
+      "ohne": "Ohne",
+      "nurNoetig": "Nur das Nötigste",
+      "nurNoetigText": "Ein Krümel genügt",
+      "alle": "Gerne alle",
+      "alleText": "Den ganzen Keks",
+      "speichern": "Auswahl speichern",
+      "selbst": "Selbst zusammenstellen",
+      "oeffnen": "Cookie-Einstellungen öffnen"
+    },
+    "seo": {
+      "titel": "Atelier Türkis · Kunst und Kreativ Atelier in Degersheim",
+      "vorlage": "%s · Atelier Türkis",
+      "beschreibung": "Buchbinden, Papierschöpfen, Cyanotypie, Kartonage und Stempeln. Kurse für Kinder und Erwachsene, Kunst und Papierarbeiten im Atelier in Degersheim."
+    },
+    "nichtGefunden": {
+      "titel": "Diese Seite gibt es <em>nicht.</em>",
+      "text": "Vielleicht ist der Kurs vorbei oder der Link hat sich geändert. Von hier findest du alles wieder.",
+      "start": "Zur Startseite",
+      "kurse": "Alle Kurse"
+    },
+    "fehler": {
+      "titel": "Da ist etwas schiefgelaufen.",
+      "text": "Bitte versuch es nochmals. Wenn es nicht klappt, schreib uns kurz per WhatsApp.",
+      "nochmal": "Nochmals versuchen"
+    }
   },
-  "common": {
-    "anmelden": "Anmelden",
-    "mehrErfahren": "Mehr erfahren",
-    "alleAnzeigen": "Alle anzeigen",
-    "anfragen": "Anfragen",
-    "perWhatsapp": "Per WhatsApp schreiben",
-    "perEmail": "Per E-Mail schreiben",
-    "zurueck": "Zurück",
+  "kurse": {
+    "seo": {
+      "titel": "Kurse und Termine",
+      "beschreibung": "Alle Kurse im Atelier Türkis in Degersheim: Buchbinden, Papierschöpfen, Cyanotypie, Kartonage, Stempeln und saisonales Basteln für Kinder und Erwachsene."
+    },
+    "kurse": "Kurse",
+    "zeitraum": "{von} bis {bis}",
+    "titel": "Alle Kurse und <em>Termine</em>",
+    "intro": "Filtere nach Angebot, Technik oder Alter. Anmelden kannst du dich per WhatsApp.",
+    "angebot": "Angebot",
+    "technik": "Technik",
+    "alleTechniken": "Alle Techniken",
+    "ohneTechnik": "Ohne feste Technik",
+    "wann": "Wann",
+    "alleTermine": "Alle Termine",
+    "fuerWen": "Für wen",
+    "art": {
+      "alle": "Alle",
+      "kurse": "Kurse",
+      "saisonal": "Saisonal",
+      "kreativwerkstatt": "Kreativwerkstatt",
+      "events": "Events",
+      "spezial": "Spezialkurse"
+    },
+    "fuer": {
+      "alle": "Alle",
+      "erwachsene": "Erwachsene",
+      "jugendliche": "Jugendliche",
+      "kinder": "Kinder",
+      "familien": "Familien",
+      "gruppen": "Gruppen"
+    },
+    "angebote": "{n, plural, =1 {1 Angebot} other {# Angebote}}",
+    "angeboteWort": "{n, plural, =1 {Angebot} other {Angebote}}",
+    "mitPerson": "mit {name}",
+    "nurMitFreienPlaetzen": "Nur mit freien Plätzen",
+    "filterZuruecksetzen": "Filter zurücksetzen",
+    "leerTitel": "Dafür gibt es gerade keinen Kurs.",
+    "leerText": "Probier eine andere Auswahl oder frag uns. Für kleine Gruppen finden wir oft einen eigenen Termin.",
+    "kursAnfragen": "Kurs anfragen",
+    "auswahlZuruecksetzen": "Auswahl zurücksetzen",
+    "gruppeTitel": "Für eure Gruppe",
+    "gruppeText": "Für Geburtstage, Vereine oder Teams planen wir einen eigenen Termin."
+  },
+  "kurs": {
+    "brotkrumen": "Brotkrumen",
+    "kurse": "Kurse",
+    "imAtelier": "Im Atelier",
+    "allesVorOrt": "alles vor Ort",
+    "inklusive": "Inklusive",
+    "mitbringen": "Mitbringen",
+    "kursleitung": "Kursleitung",
+    "fotoFolgt": "Foto folgt",
+    "gutZuWissen": "Gut zu wissen",
+    "abmeldung": "Abmeldung",
+    "bisXTageVorher": "[Bis x Tage vorher kostenlos. Danach ...]",
+    "zugang": "Zugang",
+    "stufenlosErreichbarBitteErgaenzen": "[Stufenlos erreichbar? Bitte ergänzen.]",
+    "anreise": "Anreise",
+    "xMinutenZuFuss": "Rund 12 Minuten zu Fuss vom Bahnhof Degersheim.",
+    "parkieren": "Parkieren",
+    "parkplaetzeVorDemHaus": "[Parkplätze vor dem Haus? Bitte ergänzen.]",
+    "haeufigeFragen": "Häufige Fragen",
+    "ichHabeSoEtwas": "Ich habe so etwas noch nie gemacht. Ist der Kurs trotzdem etwas für mich?",
+    "jaDieKurseSind": "Ja. Die Kurse sind für Anfängerinnen und Anfänger gedacht. Wir zeigen jeden Schritt und begleiten dich am Platz.",
+    "kannIchJemandenMitnehmen": "Kann ich jemanden mitnehmen?",
+    "gerneSchreibUnsEinfach": "Gerne. Schreib uns einfach in der WhatsApp-Nachricht, wie viele Plätze du brauchst.",
+    "wasPassiertWennDer": "Was passiert, wenn der Kurs ausgebucht ist?",
+    "wirSetzenDichAuf": "Wir setzen dich auf die Warteliste und melden uns, sobald ein Platz frei wird oder ein neuer Termin feststeht.",
+    "kannIchDenKurs": "Kann ich den Kurs verschenken?",
+    "jaMitEinemGutschein": "Ja, mit einem Gutschein. Du kannst ihn für diesen Kurs oder für einen Betrag nach Wahl ausstellen lassen.",
+    "kurs": "Kurs",
+    "material": "Material",
+    "total": "Total",
+    "inKalenderEintragen": "In Kalender eintragen",
+    "googleKalenderOeffnetDirekt": "Google Kalender<small>Öffnet direkt mit allen Angaben</small>",
+    "outlookOutlookComUnd": "Outlook<small>Outlook.com und Office 365</small>",
+    "appleKalenderUndAndere": "Apple Kalender und andere<small>Lädt eine .ics-Datei</small>",
+    "frageStellen": "Frage stellen",
+    "duSchreibstUnsPer": "Du schreibst uns per WhatsApp.",
+    "wirBestaetigenDeinenPlatz": "Wir bestätigen deinen Platz.",
+    "duKommstVorbeiAlles": "Du kommst vorbei, alles ist bereit.",
+    "mehr": "Mehr",
+    "aehnlicheKurse": "Ähnliche Kurse",
+    "aehnlicheKurse2": "Ähnliche <em>Kurse</em>",
     "alleKurse": "Alle Kurse",
-    "alleWerke": "Alle Werke",
-    "kontaktAufnehmen": "Kontakt aufnehmen",
-    "abModule": "ab"
+    "alleKurseVon": "Alle Kurse von {name}",
+    "lieberEinEigenerTermin": "Lieber ein eigener Termin?",
+    "fuerDeineGruppePlanen": "Für deine Gruppe planen wir gerne einen Termin nach Wunsch.",
+    "kursAnfragen": "Kurs anfragen",
+    "anmelden": "Anmelden",
+    "bildZeigen": "Bild {n} zeigen",
+    "freiVon": "{frei} von {total}",
+    "plaetzenFrei": "Plätzen frei",
+    "wirFindenTermin": "Wir finden zusammen einen Termin",
+    "waAnmelden": "Hallo Atelier Türkis, ich möchte mich für «{kurs}» am {wann} anmelden. Anzahl Personen: 1. Mein Name: ",
+    "waWarteliste": "Hallo Atelier Türkis, bitte setzt mich für «{kurs}» am {wann} auf die Warteliste. Anzahl Personen: 1. Mein Name: ",
+    "waEvent": "Hallo Atelier Türkis, ich komme gerne an «{kurs}» am {wann}. Anzahl Personen: 1. Mein Name: ",
+    "waFrage": "Hallo Atelier Türkis, ich habe eine Frage zu «{kurs}»: ",
+    "linkKopiert": "Link kopiert",
+    "linkKopieren": "Link kopieren",
+    "terminVorbei": "Dieser Termin ist vorbei.",
+    "anfragen": "Anfragen",
+    "waVorbei": "Hallo Atelier Türkis, ich interessiere mich für «{kurs}». Wann findet der Kurs das nächste Mal statt? "
   },
-  "home": {
-    "heroEyebrow": "Kunst- & Kreativ-Atelier · Degersheim",
-    "heroTitle": "Ein Ort zum Aufatmen und Ausprobieren",
-    "heroLead": "Kurse, Workshops und Kunst für Kinder und Erwachsene, in einer hellen, ruhigen Werkstatt in Degersheim.",
-    "heroCtaCourses": "Kurse entdecken",
-    "heroCtaAtelier": "Das Atelier kennenlernen",
-    "techniqueEyebrow": "Techniken",
-    "techniqueTitle": "Von Aquarell bis Cyanotypie",
-    "techniqueLead": "Finde deine Technik oder probier gleich mehrere aus.",
-    "coursesEyebrow": "Aktuell",
-    "coursesTitle": "Diese Kurse starten bald",
-    "coursesLead": "Diese Kurse starten demnächst. Schreib uns, solange es noch Plätze hat.",
-    "coursesAll": "Alle Kurse ansehen",
-    "testimonialsEyebrow": "Stimmen",
-    "testimonialsTitle": "Das sagen unsere Teilnehmenden",
-    "ctaTitle": "Verschenke ein bisschen Kreativität",
-    "ctaLead": "Ein Gutschein vom Atelier Türkis ist ein Geschenk, das bleibt.",
-    "ctaGutschein": "Gutscheine ansehen",
-    "ctaKontakt": "Schreib uns"
+  "start": {
+    "atelier": "Atelier",
+    "t": "T",
+    "ue": "ü",
+    "r": "r",
+    "k": "k",
+    "i": "i",
+    "s": "s",
+    "kunstUndKreativAtelier": "Kunst und Kreativ Atelier",
+    "ueberspringen": "Überspringen",
+    "willkommen": "Willkommen",
+    "hier": "Hier",
+    "wird": "wird",
+    "gemalt": "gemalt,",
+    "gebastelt": "gebastelt",
+    "und": "und",
+    "ausprobiert": "ausprobiert.",
+    "kurseFuerKinderFamilien": "Kurse für Kinder, Familien und Erwachsene. Du brauchst kein Vorwissen, das Material liegt bereit.",
+    "kurseAnsehen": "Kurse ansehen",
+    "ueberUns": "Über uns",
+    "introAnsehen": "Intro ansehen",
+    "alsNaechstes": "Als Nächstes",
+    "einblickeInsAtelier": "Einblicke ins Atelier",
+    "atelierAnsehen": "Atelier ansehen",
+    "einenKursBesuchen": "Einen Kurs besuchen",
+    "fuerKinderFamilienUnd": "Für Kinder, Familien und Erwachsene.",
+    "handgemachtesKaufen": "Handgemachtes kaufen",
+    "notizbuecherSchachtelnUndKarten": "Notizbücher, Schachteln und Karten.",
+    "eineAuszeitNehmen": "Eine Auszeit nehmen",
+    "ruhigGestaltenInDeinem": "Ruhig gestalten, in deinem Tempo.",
+    "etwasVerschenken": "Etwas verschenken",
+    "gutscheineFuerKurseUnd": "Gutscheine für Kurse und mehr.",
+    "dasAtelier": "Das Atelier",
+    "unserAtelierIstEin": "Unser Atelier ist ein heller Raum mit grossen Tischen. Hier binden, schöpfen, drucken und basteln Kinder und Erwachsene, meistens in kleinen Gruppen.",
+    "marianneHolenstein": "Marianne Holenstein",
+    "inhaberinBuchbindenUndPapier": "Inhaberin · Buchbinden und Papier",
+    "elenaBorlini": "Elena Borlini",
+    "inhaberinStempelnUndPapierschoepfen": "Inhaberin · Stempeln und Papierschöpfen",
+    "mehrUeberUns": "Mehr über uns",
+    "druckenMitFarbeUnd": "Drucken mit Farbe und Rolle",
+    "dieTuerkiseWand": "Die türkise Wand",
+    "kurse": "Kurse",
+    "baldImAtelier": "Bald im <em>Atelier</em>",
+    "alleTermine": "Alle Termine",
+    "dieNaechstenKurseSind": "Die nächsten Kurse sind bald da.",
+    "wirPlanenGeradeDas": "Wir planen gerade das nächste Programm. Schreib uns, wenn du etwas Bestimmtes suchst.",
+    "kursAnfragen": "Kurs anfragen",
+    "keinPassenderTermin": "Kein passender Termin?",
+    "schreibUnsFuerGruppen": "Schreib uns. Für Gruppen und Geburtstage finden wir einen eigenen Termin.",
+    "fuerKinderJedenMittwoch": "Für Kinder · Jeden Mittwoch",
+    "kreativWerkstatt": "Kreativ<em>werkstatt</em>",
+    "jedenMittwochnachmittagEinNeues": "Jeden Mittwochnachmittag ein neues Projekt: malen, basteln, drucken oder werken. Für Kinder von 6 bis 11 Jahren.",
+    "n1400Bis16": "14:00 bis 16:30",
+    "materialUndZvieriInklusive": "Material und Zvieri inklusive",
+    "einstiegJederzeit": "Einstieg jederzeit",
+    "termineAnsehen": "Termine ansehen",
+    "techniken": "Techniken",
+    "wasDuBeiUns": "Was du bei uns <em>lernen kannst</em>",
+    "alleTechniken": "Alle Techniken",
+    "naechsterKurs": "Nächster Kurs: {next}",
+    "fahrUeberEineTechnik": "Fahr über eine Technik",
+    "shop": "Shop",
+    "handgemachtZumMitnehmen": "Handgemacht <em>zum Mitnehmen</em>",
+    "zumShop": "Zum Shop",
+    "verfuegbar": "Verfügbar",
+    "teeschachtel": "Teeschachtel",
+    "einatmen": "Einatmen",
+    "ausatmen": "Ausatmen",
+    "auszeit": "Auszeit",
+    "auszeitImAtelier": "Auszeit im <em>Atelier</em>",
+    "manchmalBrauchtManEinfach": "Manchmal braucht man einfach Ruhe. Bei uns kannst du in deinem Tempo malen oder nur am Tisch sitzen und einen Tee trinken.",
+    "mehrZurAuszeit": "Mehr zur Auszeit",
+    "fuerFirmen": "Für Firmen",
+    "teameventsUndGeschenkeVon": "Teamevents und Geschenke von Hand.",
+    "einGemeinsamerAbendIm": "Ein gemeinsamer Abend im Atelier oder kleine Werke für eure Kundschaft.",
+    "mehrErfahren": "Mehr erfahren",
+    "raeumeMieten": "Räume mieten",
+    "dasAtelierMieten": "Das Atelier mieten.",
+    "fuerWorkshopsUndGeburtstage": "Für Workshops und Geburtstage, oder für dich allein, wenn du in Ruhe kreativ sein willst.",
+    "raumAnsehen": "Raum ansehen",
+    "gutscheinGestalten": "Gutschein gestalten",
+    "gutschein": "Gutschein",
+    "einKursFuerDich": "Ein Kurs<br></br><em>für dich.</em>",
+    "atelierTuerkis": "Atelier Türkis",
+    "nr0127": "Nr. 0127",
+    "gutscheine": "Gutscheine",
+    "gutscheineZumVerschenken": "Gutscheine <em>zum Verschenken</em>",
+    "fuerEinenKursOder": "Für einen Kurs oder einen Betrag nach Wahl. Wir schreiben ihn von Hand. Du holst ihn ab oder bekommst ihn per E-Mail.",
+    "besuch": "Besuch",
+    "kommVorbei": "Komm vorbei.",
+    "atelierTuerkisWolfensbergstrasse9": "Atelier Türkis<br></br>Wolfensbergstrasse 9<br></br>9113 Degersheim",
+    "ausserhalbDerKurseSind": "Ausserhalb der Kurse sind wir nach Absprache da.",
+    "whatsapp": "WhatsApp",
+    "eMail": "E-Mail",
+    "wolfensbergstrasse": "Wolfensbergstrasse",
+    "hauptstrasse": "Hauptstrasse",
+    "bahnhofstrasse": "Bahnhofstrasse",
+    "taastrasse": "Taastrasse",
+    "routePlanen": "Route planen",
+    "googleMaps": "Google Maps",
+    "appleKarten": "Apple Karten",
+    "n": "N",
+    "bahnhof": "Bahnhof"
   },
-  "technique": {
-    "malen": "Malen",
-    "zeichnen": "Zeichnen",
-    "papier": "Papier & Lettering",
-    "textil": "Textil & Nähen",
-    "experimentell": "Experimentell",
-    "kinder": "Für Kinder"
+  "techniken": {
+    "techniken": "Techniken",
+    "dasGanzeJahr": "Das ganze Jahr",
+    "wasMoechtestDuAusprobieren": "Was möchtest du <em>ausprobieren?</em>",
+    "dieseFuenfTechnikenBieten": "Diese fünf Techniken bieten wir das ganze Jahr an. Dazu kommen Kurse zur Jahreszeit und besondere Themen.",
+    "mehr": "Mehr",
+    "ohneFesteTechnik": "Ohne feste Technik",
+    "saisonalUndBesonders": "Saisonal und <em>besonders</em>",
+    "mancheKurseGibtEs": "Manche Kurse gibt es nur zu bestimmten Zeiten, zum Beispiel vor Weihnachten. Andere haben ein eigenes Thema, etwa Nähen. Sie gehören zu keiner festen Technik.",
+    "fuerKinderJedenMittwoch": "Für Kinder · Jeden Mittwoch",
+    "kreativwerkstatt": "Kreativwerkstatt",
+    "jedeWocheEinNeues": "Jede Woche ein neues Projekt, ohne feste Technik.",
+    "nichtSicherWasZu": "Nicht sicher, was zu dir passt?",
+    "schreibUnsWoraufDu": "Schreib uns, worauf du Lust hast. Wir helfen dir bei der Wahl.",
+    "kursAnfragen": "Kurs anfragen",
+    "buehne": {
+      "naechsterKurs": "Nächster Kurs: {next}",
+      "terminFolgt": "Nächster Termin folgt",
+      "fahrUeberEineTechnik": "Fahr über eine Technik"
+    },
+    "kurz": {
+      "buchbinden": "Aus Karton, Buchbindeleinen und Bildern entsteht dein eigenes Notizbuch, Tagebuch oder Journal. Von Hand geheftet, mit Nadel und Faden.",
+      "papier": "Aus Zeitungen, Eierkartons und farbigen Servietten rühren wir eine Pulpe an und schöpfen daraus unser eigenes Papier. Kein Blatt gleicht dem anderen.",
+      "cyanotypie": "Pflanzen auf lichtempfindlichem Papier, dazu etwas Sonne. Nach dem Auswaschen leuchtet das Blatt tiefblau, und die Pflanze bleibt als heller Abdruck.",
+      "kartonage": "Aus Karton und Buchbindeleinen baust du deine eigene Schachtel. Grösse, Form und Anzahl Fächer bestimmst du selbst.",
+      "stempeln": "Du schnitzt deinen eigenen kleinen Stempel, etwa fünf auf fünf Zentimeter, und druckst damit Karten, Anhänger und Geschenkpapier."
+    },
+    "seite": {
+      "buchbinden": {
+        "text": "Aus Karton, Buchbindeleinen, schönem Papier und Bildern entsteht dein eigenes Notizbuch, Tagebuch, Journal oder Fotoalbum. Wir heften von Hand, mit Nadel und Leinenfaden, so wie Bücher seit Jahrhunderten gebunden werden.",
+        "fuer": "Erwachsene und Jugendliche",
+        "dauer": "3 Stunden",
+        "preis": "CHF 50, Material inklusive",
+        "klein": "Einband anreiben",
+        "schritte": {
+          "1": {
+            "titel": "Falzen und Lagen",
+            "text": "Papier sauber falzen und zu Lagen ordnen. Daraus wird der Buchblock."
+          },
+          "2": {
+            "titel": "Heften",
+            "text": "Löcher vorstechen und die Lagen mit Nadel und Faden verbinden, auf Wunsch mit sichtbaren Stichen."
+          },
+          "3": {
+            "titel": "Einband",
+            "text": "Karton zuschneiden und mit Buchbindeleinen, Papier oder eigenen Bildern beziehen."
+          },
+          "4": {
+            "titel": "Fertigstellen",
+            "text": "Vorsatz einkleben, Buch pressen und trocknen lassen. Fertig ist dein Unikat."
+          }
+        },
+        "anfrage": "Frag einen Buchbindekurs an, für dich, deine Familie oder dein Team.",
+        "galerie": {
+          "1": "Leinen in Pink und Gold",
+          "2": "Dunkelblaues Leinen",
+          "3": "Bilder für den Einband"
+        }
+      },
+      "papier": {
+        "text": "Aus Zeitungen, Eierkartons und farbigen Servietten rühren wir eine Pulpe an und schöpfen daraus unser eigenes Papier. Wir legen Blüten, Gräser oder Fäden ein und mischen Farben. Es bleibt viel Zeit zum Experimentieren.",
+        "fuer": "Erwachsene, Kinder und Jugendliche",
+        "dauer": "3 Stunden",
+        "preis": "CHF 50, Material inklusive",
+        "klein": "Blüten auflegen",
+        "schritte": {
+          "1": {
+            "titel": "Pulpe anrühren",
+            "text": "Altpapier einweichen und fein mixen. Servietten geben dem Papier Farbe."
+          },
+          "2": {
+            "titel": "Schöpfen",
+            "text": "Mit dem Schöpfrahmen eine dünne Schicht Fasern aus der Wanne heben. Mehr Pulpe gibt dickeres Papier."
+          },
+          "3": {
+            "titel": "Gestalten",
+            "text": "Blüten, Gräser oder Fäden auf das nasse Blatt legen. Jedes Blatt wird anders."
+          },
+          "4": {
+            "titel": "Pressen und trocknen",
+            "text": "Das Blatt vom Sieb abnehmen, pressen und in Ruhe trocknen lassen."
+          }
+        },
+        "anfrage": "Frag einen Kurs im Papierschöpfen an, für dich, deine Familie oder eine Gruppe.",
+        "galerie": {
+          "1": "Schafgarbe auf nassem Papier",
+          "2": "Die Bütte mit Pulpe",
+          "3": "Bögen beim Trocknen"
+        }
+      },
+      "cyanotypie": {
+        "text": "Cyanotypie ist eines der ältesten fotografischen Verfahren, ganz ohne Kamera. Wir legen Pflanzen auf präpariertes Papier und lassen die Sonne arbeiten. Beim Auswaschen erscheint das tiefe Cyanblau, und die Pflanze bleibt als feiner, heller Abdruck stehen.",
+        "hinweis": "Für diesen Kurs brauchen wir Tageslicht, am schönsten mit Sonnenschein. Darum findet er im Frühling und Sommer statt.",
+        "fuer": "Erwachsene, Kinder und Jugendliche",
+        "dauer": "3 Stunden",
+        "preis": "CHF 50, Material inklusive",
+        "klein": "Blüten unter Glas",
+        "schritte": {
+          "1": {
+            "titel": "Pflanzen wählen",
+            "text": "Gräser, Farne und Blüten mit schöner Silhouette sammeln und auslegen."
+          },
+          "2": {
+            "titel": "Belichten",
+            "text": "Das Blatt kommt ins Sonnenlicht. Wie lange, entscheidet die Sonne an diesem Tag."
+          },
+          "3": {
+            "titel": "Auswaschen",
+            "text": "Im Wasser erscheint das Blau, und der Abdruck wird sichtbar."
+          },
+          "4": {
+            "titel": "Weiterverarbeiten",
+            "text": "Je nach Zeit machen wir aus den Blättern Karten, Bilder oder einen Einband."
+          }
+        },
+        "anfrage": "Frag eine Cyanotypie an, für dich, deine Familie oder dein Team.",
+        "galerie": {
+          "1": "Feder und Schmetterlinge",
+          "2": "Hefte mit Cyanotypie-Einband",
+          "3": "Auch Kinder lieben das Blau"
+        }
+      },
+      "kartonage": {
+        "text": "Aus Karton und Buchbindeleinen baust du deine eigene Schachtel: eine Teeschachtel, eine Box für Krimskrams oder ein Geschenk mit Deckel. Grösse, Form und Anzahl Fächer sind frei wählbar.",
+        "fuer": "Erwachsene und Jugendliche",
+        "dauer": "5 Stunden",
+        "preis": "CHF 70, Material inklusive",
+        "klein": "Stülpdeckel in Graublau",
+        "schritte": {
+          "1": {
+            "titel": "Planen",
+            "text": "Masse, Form und Fächer festlegen. Ein bisschen rechnen gehört dazu."
+          },
+          "2": {
+            "titel": "Zuschneiden",
+            "text": "Karton genau zuschneiden, rillen und die Kanten sauber vorbereiten."
+          },
+          "3": {
+            "titel": "Bauen",
+            "text": "Wände verleimen, Boden einsetzen, Fächer einpassen."
+          },
+          "4": {
+            "titel": "Beziehen",
+            "text": "Mit Buchbindeleinen und Papier beziehen und die Ecken sauber einschlagen."
+          }
+        },
+        "anfrage": "Frag einen Kartonagekurs an, für dich, deine Familie oder dein Team.",
+        "galerie": {
+          "1": "Klappdeckel und Einsätze",
+          "2": "Acht Fächer in Pink und Gold",
+          "3": "Eine Leinenbox für Karten"
+        }
+      },
+      "stempeln": {
+        "text": "Du schnitzt deinen eigenen kleinen Stempel, etwa fünf auf fünf Zentimeter. Ein Blatt, ein Vogel, deine Initialen. Damit gestaltest du Karten, Anhänger, Geschenkpapier oder sogar Stoff, die es so nirgends zu kaufen gibt.",
+        "fuer": "Kinder ab 9 Jahren und Erwachsene",
+        "dauer": "2 bis 3 Stunden",
+        "preis": "Material inklusive",
+        "klein": "Geschnitzter Stempel mit Abdruck daneben",
+        "schritte": {
+          "1": {
+            "titel": "Motiv zeichnen",
+            "text": "Eine Idee auf kleiner Fläche entwerfen. Schrift zeichnen wir spiegelverkehrt."
+          },
+          "2": {
+            "titel": "Übertragen",
+            "text": "Die Bleistiftskizze auf den Stempelgummi abreiben."
+          },
+          "3": {
+            "titel": "Schnitzen",
+            "text": "Mit dem Schnitzmesser alles wegnehmen, was nicht drucken soll."
+          },
+          "4": {
+            "titel": "Drucken",
+            "text": "Karten, Anhänger oder Geschenkpapier bestempeln, gern in mehreren Farben."
+          }
+        },
+        "anfrage": "Frag einen Stempelkurs an, für dich, deine Familie oder eine Gruppe.",
+        "galerie": {
+          "1": "Hände beim Schnitzen mit dem Messer",
+          "2": "Karten und Anhänger mit Stempeldruck",
+          "3": "Arbeiten aus einem Kurs"
+        }
+      }
+    },
+    "allgemein": {
+      "brotkrumen": "Brotkrumen",
+      "technik": "Technik",
+      "termineAnsehen": "Termine ansehen",
+      "kursAnfragen": "Kurs anfragen",
+      "inhalt": "Inhalt",
+      "wasDuLernst": "Was du lernst",
+      "termine": "Termine",
+      "aktuelleKurse": "Aktuelle Kurse",
+      "alleKurse": "Alle Kurse",
+      "keinTerminTitel": "Gerade ist kein Termin ausgeschrieben.",
+      "keinTerminText": "Frag uns einfach. Ab zwei Personen finden wir meistens einen Termin, der passt.",
+      "keinTerminPasst": "Kein Termin passt?",
+      "arbeiten": "Arbeiten",
+      "ausDemAtelier": "Aus dem Atelier",
+      "entdecken": "Entdecken",
+      "weitereTechniken": "Weitere Techniken",
+      "fotoFolgt": "Foto folgt"
+    },
+    "naechsterKurs": "Nächster Kurs {datum}"
   },
-  "whatsapp": {
-    "title": "Wem möchtest du schreiben?",
-    "lead": "Wähle eine Person, WhatsApp öffnet sich mit einer vorbereiteten Nachricht.",
-    "close": "Schliessen"
+  "kreativwerkstatt": {
+    "fuerKinder": "Für Kinder",
+    "jedenMittwoch": "Jeden Mittwoch",
+    "kreativWerkstatt": "Kreativ<em>werkstatt</em>",
+    "jedenMittwochnachmittagMalenBasteln": "Jeden Mittwochnachmittag malen, basteln und werken Kinder bei uns. Jedes Mal mit einem neuen Projekt.",
+    "materialUndZvieriInklusive": "Material und Zvieri inklusive",
+    "termineWaehlen": "Termine wählen",
+    "fragePerWhatsapp": "Frage per WhatsApp",
+    "einBlauesBildFrisch": "Ein blaues Bild, frisch aus dem Wasser",
+    "ablauf": "Ablauf",
+    "einNachmittagBeiUns": "Ein Nachmittag bei uns",
+    "ankommen": "Ankommen",
+    "jackeAufhaengenSchuerzeAn": "Jacke aufhängen, Schürze an, kurz erzählen.",
+    "projektDesTages": "Projekt des Tages",
+    "wirZeigenWieEs": "Wir zeigen, wie es geht. Dann probieren alle selbst.",
+    "zvieri": "Zvieri",
+    "einePauseMitFruechten": "Eine Pause mit Früchten und etwas Kleinem.",
+    "aufraeumen": "Aufräumen",
+    "gemeinsamDanachHoltIhr": "Gemeinsam. Danach holt ihr euer Kind ab.",
+    "anmelden": "Anmelden",
+    "waehleEinenOderMehrere": "Wähle einen oder mehrere Nachmittage. Die Anmeldung schickst du dann per WhatsApp.",
+    "deineAuswahl": "Deine Auswahl",
+    "nochKeinTerminGewaehlt": "Noch kein Termin gewählt.",
+    "proNachmittag": "Pro Nachmittag",
+    "perWhatsappAnmelden": "Per WhatsApp anmelden",
+    "wirBestaetigenJedenPlatz": "Wir bestätigen jeden Platz persönlich.",
+    "kosten": "Kosten",
+    "preise": "Preise",
+    "einNachmittag": "Ein Nachmittag",
+    "mitMaterialUndZvieri": "Mit Material und Zvieri",
+    "n4erAbo": "4er-Abo",
+    "vierNachmittageFreiWaehlbar": "Vier Nachmittage, frei wählbar",
+    "geschwister": "Geschwister",
+    "proNachmittagFuerDas": "Pro Nachmittag für das zweite Kind",
+    "eltern": "Eltern",
+    "fragenVonEltern": "Fragen von Eltern",
+    "mussMeinKindJeden": "Muss mein Kind jeden Mittwoch kommen?",
+    "neinJederNachmittagIst": "Nein. Jeder Nachmittag ist für sich. Ihr meldet euch einfach für die Termine an, die passen.",
+    "wasSollMeinKind": "Was soll mein Kind anziehen?",
+    "kleiderDieSchmutzigWerden": "Kleider, die schmutzig werden dürfen. Schürzen haben wir da.",
+    "wasIstMitAllergien": "Was ist mit Allergien?",
+    "sagtEsUnsBei": "Sagt es uns bei der Anmeldung. Wir passen das Zvieri an.",
+    "kannEinGeschwisterkindMitkommen": "Kann ein Geschwisterkind mitkommen?",
+    "gerneWennEsMindestens": "Gerne, wenn es mindestens 6 Jahre alt ist und noch ein Platz frei ist.",
+    "lieberEinenKindergeburtstag": "Lieber einen Kindergeburtstag?",
+    "zweiStundenBastelnMit": "Zwei Stunden basteln mit allen Gästen. Ihr wählt das Thema.",
+    "geburtstagAnfragen": "Geburtstag anfragen",
+    "seo": {
+      "titel": "Kreativwerkstatt für Kinder",
+      "beschreibung": "Jeden Mittwochnachmittag malen, basteln und werken Kinder im Atelier Türkis in Degersheim. Kleine Gruppe, Material und Zvieri inklusive."
+    },
+    "keineTermine": "Die nächsten Termine schreiben wir gerade aus. Frag uns gerne per WhatsApp.",
+    "plaetze": "{n, plural, =0 {Ausgebucht} =1 {Noch 1 Platz} other {Noch # Plätze}}",
+    "gewaehlt": "{n, plural, =1 {Nachmittag gewählt} other {Nachmittage gewählt}}",
+    "mittwochZeit": "Mittwoch, {von} bis {bis}",
+    "zeit": "{von} bis {bis}",
+    "hoechstens": "Höchstens {n} Kinder",
+    "weniger": "CHF {n} weniger",
+    "waAnmelden": "Hallo Atelier Türkis, ich möchte mein Kind für die Kreativwerkstatt anmelden: {termine}. Name und Alter des Kindes: ",
+    "waFrage": "Hallo Atelier Türkis, ich habe eine Frage zur Kreativwerkstatt: "
+  },
+  "anfrage": {
+    "anfrage": "Anfrage",
+    "unverbindlich": "Unverbindlich",
+    "eigenenKursAnfragen": "Eigenen Kurs <em>anfragen</em>",
+    "inWenigenSchrittenAm": "In wenigen Schritten. Am Ende ist deine WhatsApp-Nachricht schon vorbereitet.",
+    "artDerAnfrage": "Art der Anfrage",
+    "fuerEinenKursAnmelden": "Für einen Kurs anmelden",
+    "eigenenKursAnfragen2": "Eigenen Kurs anfragen",
+    "welcherKurs": "Welcher Kurs?",
+    "dieNaechstenTermineAlle": "Die nächsten Termine. Alle Kurse findest du unter <kurse>Kurse</kurse>.",
+    "wasMoechtestDuMachen": "Was möchtest du machen?",
+    "waehleEineTechnikWenn": "Wähle eine Technik. Wenn du unsicher bist, beraten wir dich gerne.",
+    "fuerWenIstEs": "Für wen ist es?",
+    "soKoennenWirGruppe": "So können wir Gruppe und Material planen.",
+    "personen": "Personen",
+    "alleDieMitmachen": "Alle, die mitmachen",
+    "einePersonWeniger": "Eine Person weniger",
+    "einePersonMehr": "Eine Person mehr",
+    "davonKinder": "Davon Kinder",
+    "unter16Jahren": "Unter 16 Jahren",
+    "einKindWeniger": "Ein Kind weniger",
+    "einKindMehr": "Ein Kind mehr",
+    "wannPasstEsDir": "Wann passt es dir?",
+    "mehrereAntwortenMoeglichDen": "Mehrere Antworten möglich. Den genauen Termin finden wir zusammen.",
+    "tage": "Tage",
+    "monat": "Monat",
+    "wieErreichenWirDich": "Wie erreichen wir dich?",
+    "wirAntwortenPersoenlichPer": "Wir antworten persönlich, per E-Mail oder WhatsApp.",
+    "text": " ",
+    "name": "Name",
+    "eMail": "E-Mail",
+    "telefonOptional": "Telefon (optional)",
+    "nachrichtOptional": "Nachricht (optional)",
+    "antwortLieberPerWhatsapp": "Antwort lieber per WhatsApp",
+    "zurueck": "Zurück",
+    "schrittVon": "Schritt <b>{stepNo}</b> von {stepTotal}",
+    "fastGeschafft": "Fast geschafft.",
+    "deineNachrichtIstIn": "Deine Nachricht ist in WhatsApp vorbereitet. Schick sie ab und wir melden uns persönlich bei dir.",
+    "whatsappOeffnen": "WhatsApp öffnen",
+    "zurStartseite": "Zur Startseite",
+    "neueAnfrage": "Neue Anfrage",
+    "deineAnfrage": "Deine Anfrage",
+    "uebersicht": "Übersicht",
+    "lieberDirektSchreibUns": "Lieber direkt? Schreib uns auf WhatsApp.",
+    "dieAnfrageIstUnverbindlich": "Die Anfrage ist unverbindlich. Preis und Termin bestätigen wir dir persönlich.",
+    "seo": {
+      "titel": "Kurs anfragen oder anmelden",
+      "beschreibung": "Für einen Kurs anmelden oder einen eigenen Kurs für Familie, Freundeskreis oder Team anfragen. Unverbindlich, in wenigen Schritten per WhatsApp."
+    },
+    "schritt": {
+      "kurs": "Kurs",
+      "technik": "Technik",
+      "wer": "Personen",
+      "wann": "Termin",
+      "kontakt": "Kontakt"
+    },
+    "wer": {
+      "allein": "Für mich",
+      "familie": "Familie",
+      "freunde": "Freundeskreis",
+      "firma": "Firma oder Team"
+    },
+    "tag": {
+      "abend": "Werktags abends",
+      "sa": "Samstag",
+      "so": "Sonntag",
+      "flex": "Ich bin flexibel"
+    },
+    "zeile": {
+      "art": "Art",
+      "kurs": "Kurs",
+      "technik": "Technik",
+      "thema": "Anlass",
+      "fuer": "Für",
+      "personen": "Personen",
+      "wann": "Wann"
+    },
+    "kursanmeldung": "Kursanmeldung",
+    "eigenerKurs": "Eigener Kurs",
+    "nochOffen": "Noch offen",
+    "nPersonen": "{n, plural, =1 {1 Person} other {# Personen}}",
+    "davonNKinder": "{n, plural, =1 {davon 1 Kind} other {davon # Kinder}}",
+    "weiter": "Weiter",
+    "perWhatsappSenden": "Per WhatsApp senden",
+    "uebersichtZu": "Übersicht einklappen",
+    "uebersichtAuf": "Übersicht ausklappen",
+    "nameFehlt": "Bitte schreib uns deinen Namen.",
+    "mailFalsch": "Diese E-Mail-Adresse stimmt noch nicht ganz.",
+    "keineKurse": "Gerade ist kein Termin ausgeschrieben. Frag gerne einen eigenen Kurs an.",
+    "waText": "Hallo Atelier Türkis, meine Anfrage: {angaben}. Mein Name: {name}",
+    "waMail": "E-Mail: {mail}",
+    "waTel": "Telefon: {tel}",
+    "waNachricht": "Nachricht: {text}",
+    "waAntwort": "Antwort gerne per WhatsApp",
+    "waDirekt": "Hallo Atelier Türkis, ich habe eine Frage: "
+  },
+  "shop": {
+    "shop": "Shop",
+    "ausDemAtelier": "Aus dem Atelier",
+    "schoenesAusDemAtelier": "Schönes aus <em>dem Atelier</em>",
+    "notizbuecherSchachtelnCyanotypienUnd": "Notizbücher, Schachteln, Cyanotypien und Karten. Alles ist bei uns im Atelier entstanden, vieles gibt es nur einmal.",
+    "vonHandGemacht": "Von Hand gemacht",
+    "direktBeiUnsAnfragen": "Direkt bei uns anfragen",
+    "abholenOderVersand": "Abholen oder Versand",
+    "detail": "Detail",
+    "neuImAtelier": "Neu im Atelier",
+    "nurVerfuegbare": "Nur verfügbare",
+    "fotoFolgt": "Foto folgt",
+    "unikat": "Unikat",
+    "reserviert": "Reserviert",
+    "ansehen": "Ansehen",
+    "hierHaengtGeradeNichts": "Hier hängt gerade nichts.",
+    "inDieserAuswahlIst": "In dieser Auswahl ist alles verkauft oder noch in Arbeit. Schau dir die anderen Stücke an.",
+    "allesZeigen": "Alles zeigen",
+    "soGehtEs": "So geht es",
+    "kaufen": "Kaufen",
+    "soKaufstDuBei": "So kaufst du <em>bei uns</em>",
+    "duSchreibstUnsDirekt": "Du schreibst uns direkt. Wir beantworten deine Fragen und klären Abholung oder Versand.",
+    "anfragen": "Anfragen",
+    "schreibUnsPerWhatsapp": "Schreib uns per WhatsApp. Wir beantworten jede Frage, auch zu Rahmen und Grösse.",
+    "reservieren": "Reservieren",
+    "aufWunschHaltenWir": "Auf Wunsch halten wir das Stück sieben Tage für dich zurück.",
+    "abholenOderLiefern": "Abholen oder liefern",
+    "duHolstEsIm": "Du holst es im Atelier ab oder wir schicken es dir gut verpackt.",
+    "aufBestellung": "Auf Bestellung",
+    "etwasNurFuerEuch": "Etwas nur für euch?",
+    "wirBindenUndGestalten": "Wir binden und gestalten auch im Auftrag. Für Firmen, Jubiläen oder ein besonderes Geschenk.",
+    "selbstMachen": "Selbst machen",
+    "lieberSelbstMachen": "Lieber selbst machen?",
+    "inUnserenKursenLernst": "In unseren Kursen lernst du, wie diese Sachen entstehen.",
+    "kat": {
+      "alle": "Alle",
+      "buecher": "Bücher",
+      "schachteln": "Schachteln",
+      "bilder": "Bilder",
+      "karten": "Karten",
+      "kleines": "Kleines"
+    },
+    "sort": {
+      "neu": "Neueste zuerst",
+      "unikat": "Unikate zuerst",
+      "az": "Von A bis Z"
+    },
+    "seo": {
+      "titel": "Shop",
+      "beschreibung": "Notizbücher, Schachteln, Cyanotypien und Karten, von Hand gemacht im Atelier Türkis in Degersheim. Direkt bei uns anfragen, abholen oder schicken lassen."
+    },
+    "von": "von {name}"
+  },
+  "werk": {
+    "brotkrumen": "Brotkrumen",
+    "shop": "Shop",
+    "zumVergroessernDarueberfahren": "Zum Vergrössern darüberfahren",
+    "zumVergroessernTippen": "Zum Vergrössern tippen",
+    "detailAusDerNaehe": "Detail aus der Nähe",
+    "sofa200CmBreit": "Sofa 200 cm breit · Werk massstabsgetreu",
+    "wandfarbe": "Wandfarbe",
+    "von": "von <b>{by}</b>",
+    "perWhatsappAnfragen": "Per WhatsApp anfragen",
+    "n7TageReservierenLassen": "7 Tage reservieren lassen",
+    "imAtelierAnsehen": "Im Atelier ansehen",
+    "persoenlicheBeratungDirektIm": "Persönliche Beratung, direkt im Atelier",
+    "abholungImAtelierOder": "Abholung im Atelier oder Versand nach Absprache",
+    "einOriginalKeinDruck": "Ein Original, kein Druck",
+    "selbstAusprobieren": "Selbst ausprobieren",
+    "mehr": "Mehr",
+    "weitereWerke": "Weitere Werke",
+    "zumShop": "Zum Shop",
+    "verfuegbar": "Verfügbar",
+    "reserviert": "Reserviert",
+    "ansicht": {
+      "werk": "Werk",
+      "bild": "Bild",
+      "detail": "Detail",
+      "weitere": "Ansicht {n}",
+      "wand": "An der Wand"
+    },
+    "wand": {
+      "kalkweiss": "Kalkweiss",
+      "greige": "Greige",
+      "salbei": "Salbei",
+      "nacht": "Nacht"
+    },
+    "waAnfrage": "Hallo Atelier Türkis, ich interessiere mich für «{titel}»{angaben}. Ist es noch verfügbar? ",
+    "waReservieren": "Hallo Atelier Türkis, könnt ihr mir «{titel}» für 7 Tage reservieren? Mein Name: ",
+    "waAnsehen": "Hallo Atelier Türkis, ich würde «{titel}» gerne im Atelier ansehen. Wann passt es euch? ",
+    "waAehnlich": "Hallo Atelier Türkis, mir gefällt «{titel}». Macht ihr etwas Ähnliches? ",
+    "etwasAehnliches": "Nach etwas Ähnlichem fragen",
+    "selbst": {
+      "buchbinden": "Dein eigenes <em>Notizbuch</em>",
+      "kartonage": "Deine eigene <em>Schachtel</em>",
+      "cyanotypie": "Dein eigenes <em>Blau</em>",
+      "stempeln": "Dein eigener <em>Stempel</em>",
+      "papier": "Dein eigenes <em>Papier</em>"
+    },
+    "techniken": "Mehr über {technik}"
+  },
+  "atelier": {
+    "atelier": "Atelier",
+    "ueberUns": "Über uns",
+    "dasSindWir": "Das sind <em>wir.</em>",
+    "atelierTuerkisIstEin": "Atelier Türkis ist ein kleines Kunstatelier in Degersheim. Marianne und Elena führen es, und viele Menschen kommen zum Binden, Schöpfen und Gestalten.",
+    "unserAtelier": "Unser Atelier",
+    "geschichte": "Geschichte",
+    "beiUnsKommenKinder": "Bei uns kommen Kinder, Familien und Erwachsene zusammen, um etwas mit den Händen zu machen. Niemand muss etwas können.",
+    "wannUndWieDas": "[Wann und wie das Atelier entstanden ist. Zwei bis drei Sätze in euren eigenen Worten.]",
+    "menschen": "Menschen",
+    "dieInhaberinnen": "Die Inhaberinnen",
+    "wirLeitenDieKurse": "Wir leiten die Kurse selbst und sind fast immer im Atelier.",
+    "ganzeGeschichte": "Ganze Geschichte",
+    "inhaberin": "Inhaberin",
+    "ganzeGeschichteLesen": "Ganze Geschichte lesen",
+    "schliessen": "Schliessen",
+    "kurseAnsehen": "Kurse ansehen",
+    "nachrichtSchreiben": "Nachricht schreiben",
+    "haltung": "Haltung",
+    "wasUnsWichtigIst": "Was uns wichtig ist",
+    "leicht": "Leicht.",
+    "niemandMussEtwasKoennen": "Niemand muss etwas können. Wir fangen gemeinsam an.",
+    "lebendig": "Lebendig.",
+    "papierLeimUndWasser": "Papier, Leim und Wasser. Es darf auch kleben und tropfen.",
+    "praezise": "Präzise.",
+    "gutesMaterialKlareAnleitung": "Gutes Material, klare Anleitung und kleine Gruppen.",
+    "derRaum": "Der Raum",
+    "raumMieten": "Raum mieten",
+    "besuch": "Besuch",
+    "kommVorbei": "Komm vorbei.",
+    "kurseNachProgrammBesuche": "Kurse nach Programm. Besuche gerne nach Absprache.",
+    "whatsapp": "WhatsApp",
+    "eMail": "E-Mail",
+    "person": {
+      "marianne": {
+        "name": "Marianne <em>Holenstein</em>",
+        "mehr": "Mehr über Marianne Holenstein",
+        "lead": "«Ich liebe es, mich mit Materialien zu umgeben und neue Techniken auszuprobieren.»",
+        "fakten": {
+          "1": {
+            "titel": "Früher",
+            "text": "40 Jahre Lehrerin an der Volksschule"
+          },
+          "2": {
+            "titel": "Gerade fasziniert von",
+            "text": "Buchbinden"
+          },
+          "3": {
+            "titel": "Am liebsten",
+            "text": "Tageskurse mit gemeinsamem Mittagessen"
+          }
+        },
+        "geschichte": {
+          "1": "Nach 40 Jahren unterrichten auf verschiedenen Stufen der Volksschule widme ich mich nun meiner Leidenschaft fürs kreative Arbeiten. Ich liebe es, mich mit Materialien zu umgeben und neue Techniken auszuprobieren. Kinder und Erwachsene für eine gestalterische Arbeit anzuregen, bereitet mir grosse Freude.",
+          "2": "Im Moment fasziniert mich das Buchbinden sehr. Die Arbeit mit Bildern, schönem Papier und Buchbindeleinen ist sehr inspirierend. Am Schluss ein persönliches Notizbuch, Tagebuch oder Fotoalbum in den Händen zu haben, freut mich sehr.",
+          "3": "Nebst Buchbinden biete ich auch Kartonage, Cyanotypie, Papier schöpfen und Pappmachéfiguren an."
+        },
+        "zitat": "Für mich persönlich sind Tageskurse am schönsten. Da bleibt genügend Zeit zum gegenseitigen Austausch beim gemeinsamen Mittagessen."
+      },
+      "elena": {
+        "name": "Elena <em>Borlini</em>",
+        "mehr": "Mehr über Elena Borlini",
+        "lead": "«Aus einem einfachen Material etwas ganz Eigenes machen, das ist für mich das Schönste.»",
+        "fakten": {
+          "1": {
+            "titel": "Im Atelier",
+            "text": "Mitinhaberin, zusammen mit Marianne"
+          },
+          "2": {
+            "titel": "Gerade fasziniert von",
+            "text": "Stempel schnitzen"
+          },
+          "3": {
+            "titel": "Am liebsten",
+            "text": "Kurse, aus denen alle etwas mitnehmen"
+          }
+        },
+        "geschichte": {
+          "1": "Ich führe das Atelier zusammen mit Marianne. Mich begeistert, wie viel in ganz einfachen Dingen steckt: ein Stück Karton, ein Bogen Papier, ein kleiner Block Stempelgummi. Man muss nur anfangen.",
+          "2": "Am liebsten schnitze ich Stempel. Ein Motiv, nicht grösser als fünf auf fünf Zentimeter, und plötzlich lassen sich Karten, Anhänger und Geschenkpapier gestalten, die es so nirgends zu kaufen gibt. Genauso gern stehe ich mit nassen Händen an der Wanne und schöpfe Papier.",
+          "3": "Im Atelier schaue ich, dass sich alle wohlfühlen. Der Tee steht bereit, das Material liegt griffbereit, und niemand muss Angst haben, etwas falsch zu machen."
+        },
+        "zitat": "Ich mag den Moment, wenn jemand sein fertiges Stück anschaut und ganz leise sagt: Das habe ich gemacht."
+      }
+    },
+    "koennen": {
+      "buchbinden": "Buchbinden",
+      "kartonage": "Kartonage",
+      "cyanotypie": "Cyanotypie",
+      "papier": "Papier schöpfen",
+      "pappmache": "Pappmaché",
+      "stempeln": "Stempeln"
+    },
+    "seo": {
+      "titel": "Das Atelier und wir",
+      "beschreibung": "Marianne Holenstein und Elena Borlini führen das Atelier Türkis in Degersheim. Lerne uns kennen und komm vorbei."
+    }
+  },
+  "auszeit": {
+    "auszeit": "Auszeit",
+    "imAtelier": "Im Atelier",
+    "zeitFuerDichOhne": "Zeit für dich, <em>ohne Programm.</em>",
+    "mancheKommenNachEiner": "Manche kommen nach einer Krankheit zu uns, andere brauchen einfach eine Pause. Du kannst malen, etwas ausprobieren oder bei einem Tee am Tisch sitzen.",
+    "kurzSchreiben": "Kurz schreiben",
+    "wieEsFunktioniert": "Wie es funktioniert",
+    "atmeMit": "Atme mit",
+    "einatmen": "Einatmen",
+    "ausatmen": "Ausatmen",
+    "fuerDich": "Für dich",
+    "fuerWenIstDas": "Für wen ist das?",
+    "nachEinerKrankheit": "Nach einer Krankheit",
+    "wennDuLangsamWieder": "Wenn du langsam wieder zu Kräften kommst.",
+    "inEinerSchwerenZeit": "In einer schweren Zeit",
+    "wennDirGeradeVieles": "Wenn dir gerade vieles zu viel ist.",
+    "wennDuRuheBrauchst": "Wenn du Ruhe brauchst",
+    "einfachEinPaarStunden": "Einfach ein paar Stunden für dich.",
+    "einfachSo": "Einfach so",
+    "duBrauchstKeinenGrund": "Du brauchst keinen Grund.",
+    "vorOrt": "Vor Ort",
+    "wasDuBeiUns": "Was du bei uns <em>findest</em>",
+    "esGibtKeinProgramm": "Es gibt kein Programm. Du entscheidest selbst, was du machst.",
+    "einPlatzAmFenster": "Ein Platz am Fenster",
+    "einRuhigerPlatz": "Ein ruhiger Platz",
+    "amGrossenTischOder": "Am grossen Tisch oder am Fenster.",
+    "teeUndWasser": "Tee und Wasser",
+    "bedienDichEinfach": "Bedien dich einfach.",
+    "material": "Material",
+    "papierFarbenUndStempel": "Papier, Farben und Stempel, wenn du Lust hast.",
+    "hilfeWennDuSie": "Hilfe, wenn du sie möchtest",
+    "wirZeigenDirGerne": "Wir zeigen dir gerne etwas.",
+    "deinTempo": "Dein Tempo",
+    "duKommstUndGehst": "Du kommst und gehst, wann es für dich passt.",
+    "formate": "Formate",
+    "dreiMoeglichkeiten": "Drei Möglichkeiten",
+    "offenesAtelier": "Offenes Atelier",
+    "wochentagZeit": "[Wochentag, Zeit]",
+    "kommVorbeiUndBleib": "Komm vorbei und bleib, so lange du magst. Schreib uns vorher kurz.",
+    "preisAufAnfrage": "Preis auf Anfrage",
+    "begleiteteStunde": "Begleitete Stunde",
+    "nachAbsprache": "Nach Absprache",
+    "eineStundeMitEiner": "Eine Stunde mit einer von uns. Wir malen zusammen oder probieren etwas Neues aus.",
+    "halberTag": "Halber Tag",
+    "einVormittagOderNachmittag": "Ein Vormittag oder Nachmittag im Atelier, mit Tee und Material.",
+    "wichtigWirSindKeine": "<b>Wichtig:</b> Wir sind keine Therapeutinnen. Die Auszeit ersetzt keine Therapie, kann aber guttun.",
+    "schreibUnsEineKurze": "Schreib uns <em>eine kurze Nachricht.</em>",
+    "wirMeldenUnsUnd": "Wir melden uns und finden zusammen einen Termin.",
+    "whatsapp": "WhatsApp",
+    "eineAuszeitVerschenken": "Eine Auszeit verschenken",
+    "seo": {
+      "titel": "Auszeit im Atelier",
+      "beschreibung": "Ein ruhiger Platz zum Malen, Ausprobieren oder Teetrinken. Für alle, die nach einer Krankheit oder im Alltag eine Pause brauchen."
+    },
+    "waCalm": "Hallo, ich interessiere mich für eine Auszeit im Atelier. ",
+    "hinweisAn": "Atme mit dem Kreis. Nochmals tippen zum Beenden.",
+    "hinweisAus": "Tippe auf den Kreis, wenn du kurz durchatmen möchtest."
+  },
+  "raeume": {
+    "raeume": "Räume",
+    "atelierMieten": "Atelier mieten",
+    "dasAtelierMieten": "Das Atelier <em>mieten</em>",
+    "einHellerRaumMit": "Ein heller Raum mit zwei Kunsttischen, Teetisch und Lavabo. Für Workshops und Geburtstage, oder für dich allein, wenn du in Ruhe kreativ sein willst.",
+    "verfuegbarkeitAnfragen": "Verfügbarkeit anfragen",
+    "preise": "Preise",
+    "grosseTischeUndDie": "Grosse Tische und die Teeküche",
+    "ca90M": "ca. 90 m²",
+    "flaeche910M": "Fläche, 9 × 10 m",
+    "bis16": "bis 16",
+    "personenAnDenTischen": "Personen an den Tischen",
+    "kunsttische": "Kunsttische",
+    "viel": "Viel",
+    "tageslicht": "Tageslicht",
+    "grundriss": "Grundriss",
+    "derRaumImUeberblick": "Der Raum im Überblick",
+    "tippeAufEinenPunkt": "Tippe auf einen Punkt im Plan.",
+    "grundrissDesAteliers": "Grundriss des Ateliers",
+    "ca9M": "ca. 9 m",
+    "ca10M": "ca. 10 m",
+    "fenster": "Fenster",
+    "eingang": "Eingang",
+    "lavabo": "Lavabo",
+    "glaeser": "Gläser",
+    "regale": "Regale",
+    "regal": "Regal",
+    "teetisch": "Teetisch",
+    "kunsttisch": "Kunsttisch",
+    "n": "N",
+    "grundrissSchematischNichtMassstaeblich": "Grundriss schematisch, nicht massstäblich",
+    "ideen": "Ideen",
+    "wofuerDerRaumPasst": "Wofür der Raum passt",
+    "workshopLeiten": "Workshop leiten",
+    "fuerKursleitendeDieEinen": "Für Kursleitende, die einen Raum suchen.",
+    "fuerDichAllein": "Für dich allein",
+    "inRuheKreativSein": "In Ruhe kreativ sein, auch nur für ein paar Stunden.",
+    "geburtstag": "Geburtstag",
+    "mitMaterialUndAnleitung": "Mit Material und Anleitung, wenn ihr wollt.",
+    "sitzung": "Sitzung",
+    "anGrossenTischenStatt": "An grossen Tischen statt im Büro.",
+    "kosten": "Kosten",
+    "inklusiveTischeStuehleWasser": "Inklusive Tische, Stühle, Wasser, Tee und Reinigung. Material und Anleitung auf Wunsch.",
+    "proStunde": "Pro Stunde",
+    "chf15": "CHF 15",
+    "bis3Stunden": "Bis 3 Stunden",
+    "halberTag": "Halber Tag",
+    "chf50": "CHF 50",
+    "n4Stunden": "4 Stunden",
+    "ganzerTag": "Ganzer Tag",
+    "chf80": "CHF 80",
+    "n8Stunden": "8 Stunden",
+    "dazwischenRechnenWirAnteilig": "Dazwischen rechnen wir anteilig und runden auf 5 Franken. Unten siehst du den genauen Preis für deine Zeit.",
+    "verfuegbarkeit": "Verfügbarkeit",
+    "wannBrauchstDuDen": "Wann brauchst du <em>den Raum?</em>",
+    "waehleDatumZeitUnd": "Wähle Datum, Zeit und Gruppe. Die Nachricht ist dann schon für dich vorbereitet.",
+    "datum": "Datum",
+    "beginn": "Beginn",
+    "dauer": "Dauer",
+    "eineStundeWeniger": "Eine Stunde weniger",
+    "std": "{h}<small>Std.</small>",
+    "eineStundeMehr": "Eine Stunde mehr",
+    "personen": "Personen",
+    "weniger": "Weniger",
+    "mehr": "Mehr",
+    "perWhatsappAnfragen": "Per WhatsApp anfragen",
+    "seo": {
+      "titel": "Atelier mieten",
+      "beschreibung": "Heller Raum mit zwei Kunsttischen, Teetisch und Lavabo in Degersheim. Ab CHF 15 pro Stunde, für Workshops, Geburtstage oder dich allein."
+    },
+    "zone": {
+      "lavabo": {
+        "titel": "Lavabo und Gläser",
+        "text": "Warmes Wasser für Pinsel, Hände und Ton. Daneben ein kleines Regal mit Gläsern."
+      },
+      "tee": {
+        "titel": "Teetisch",
+        "text": "Der Platz zum Ankommen, für Pausen und Gespräche. Acht Stühle rund um den Tisch."
+      },
+      "kunst1": {
+        "titel": "Kunsttisch",
+        "text": "Grosser Arbeitstisch mit abwaschbarer Decke und Platz für bis zu acht Personen."
+      },
+      "kunst2": {
+        "titel": "Zweiter Kunsttisch",
+        "text": "Nah an den Fenstern, ideal für Kinder und kleinere Gruppen."
+      },
+      "regale": {
+        "titel": "Materialregale",
+        "text": "Papier, Farben, Ton und Werkzeug. Nutzung nach Absprache."
+      },
+      "eingang": {
+        "titel": "Eingang",
+        "text": "[Stufenlos erreichbar? Bitte ergänzen.]"
+      }
+    },
+    "tarif": {
+      "0": {
+        "name": "Stunden",
+        "text": "bis 3 Std."
+      },
+      "1": {
+        "name": "Halber Tag",
+        "text": "ab 4 Std."
+      },
+      "2": {
+        "name": "Ganzer Tag",
+        "text": "ab 8 Std."
+      }
+    },
+    "hinweis": {
+      "stunden": "{h} × CHF 15. Ab 4 Stunden gilt der halbe Tag.",
+      "halb": "Halber Tag. Ab 8 Stunden gilt der ganze Tag.",
+      "ganz": "Ganzer Tag.",
+      "plus": "{tarif} und {stunden} dazu, anteilig gerechnet und auf 5 Franken gerundet."
+    },
+    "stunden": "{n, plural, =1 {1 Stunde} other {# Stunden}}",
+    "nPersonen": "{n, plural, =1 {1 Person} other {# Personen}}",
+    "vonBis": "{von} bis {bis}",
+    "waRaum": "Hallo Atelier Türkis, ich möchte den Raum mieten: {angaben}, {preis}. Anlass: "
+  },
+  "firmen": {
+    "firmen": "Firmen",
+    "teamsUndGruppen": "Teams und Gruppen",
+    "fuerFirmenUndTeams": "Für Firmen <em>und Teams</em>",
+    "wirBietenTeameventsIm": "Wir bieten Teamevents im Atelier an und machen kleine Geschenke von Hand, zum Beispiel für eure Kundschaft.",
+    "teameventAnfragen": "Teamevent anfragen",
+    "werkeAufBestellung": "Werke auf Bestellung",
+    "platzFuerEuerTeam": "Platz für euer Team",
+    "teamevents": "Teamevents",
+    "teameventsImAtelier": "Teamevents im Atelier",
+    "bindenSchoepfenOderStempeln": "Binden, schöpfen oder stempeln, angeleitet und ohne Vorwissen. Für Teams von 6 bis 16 Personen.",
+    "teamabend": "Teamabend",
+    "n2Bis3Stunden": "2 bis 3 Stunden",
+    "n6Bis16Personen": "6 bis 16 Personen",
+    "nachFeierabendInsAtelier": "Nach Feierabend ins Atelier. Eine Technik, gemeinsam angeleitet, ohne Vorwissen.",
+    "chf50ProPerson": "CHF 50 pro Person",
+    "anfragen": "Anfragen",
+    "workshop": "Workshop",
+    "halberTag": "Halber Tag",
+    "mehrZeitFuerEin": "Mehr Zeit für ein Thema. Ideal als Teil eines Teamtags oder einer Retraite.",
+    "aufMass": "Auf Mass",
+    "nachAbsprache": "Nach Absprache",
+    "fuerKundenanlaesseJubilaeenOder": "Für Kundenanlässe, Jubiläen oder Lernende. Wir planen das Programm mit euch.",
+    "preisNachAbsprache": "Preis nach Absprache",
+    "auftragsarbeiten": "Auftragsarbeiten",
+    "werkeAufBestellung2": "Werke <em>auf Bestellung</em>",
+    "ihrBestelltWirMachen": "Ihr bestellt, wir machen es von Hand. Ein paar Beispiele aus dem Atelier.",
+    "buchbinden": "Buchbinden",
+    "notizbuecherFuersTeam": "Notizbücher fürs Team",
+    "vonHandGebundenAuf": "Von Hand gebunden, auf Wunsch mit eurem Logo oder euren Farben auf dem Einband.",
+    "mengeUndPreisAuf": "Menge und Preis auf Anfrage",
+    "stempeln": "Stempeln",
+    "kartenMitEigenemStempel": "Karten mit eigenem Stempel",
+    "fuerWeihnachtenJubilaeenOder": "Für Weihnachten, Jubiläen oder als Dankeschön an Kundinnen und Kunden.",
+    "kartonage": "Kartonage",
+    "schachtelnAlsGeschenk": "Schachteln als Geschenk",
+    "kleineSchachtelnMitFaechern": "Kleine Schachteln mit Fächern für Tee, Pralinen oder ein Präsent.",
+    "cyanotypie": "Cyanotypie",
+    "cyanotypienFuerDieWand": "Cyanotypien für die Wand",
+    "blauePflanzenbilderDieZu": "Blaue Pflanzenbilder, die zu euren Räumen passen.",
+    "papierschoepfen": "Papierschöpfen",
+    "handgeschoepftesPapier": "Handgeschöpftes Papier",
+    "fuerEinladungenMenuekartenOder": "Für Einladungen, Menükarten oder Namenskarten an Anlässen.",
+    "gaestebuchFuerEinenAnlass": "Gästebuch für einen Anlass",
+    "einGebundenesBuchFuer": "Ein gebundenes Buch für Jubiläum, Eröffnung oder Firmenfest.",
+    "ablauf": "Ablauf",
+    "soLaeuftEsAb": "So läuft es <em>ab</em>",
+    "dreiSchritteVonDer": "Drei Schritte, von der ersten Nachricht bis zum fertigen Stück in euren Händen.",
+    "gespraech": "Gespräch",
+    "ideeErzaehlen": "Idee erzählen",
+    "wasFuerWenWie": "Was, für wen, wie viele und bis wann. Ein kurzer Anruf oder eine Nachricht reicht.",
+    "whatsapp": "WhatsApp",
+    "eMail": "E-Mail",
+    "telefon": "Telefon",
+    "entwurf": "Entwurf",
+    "skizzeUndOfferte": "Skizze und Offerte",
+    "wirSchickenSkizzenMuster": "Wir schicken Skizzen, Muster aus Papier und Leinen und einen fairen Preis. Ihr entscheidet in Ruhe.",
+    "skizzen": "Skizzen",
+    "muster": "Muster",
+    "fixpreis": "Fixpreis",
+    "uebergabe": "Übergabe",
+    "herstellenUndUebergeben": "Herstellen und übergeben",
+    "wirMachenAllesVon": "Wir machen alles von Hand im Atelier und verpacken es sorgfältig. Ihr holt es ab, oder wir schicken es.",
+    "vonHand": "Von Hand",
+    "verpackt": "Verpackt",
+    "aufEurenTermin": "Auf euren Termin",
+    "erzaehltUnsEureIdee": "Erzählt uns <em>eure Idee.</em>",
+    "wirMeldenUnsMit": "Wir melden uns mit einem Vorschlag.",
+    "perWhatsapp": "Per WhatsApp",
+    "raumMieten": "Raum mieten",
+    "seo": {
+      "titel": "Für Firmen und Teams",
+      "beschreibung": "Teamevents im Atelier und handgemachte Geschenke auf Bestellung: Notizbücher, Karten, Schachteln und Cyanotypien aus Degersheim."
+    },
+    "waTeam": "Hallo Atelier Türkis, wir interessieren uns für ein Teamevent / eine Auftragsarbeit. Firma: , Anzahl Personen: , Wunschtermin: "
+  },
+  "gutscheine": {
+    "gutscheine": "Gutscheine",
+    "zumVerschenken": "Zum Verschenken",
+    "gutscheineZumVerschenken": "Gutscheine <em>zum Verschenken</em>",
+    "fuerEinenKursEine": "Für einen Kurs, eine Auszeit oder einen Betrag nach Wahl. Wir schreiben ihn von Hand. Du holst ihn ab oder bekommst ihn per E-Mail.",
+    "gutschein": "Gutschein",
+    "fuer": "Für <b>{toName}</b>",
+    "nr0127": "Nr. 0127",
+    "eineNachrichtFuerDich": "Eine Nachricht für dich",
+    "von": "Von <b>{fromName}</b>",
+    "atelierTuerkis": "Atelier Türkis",
+    "karteDrehen": "Karte drehen",
+    "n1WasMoechtestDu": "<i>1</i>Was möchtest du schenken?",
+    "n2FarbeDerKarte": "<i>2</i>Farbe der Karte",
+    "n3Persoenlich": "<i>3</i>Persönlich",
+    "text": " ",
+    "fuerWen": "Für wen",
+    "vonWem": "Von wem",
+    "nachrichtAufDerRueckseite": "Nachricht auf der Rückseite",
+    "n4WieKommtDer": "<i>4</i>Wie kommt der Gutschein zu dir?",
+    "perWhatsappBestellen": "Per WhatsApp bestellen",
+    "fragen": "Fragen",
+    "gutZuWissen": "Gut zu wissen",
+    "wieLangeIstEin": "Wie lange ist ein Gutschein gültig?",
+    "gueltigkeitZumBeispielZwei": "[Gültigkeit, zum Beispiel zwei Jahre ab Ausstellung. Bitte ergänzen.]",
+    "wieLoeseIchIhn": "Wie löse ich ihn ein?",
+    "beiDerAnmeldungPer": "Bei der Anmeldung per WhatsApp einfach die Gutschein-Nummer angeben. Den Rest machen wir.",
+    "kannIchEinenBetrag": "Kann ich einen Betrag für mehrere Kurse nutzen?",
+    "jaEinRestbetragBleibt": "Ja. Ein Restbetrag bleibt auf dem Gutschein und kann später eingelöst werden.",
+    "kannIchAuchWerke": "Kann ich auch Werke aus dem Shop damit bezahlen?",
+    "jaWertgutscheineGeltenFuer": "Ja, Wertgutscheine gelten für Kurse, Auszeiten und Werke aus dem Atelier.",
+    "seo": {
+      "titel": "Gutscheine",
+      "beschreibung": "Gutscheine für Kurse, eine Auszeit oder einen Betrag nach Wahl, von Hand geschrieben im Atelier Türkis."
+    },
+    "art": {
+      "betrag": "Betrag",
+      "kurs": "Kurs",
+      "auszeit": "Auszeit"
+    },
+    "andererBetrag": "Anderer Betrag",
+    "betragEingeben": "Betrag in Franken",
+    "auszeitWahl": {
+      "stille": "Stille Stunde zu zweit",
+      "halbtag": "Auszeit-Halbtag"
+    },
+    "titel": {
+      "betrag": "CHF {betrag}",
+      "offen": "CHF …",
+      "kurs": "Ein Kurs",
+      "auszeit": "Eine Auszeit"
+    },
+    "unter": {
+      "betrag": "Für Kurse, Auszeiten und Werke",
+      "kurs": "{technik} im Atelier Türkis"
+    },
+    "farbe": {
+      "tuerkis": "Türkis",
+      "rose": "Rosé",
+      "ocker": "Ocker"
+    },
+    "weg": {
+      "abholen": "Abholen",
+      "mail": "Per E-Mail",
+      "post": "Per Post"
+    },
+    "wegText": {
+      "abholen": "Abholung im Atelier",
+      "mail": "Als PDF per E-Mail",
+      "post": "Per Post, von Hand geschrieben"
+    },
+    "dich": "dich",
+    "deinName": "[dein Name]",
+    "vielFreude": "Viel Freude im Atelier!",
+    "waGutschein": "Hallo Atelier Türkis, ich möchte einen Gutschein bestellen: {titel} ({unter}), Farbe {farbe}, für {an}, von {von}. {weg}. Nachricht: {nachricht}"
+  },
+  "impressum": {
+    "seo": {
+      "titel": "Impressum",
+      "beschreibung": "Wer hinter dem Atelier Türkis steht, mit Adresse und Kontakt."
+    },
+    "titel": "Im<em>pressum</em>",
+    "lead": "Wer hinter dem Atelier Türkis steht und wie du uns erreichst. Kurz, vollständig und ohne Kleingedrucktes.",
+    "lesezeit": "2 Min. Lesezeit",
+    "anbieter": {
+      "titel": "Anbieterin",
+      "kurz": "Hier steht, wer hinter dieser Website steht und wie du uns erreichst.",
+      "name": "Name",
+      "nameWert": "Atelier Türkis, Kunst und Kreativ Atelier",
+      "verantwortlich": "Verantwortlich",
+      "verantwortlichWert": "Marianne Holenstein, Elena Borlini",
+      "adresse": "Adresse",
+      "mail": "E-Mail",
+      "telefon": "Telefon",
+      "rechtsform": "Rechtsform",
+      "rechtsformWert": "[Einzelunternehmen oder einfache Gesellschaft, bitte ergänzen]",
+      "uid": "UID",
+      "uidWert": "[CHE-xxx.xxx.xxx, falls im Handelsregister eingetragen]"
+    },
+    "inhalt": {
+      "titel": "Inhalte dieser Website",
+      "kurz": "Wir geben uns Mühe, dass alles stimmt. Kurse und Preise bestätigen wir dir immer persönlich.",
+      "t1": "Wir prüfen die Inhalte dieser Website sorgfältig. Trotzdem können sich Fehler einschleichen, und Termine, Preise oder freie Plätze können sich ändern. Verbindlich ist die Bestätigung, die du von uns persönlich erhältst.",
+      "t2": "Wir können für Schäden, die aus der Nutzung der Inhalte entstehen, nur haften, soweit das Gesetz es vorsieht."
+    },
+    "links": {
+      "titel": "Links zu anderen Seiten",
+      "kurz": "Für fremde Websites sind deren Betreiber verantwortlich.",
+      "t1": "Diese Website enthält Links zu anderen Angeboten, zum Beispiel zu WhatsApp, Google Maps oder Kalenderdiensten. Für deren Inhalte sind ausschliesslich die jeweiligen Betreiber verantwortlich. Wir haben keinen Einfluss darauf, wie diese Seiten gestaltet sind oder Daten bearbeiten."
+    },
+    "urheber": {
+      "titel": "Bilder und Werke",
+      "kurz": "Fotos und Werke gehören uns oder den Künstlerinnen. Frag uns gerne, bevor du etwas verwendest.",
+      "t1": "Texte, Fotos und die abgebildeten Werke auf dieser Website sind urheberrechtlich geschützt. Wer sie verwenden möchte, braucht vorher unsere schriftliche Zustimmung. Teilen über einen Link ist natürlich jederzeit willkommen.",
+      "t2": "Gestaltung und Umsetzung der Website: [Agentur oder Person, bitte ergänzen]."
+    }
+  },
+  "datenschutz": {
+    "seo": {
+      "titel": "Datenschutz",
+      "beschreibung": "Welche Angaben wir von dir haben, wozu wir sie brauchen und welche Rechte du hast."
+    },
+    "titel": "Daten<em>schutz</em>",
+    "lead": "Welche Angaben wir von dir brauchen, wozu und was mit ihnen passiert. Neben jedem Abschnitt steht das Wichtigste in einem Satz.",
+    "lesezeit": "7 Min. Lesezeit",
+    "kacheln": {
+      "schild": {
+        "titel": "Kein Verkauf",
+        "text": "Wir geben deine Daten nicht weiter, um damit Geld zu verdienen."
+      },
+      "augeAdmin": {
+        "titel": "Kein Tracking ohne Okay",
+        "text": "Statistik läuft nur, wenn du zustimmst."
+      },
+      "whatsapp": {
+        "titel": "WhatsApp freiwillig",
+        "text": "Du kannst uns auch per E-Mail oder Telefon erreichen."
+      },
+      "herz": {
+        "titel": "Deine Rechte",
+        "text": "Auskunft, Korrektur oder Löschung, einfach per Nachricht."
+      }
+    },
+    "wer": {
+      "titel": "Wer verantwortlich ist",
+      "kurz": "Wir, das Atelier Türkis. Bei Fragen zu deinen Daten schreibst du uns einfach.",
+      "t1": "Verantwortlich für die Bearbeitung deiner Personendaten ist:",
+      "t2": "Atelier Türkis<br></br>Marianne Holenstein<br></br>Wolfensbergstrasse 9<br></br>9113 Degersheim<br></br>Schweiz",
+      "t3": "E-Mail: <mail></mail>, Telefon: <tel></tel>",
+      "t4": "Diese Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG). Sie gilt für diese Website und für die Kontakte, die daraus entstehen."
+    },
+    "was": {
+      "titel": "Welche Daten wir bearbeiten",
+      "kurz": "Nur das, was wir für deine Anmeldung oder Anfrage brauchen.",
+      "t1": "<b>Wenn du uns schreibst oder anrufst:</b> Name, Telefonnummer oder E-Mail-Adresse und der Inhalt deiner Nachricht.",
+      "t2": "<b>Wenn du dich für einen Kurs anmeldest:</b> zusätzlich Kurs, Datum, Anzahl Personen und allenfalls Hinweise, die du uns gibst.",
+      "t3": "<b>Bei Kindern in der Kreativwerkstatt:</b> Vorname und Alter des Kindes sowie die Kontaktdaten der Eltern. Diese Angaben machen die Eltern.",
+      "t4": "<b>Wenn du etwas aus dem Shop anfragst oder einen Gutschein bestellst:</b> die Angaben zum Werk oder Gutschein und, bei Versand, deine Adresse.",
+      "t5": "<b>Beim Besuch der Website:</b> technische Angaben, die dein Browser automatisch übermittelt, zum Beispiel IP-Adresse, Datum, Uhrzeit und Browsertyp."
+    },
+    "wozu": {
+      "titel": "Wozu wir sie brauchen",
+      "kurz": "Damit du in den Kurs kommst und wir dir antworten können. Werbung machen wir keine.",
+      "t1": "Wir bearbeiten deine Daten, um Anfragen zu beantworten, Anmeldungen zu bestätigen und zu organisieren, Gutscheine und Käufe abzuwickeln, Räume zu vermieten und die Website sicher zu betreiben.",
+      "t2": "Wir verkaufen keine Daten und geben sie nicht für Werbung weiter. Newsletter verschicken wir nur, wenn du ausdrücklich zustimmst."
+    },
+    "whatsapp": {
+      "titel": "WhatsApp",
+      "kurz": "Wenn du auf einen WhatsApp-Knopf tippst, schreibst du uns über WhatsApp. Du kannst uns auch per E-Mail oder Telefon erreichen.",
+      "t1": "Viele Knöpfe auf dieser Website öffnen WhatsApp mit einer vorbereiteten Nachricht. Erst wenn du die Nachricht selbst abschickst, erhalten wir deine Telefonnummer, deinen WhatsApp-Namen und den Inhalt.",
+      "t2": "WhatsApp ist ein Dienst der WhatsApp Ireland Limited, die zum Meta-Konzern gehört. Daten können dabei auch in die USA übermittelt werden. Wie WhatsApp mit deinen Daten umgeht, steht in der Datenschutzerklärung von WhatsApp.",
+      "t3": "Wir nutzen WhatsApp nur, um mit dir über deine Anfrage oder Anmeldung zu sprechen. Wenn du kein WhatsApp verwenden möchtest, erreichst du uns genauso per E-Mail oder Telefon."
+    },
+    "mail": {
+      "titel": "E-Mail und Telefon",
+      "kurz": "Unsere E-Mails laufen über Gmail. Anrufe und SMS bleiben bei uns.",
+      "t1": "Für E-Mails nutzen wir Gmail der Google Ireland Limited. Deine Nachrichten werden dort gespeichert, solange wir sie für die Bearbeitung brauchen. Dabei können Daten auch in die USA übermittelt werden."
+    },
+    "web": {
+      "titel": "Website und Hosting",
+      "kurz": "Ein Server muss technisch wissen, wohin er die Seite schicken soll. Dafür braucht es deine IP-Adresse.",
+      "t1": "Diese Website liegt bei [Hosting-Anbieter, Land, bitte ergänzen]. Beim Aufruf werden technische Daten in Server-Protokollen erfasst, um die Website auszuliefern und vor Missbrauch zu schützen. Diese Protokolle werden nach [x] Tagen gelöscht."
+    },
+    "cookies": {
+      "titel": "Cookies und Speicher im Browser",
+      "kurz": "Nötig ist nur, dass sich die Seite deine Cookie-Wahl merkt. Statistik gibt es nur mit deinem Okay.",
+      "t1": "<b>Nötig:</b> Deine Cookie-Wahl und ob die Klänge an sind und welche Ansicht du gewählt hast, speichern wir im Speicher deines Browsers. Diese Angaben verlassen dein Gerät nicht.",
+      "t2": "<b>Statistik, nur mit Einwilligung:</b> [Name des Tools und Anbieter, Land]. Wir zählen damit anonym, welche Seiten besucht werden. Ohne dein Okay wird nichts gezählt.",
+      "t3": "<b>Externe Inhalte, nur mit Einwilligung:</b> [Karte oder Videos, falls eingebunden. Sonst diesen Punkt löschen.]",
+      "t4": "Deine Wahl kannst du jederzeit ändern, unten auf jeder Seite unter «Cookie-Einstellungen»."
+    },
+    "fonts": {
+      "titel": "Schriften",
+      "kurz": "Unsere Schriften liegen auf unserem eigenen Server. Google erfährt nichts von deinem Besuch.",
+      "t1": "Die Schriften Fraunces und DM Sans liefern wir direkt von unserem eigenen Server aus. Beim Laden der Seite entsteht dafür keine Verbindung zu Google oder anderen Anbietern."
+    },
+    "wetter": {
+      "titel": "Wetter",
+      "kurz": "Die Seite holt das aktuelle Wetter für Degersheim, nicht für dich.",
+      "t1": "Unten auf jeder Seite zeigen wir das aktuelle Wetter in Degersheim. Unser Server fragt es beim Schweizer Dienst Open-Meteo ab und gibt es an deinen Browser weiter. Open-Meteo sieht dabei weder deine IP-Adresse noch deinen Standort. Es wird nichts gespeichert und nichts gezählt."
+    },
+    "links": {
+      "titel": "Kalender und Karten",
+      "kurz": "Google, Outlook oder Apple sehen nur etwas, wenn du den Link selbst anklickst.",
+      "t1": "Mit «In Kalender eintragen» und «Route planen» öffnest du Google Kalender, Outlook, Google Maps oder Apple Karten. Erst durch deinen Klick werden Angaben an diese Anbieter übermittelt. Für die Bearbeitung dort sind die Anbieter selbst verantwortlich."
+    },
+    "fotos": {
+      "titel": "Fotos im Atelier",
+      "kurz": "Ohne dein Okay zeigen wir dich nicht. Bei Kindern fragen wir die Eltern.",
+      "t1": "Manchmal fotografieren wir im Atelier, zum Beispiel fertige Werke. Personen zeigen wir auf der Website oder in sozialen Medien nur mit ihrer Einwilligung, Kinder nur mit Einwilligung der Eltern. Du kannst die Einwilligung jederzeit widerrufen, dann entfernen wir das Bild."
+    },
+    "ausland": {
+      "titel": "Daten im Ausland",
+      "kurz": "Wenn Daten ins Ausland gehen, dann wegen WhatsApp und Google. Dafür gelten besondere Schutzregeln.",
+      "t1": "Bei der Nutzung von WhatsApp und Gmail können Daten in Länder der EU und in die USA gelangen. Für die EU besteht ein angemessener Datenschutz gemäss Bundesrat. Für die USA stützen sich die Anbieter auf das Swiss-U.S. Data Privacy Framework oder auf Standardvertragsklauseln. [Bitte bei Livegang prüfen.]"
+    },
+    "dauer": {
+      "titel": "Wie lange wir Daten behalten",
+      "kurz": "So lange wie nötig. Belege bewahren wir auf, weil das Gesetz es verlangt.",
+      "t1": "Wir löschen deine Daten, wenn wir sie nicht mehr brauchen. Unterlagen zu Zahlungen bewahren wir auf, solange das Gesetz es verlangt, in der Regel zehn Jahre."
+    },
+    "schutz": {
+      "titel": "Sicherheit",
+      "kurz": "Wir gehen sorgsam mit deinen Angaben um.",
+      "t1": "Wir schützen deine Daten mit angemessenen technischen und organisatorischen Massnahmen, zum Beispiel mit Passwörtern, aktuellen Geräten und verschlüsselter Übertragung dieser Website."
+    },
+    "rechte": {
+      "titel": "Deine Rechte",
+      "kurz": "Du kannst jederzeit fragen, was wir über dich wissen, und Dinge korrigieren oder löschen lassen.",
+      "t1": "Auskunft, welche Daten wir über dich bearbeiten",
+      "t2": "Berichtigung falscher Angaben",
+      "t3": "Löschung oder Einschränkung der Bearbeitung",
+      "t4": "Herausgabe deiner Daten in einem gängigen Format",
+      "t5": "Widerspruch gegen eine Bearbeitung",
+      "t6": "Schreib uns dafür eine E-Mail oder einen Brief. Wenn du findest, dass wir etwas falsch machen, kannst du dich auch an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden."
+    },
+    "neu": {
+      "titel": "Änderungen",
+      "kurz": "Wenn sich etwas ändert, steht es hier.",
+      "t1": "Wir passen diese Erklärung an, wenn sich unser Angebot oder das Gesetz ändert. Es gilt jeweils die Fassung auf dieser Seite."
+    }
+  },
+  "agb": {
+    "seo": {
+      "titel": "AGB",
+      "beschreibung": "Anmeldung, Abmeldung, Bezahlung, Shop und Gutscheine im Atelier Türkis."
+    },
+    "titel": "Gut zu <em>wissen</em>",
+    "lead": "Unsere Allgemeinen Geschäftsbedingungen für Kurse, Shop, Gutscheine und Raummiete. Fair und so einfach wie möglich.",
+    "lesezeit": "5 Min. Lesezeit",
+    "kacheln": {
+      "kalender": {
+        "titel": "Anmelden",
+        "text": "Per WhatsApp, E-Mail oder Telefon. Fix mit unserer Bestätigung."
+      },
+      "wiederholen": {
+        "titel": "Abmelden",
+        "text": "Bis [x] Tage vorher kostenlos. Ersatzperson immer möglich."
+      },
+      "etikett": {
+        "titel": "Bezahlen",
+        "text": "[Bar oder TWINT vor Ort, bitte ergänzen]."
+      },
+      "rahmen": {
+        "titel": "Shop",
+        "text": "Anfragen, bestätigen, abholen oder schicken lassen."
+      }
+    },
+    "geltung": {
+      "titel": "Geltung",
+      "kurz": "Diese Regeln gelten für Kurse, Shop, Gutscheine und Raummiete im Atelier Türkis.",
+      "t1": "Diese Allgemeinen Geschäftsbedingungen gelten für alle Angebote des Atelier Türkis, Wolfensbergstrasse 9, 9113 Degersheim. Abweichende Abmachungen gelten nur, wenn wir sie schriftlich bestätigen, zum Beispiel per WhatsApp oder E-Mail."
+    },
+    "anmeldung": {
+      "titel": "Anmeldung",
+      "kurz": "Du meldest dich per WhatsApp, E-Mail oder Telefon an. Fix ist dein Platz, sobald wir ihn bestätigen.",
+      "t1": "Anmeldungen nehmen wir per WhatsApp, E-Mail oder Telefon entgegen. Die Plätze vergeben wir nach Eingang. Die Anmeldung ist verbindlich, sobald wir sie dir bestätigt haben. Ist ein Kurs voll, setzen wir dich auf Wunsch auf die Warteliste."
+    },
+    "preise": {
+      "titel": "Preise und Bezahlung",
+      "kurz": "Kurs und Material stehen getrennt beim Kurs. Bezahlt wird [wie und wann].",
+      "t1": "Alle Preise sind in Schweizer Franken. Beim Kurs steht, was im Preis enthalten ist, insbesondere ob das Material dabei ist.",
+      "t2": "Bezahlt wird [bar oder mit TWINT vor Ort / per Rechnung bis x Tage vor dem Kurs, bitte ergänzen]."
+    },
+    "abmeldung": {
+      "titel": "Abmeldung",
+      "kurz": "Kannst du nicht kommen, sag uns früh Bescheid. Eine Ersatzperson ist immer willkommen.",
+      "t1": "Bis [x] Tage vor dem Kurs: kostenlos",
+      "t2": "Danach bis [x] Tage vorher: [x] Prozent des Kurspreises",
+      "t3": "Später oder ohne Abmeldung: voller Kurspreis",
+      "t4": "Bereits gekauftes Material verrechnen wir in jedem Fall. Schickst du eine Ersatzperson, entstehen keine Kosten. [Fristen bitte ergänzen.]"
+    },
+    "absage": {
+      "titel": "Absage durch uns",
+      "kurz": "Fällt ein Kurs aus, bekommst du dein Geld zurück oder einen neuen Termin.",
+      "t1": "Bei zu wenigen Anmeldungen, Krankheit oder höherer Gewalt können wir einen Kurs absagen oder verschieben. Bereits bezahlte Beträge erstatten wir dann vollständig oder schreiben sie dir für einen anderen Termin gut. Weitere Ansprüche bestehen nicht."
+    },
+    "kinder": {
+      "titel": "Kreativwerkstatt für Kinder",
+      "kurz": "Während der Werkstatt passen wir auf. Davor und danach sind die Eltern zuständig.",
+      "t1": "Während der Kreativwerkstatt betreuen wir die Kinder. Für den Weg ins Atelier und nach Hause sind die Eltern verantwortlich. Bitte holt eure Kinder pünktlich ab.",
+      "t2": "Das 4er-Abo kostet CHF 90 und ist persönlich. Gültigkeit: [bitte ergänzen]."
+    },
+    "haftung": {
+      "titel": "Kleidung, Versicherung und Haftung",
+      "kurz": "Leim und Farbe können Flecken machen. Komm in Kleidern, die das aushalten.",
+      "t1": "Die Teilnahme erfolgt auf eigene Verantwortung. Für Versicherungen sind die Teilnehmenden selbst zuständig. Wir haften nur für Schäden, die wir absichtlich oder grobfahrlässig verursachen.",
+      "t2": "Für Flecken auf Kleidern und für mitgebrachte Gegenstände übernehmen wir keine Haftung. Schürzen stellen wir gerne zur Verfügung."
+    },
+    "shop": {
+      "titel": "Shop",
+      "kurz": "Du fragst an, wir bestätigen. Unikate können wir 7 Tage für dich reservieren.",
+      "t1": "Werke und Produkte im Shop fragst du per WhatsApp oder E-Mail an. Der Kauf kommt zustande, wenn wir ihn dir bestätigen. Auf Wunsch reservieren wir ein Werk 7 Tage kostenlos.",
+      "t2": "Du holst dein Werk im Atelier ab, oder wir versenden es innerhalb der Schweiz. Die Versandkosten nennen wir dir vorher. Farben können am Bildschirm etwas anders aussehen als in echt. Komm gerne vorbei und schau dir ein Stück vor dem Kauf an.",
+      "t3": "Ein gesetzliches Rückgaberecht besteht nicht. [Kulanzregel, falls gewünscht, bitte ergänzen.]"
+    },
+    "gutscheine": {
+      "titel": "Gutscheine",
+      "kurz": "Gutscheine sind übertragbar, aber nicht in bar auszahlbar.",
+      "t1": "Gutscheine gelten für Kurse und Produkte des Atelier Türkis. Sie sind übertragbar und werden nicht in bar ausbezahlt. Gültigkeit: [x] Jahre ab Ausstellung, bitte ergänzen."
+    },
+    "raum": {
+      "titel": "Raummiete",
+      "kurz": "Wer den Raum mietet, hinterlässt ihn so, wie er ihn angetroffen hat.",
+      "t1": "Die Miete gilt für den vereinbarten Zeitraum. Der Raum wird aufgeräumt und sauber zurückgegeben. Schäden an Raum oder Einrichtung meldet ihr uns sofort. Sie gehen zulasten der Mietenden. Annullation: [Bedingungen bitte ergänzen]."
+    },
+    "recht": {
+      "titel": "Recht und Gerichtsstand",
+      "kurz": "Es gilt Schweizer Recht.",
+      "t1": "Es gilt Schweizer Recht. Gerichtsstand ist, soweit gesetzlich zulässig, [Sitz des Ateliers, bitte prüfen]. Für Konsumentinnen und Konsumenten gelten die zwingenden gesetzlichen Gerichtsstände."
+    }
+  },
+  "karte": {
+    "beschrieb": "Karte: Fussweg vom Bahnhof Degersheim zur Wolfensbergstrasse 9",
+    "wolfensbergstrasse": "Wolfensbergstrasse",
+    "hauptstrasse": "Hauptstrasse",
+    "bahnhofstrasse": "Bahnhofstrasse",
+    "taastrasse": "Taastrasse",
+    "routePlanen": "Route planen",
+    "googleMaps": "Google Maps",
+    "appleKarten": "Apple Karten",
+    "bahnhof": "Bahnhof",
+    "fussweg": "ca. 12 Min. zu Fuss",
+    "atelierTuerkis": "Atelier Türkis",
+    "adresse": "Wolfensbergstrasse 9",
+    "massstab": "100 m",
+    "quelle": "© OpenStreetMap-Mitwirkende"
+  },
+  "recht": {
+    "rechtliches": "Rechtliches",
+    "impressum": "Impressum",
+    "datenschutz": "Datenschutz",
+    "agb": "AGB",
+    "standDezember2026": "Stand Dezember 2026",
+    "atelierTuerkisDegersheim9113": "ATELIER TÜRKIS · DEGERSHEIM · 9113 ·",
+    "stand": "Stand",
+    "dezember2026": "Dezember<br></br>2026",
+    "inEinfachenWorten": "In einfachen Worten",
+    "kunstUndKreativAtelier": "Kunst und Kreativ Atelier",
+    "atelierTuerkis": "Atelier <em>Türkis</em>",
+    "marianneHolensteinUndElena": "Marianne Holenstein und Elena Borlini",
+    "adresseKopieren": "Adresse kopieren",
+    "eMailKopieren": "E-Mail kopieren",
+    "telefonKopieren": "Telefon kopieren",
+    "degersheim": "Degersheim",
+    "degersheimAtelierTuerkis9113": "DEGERSHEIM · ATELIER TÜRKIS · 9113 ·",
+    "dez2026": "DEZ 2026",
+    "stand2": "STAND",
+    "soErreichstDuUns": "So erreichst du uns am schnellsten.",
+    "perWhatsappAntwortenWir": "Per WhatsApp antworten wir meist am selben Tag. Besuche im Atelier gerne nach Absprache.",
+    "whatsapp": "WhatsApp",
+    "eMail": "E-Mail",
+    "inhalt": "Inhalt",
+    "nochFragen": "Noch Fragen?",
+    "schreibUnsWirAntworten": "Schreib uns. Wir antworten persönlich.",
+    "kurzGesagt": "Kurz gesagt",
+    "dankeFuersLesen": "Danke fürs Lesen.",
+    "standDezember2026Wenn": "Stand Dezember 2026. Wenn sich etwas ändert, passen wir diese Seite an.",
+    "kopieren": "Kopieren",
+    "kopiert": "Kopiert"
+  },
+  "verwaltung": {
+    "seo": {
+      "titel": "Verwaltung · Atelier Türkis",
+      "vorlage": "%s · Verwaltung"
+    },
+    "marke": "Verwaltung",
+    "nav": {
+      "uebersicht": "Übersicht",
+      "angebot": "Angebot",
+      "kurse": "Kurse und Termine",
+      "werkstatt": "Kreativwerkstatt",
+      "shop": "Shop",
+      "produkte": "Produkte",
+      "website": "Website",
+      "startbild": "Startbild",
+      "kontakt": "Kontakt",
+      "ansehen": "Website ansehen",
+      "einklappen": "Einklappen",
+      "leiste": "Seitenleiste ein- oder ausklappen",
+      "haupt": "Verwaltung",
+      "pfad": "Pfad",
+      "suche": "Kurse und Produkte suchen",
+      "kurz": {
+        "kurse": "Kurse",
+        "werkstatt": "Mittwoch"
+      }
+    },
+    "person": "Inhaberin",
+    "stand": {
+      "speichert": "Speichert",
+      "gespeichert": "Alles gespeichert",
+      "offen": "Ungespeicherte Änderungen",
+      "neu": "Noch nicht gespeichert"
+    },
+    "gruss": {
+      "morgen": "Guten Morgen, {name}",
+      "tag": "Guten Tag, {name}",
+      "abend": "Guten Abend, {name}"
+    },
+    "uebersicht": {
+      "text": "Hier pflegst du alles, was auf der Website steht. Änderungen sind sofort online.",
+      "neuerKurs": "Neuen Kurs erfassen",
+      "neuerKursText": "Kurs, Event oder Saisonales",
+      "neuesProdukt": "Neues Produkt",
+      "neuesProduktText": "Notizbuch, Karte, Schachtel und mehr",
+      "planen": "Kreativwerkstatt planen",
+      "planenText": "Themen und Plätze pro Mittwoch",
+      "kurseOnline": "{n, plural, =1 {Kurs online} other {Kurse online}}",
+      "freiePlaetze": "freie Plätze in den nächsten Kursen",
+      "produkteImShop": "{n, plural, =1 {Produkt im Shop} other {Produkte im Shop}}",
+      "naechstes": "Als Nächstes",
+      "alleTermine": "Alle Termine",
+      "keineTermine": "Keine Termine in nächster Zeit.",
+      "keineTermineText": "Erfasse einen Kurs mit Datum, dann erscheint er hier.",
+      "kursErfassen": "Kurs erfassen",
+      "aufmerksamkeit": "Braucht deine Aufmerksamkeit",
+      "entwuerfe": "{n, plural, =1 {1 Entwurf} other {# Entwürfe}}",
+      "ansehen": "Ansehen",
+      "fastVoll": "Fast ausgebucht",
+      "pruefen": "Prüfen",
+      "ohneThema": "Kreativwerkstatt ohne Thema",
+      "ohneThemaText": "{n, plural, =1 {1 Mittwoch hat noch kein Thema} other {# Mittwoche haben noch kein Thema}}",
+      "planenKurz": "Planen",
+      "ohnePreis": "Kurse ohne Preis",
+      "ergaenzen": "Ergänzen",
+      "erledigt": "Alles erledigt.",
+      "erledigtText": "Gerade braucht nichts deine Aufmerksamkeit.",
+      "tipp": "Tipp",
+      "tippText": "Plätze vergibst du hier mit Plus und Minus. Die Website zeigt die freien Plätze sofort an.",
+      "startbild": "Startbild",
+      "aendern": "Ändern",
+      "wechselt": "Wechselt am 1. {monat} zu {name}",
+      "fest": "Fest eingestellt"
+    },
+    "plaetze": {
+      "frei": "Platz freigeben",
+      "vergeben": "Platz vergeben",
+      "ausgebucht": "ausgebucht",
+      "noch": "noch {n} frei",
+      "ohne": "ohne Anmeldung"
+    },
+    "kurse": {
+      "titel": "Kurse und Termine",
+      "text": "Alles, was hier online ist, erscheint auf der Kursseite, bei der passenden Technik und im Menü.",
+      "neu": "Neuer Kurs",
+      "auswahl": {
+        "alle": "Alle",
+        "kurs": "Kurse",
+        "saison": "Saisonal",
+        "event": "Events",
+        "werkstatt": "Werkstatt",
+        "entwurf": "Entwürfe",
+        "vorbei": "Vergangen"
+      },
+      "spalte": {
+        "datum": "Datum",
+        "kurs": "Kurs",
+        "fuer": "Für wen",
+        "plaetze": "Plätze",
+        "status": "Status"
+      },
+      "jedenMi": "Jeden Mi",
+      "nachWunsch": "Nach Wunsch",
+      "ohneAnmeldung": "Ohne Anmeldung",
+      "online": "Online",
+      "entwurf": "Entwurf",
+      "vorbei": "Vorbei",
+      "statusWechseln": "Status wechseln",
+      "bearbeiten": "Bearbeiten",
+      "duplizieren": "Duplizieren",
+      "loeschen": "Löschen",
+      "jetztEntwurf": "«{titel}» ist jetzt ein Entwurf.",
+      "jetztOnline": "«{titel}» ist online.",
+      "datumFehlt": "«{titel}» braucht zuerst ein Datum.",
+      "nichtsGefunden": "Nichts gefunden für «{q}».",
+      "nichtsGefundenText": "Prüf die Schreibweise oder lösche die Suche.",
+      "beimAnderen": "{n, plural, =1 {1 Treffer bei den Produkten} other {# Treffer bei den Produkten}}",
+      "leer": "In dieser Auswahl gibt es keine Kurse.",
+      "leerText": "Wähle oben eine andere Auswahl oder erfasse gleich einen neuen Kurs.",
+      "allesZeigen": "Alles zeigen"
+    },
+    "kurs": {
+      "neu": "Neuer Kurs",
+      "bearbeiten": "Kurs bearbeiten",
+      "text": "Pflichtfelder sind Titel und Datum. Alles andere kannst du später ergänzen.",
+      "kopie": "{titel} (Kopie)",
+      "kopiert": "Kopie erstellt. Passe Datum und Titel an.",
+      "abschnitte": "Abschnitte",
+      "tab": {
+        "basis": "Grundlagen",
+        "termin": "Termin",
+        "preis": "Preise",
+        "inhalt": "Inhalt",
+        "bilder": "Bilder",
+        "leitung": "Kursleitung",
+        "sicht": "Sichtbarkeit"
+      },
+      "basis": {
+        "titel": "Grundlagen",
+        "text": "Was ist es und für wen?",
+        "wo": "Kurskarte und Titel mit Text auf der Kursseite"
+      },
+      "termin": {
+        "titel": "Termin und Plätze",
+        "text": "Ohne Datum erscheint der Kurs als «Termin nach Wunsch».",
+        "wo": "Kurskarte und Buchungsbox rechts"
+      },
+      "preis": {
+        "titel": "Preise",
+        "text": "Kurs und Material getrennt. Das Total rechnen wir aus.",
+        "wo": "Kurskarte und Buchungsbox rechts"
+      },
+      "inhalt": {
+        "titel": "Inhalt",
+        "text": "Erscheint auf der Detailseite. Leere Bereiche werden ausgeblendet.",
+        "wo": "Kursseite, unter Titel und Text"
+      },
+      "bilder": {
+        "titel": "Bilder",
+        "text": "Ein Titelbild und so viele weitere Bilder, wie du magst.",
+        "wo": "Kurskarte und Bild oben auf der Kursseite"
+      },
+      "leitung": {
+        "titel": "Kursleitung",
+        "text": "Name, Foto und Text kommen aus «Kontakt». Du wählst nur aus.",
+        "wo": "Kursseite, Abschnitt Kursleitung"
+      },
+      "sicht": {
+        "titel": "Sichtbarkeit",
+        "wo": "Nicht sichtbar auf der Seite. Steuert nur, wo der Kurs auftaucht."
+      },
+      "feld": {
+        "titel": "Titel",
+        "titelPh": "z.B. Notizbuch binden für Anfänger",
+        "titelFehlt": "Bitte gib einen Titel ein.",
+        "art": "Art",
+        "technik": "Technik",
+        "technikInfo": "Optional. Der Kurs erscheint dann auch auf der Technik-Seite.",
+        "keine": "Keine",
+        "fuer": "Für wen",
+        "fuerInfo": "Mehrere möglich",
+        "kurz": "Kurzbeschreibung",
+        "kurzPh": "Zwei, drei Sätze. Was macht man, was nimmt man mit?",
+        "zeichen": "{n} / {max}",
+        "datum": "Datum",
+        "datumFehlt": "Bitte wähle ein Datum.",
+        "von": "Von",
+        "bis": "Bis",
+        "zeitFalsch": "Das Ende liegt vor dem Beginn.",
+        "total": "Plätze total",
+        "vergeben": "Schon vergeben",
+        "aufWebsite": "Auf der Website",
+        "kurs": "Kurs",
+        "material": "Material",
+        "summe": "Total",
+        "proPerson": "pro Person",
+        "ablauf": "Ablauf",
+        "schritt": "Schritt",
+        "schrittZeit": "Zeit",
+        "schrittText": "Kurz beschreiben",
+        "schrittNeu": "Schritt hinzufügen",
+        "inklusive": "Inklusive",
+        "inklusivePh": "z.B. Material",
+        "mitbringen": "Mitbringen",
+        "mitbringenPh": "z.B. Schürze",
+        "enter": "Enter zum Hinzufügen",
+        "weniger": "Weniger",
+        "mehr": "Mehr",
+        "zeitFehlt": "Bitte Beginn und Ende angeben."
+      },
+      "start": "Auf der Startseite zeigen",
+      "startText": "Unter «Bald im Atelier»",
+      "aehnlich": "Ähnliche Kurse automatisch",
+      "aehnlichText": "Gleiche Technik oder gleiche Altersgruppe",
+      "aufbau": "Aufbau der Kursseite",
+      "zone": {
+        "bild": "Bild",
+        "kopf": "Titel und Text",
+        "inhalt": "Inhalt",
+        "leitung": "Kursleitung",
+        "box": "Buchung"
+      },
+      "erscheint": "Erscheint auf",
+      "wo": {
+        "kursseite": "Kursseite, unter «{monat}»",
+        "technik": "Technik-Seite {name}",
+        "start": "Startseite, «Bald im Atelier»",
+        "menue": "Menü, «Als Nächstes»",
+        "kursseiteVorbei": "Vorbei: nur noch über den direkten Link",
+        "werkstatt": "Kreativwerkstatt-Seite",
+        "anfrage": "Anfrage für Gruppen"
+      },
+      "hinweis": "Die WhatsApp-Anmeldung und der Kalender-Link werden automatisch aus Titel, Datum und Zeit erstellt.",
+      "gratis": "Gratis",
+      "ohnePreis": "CHF –",
+      "veroeffentlichen": "Veröffentlichen",
+      "speichern": "Änderungen speichern",
+      "gespeichertOnline": "Gespeichert. «{titel}» ist online.",
+      "gibtsNicht": "Diesen Kurs gibt es nicht mehr.",
+      "zurListe": "Zu allen Kursen",
+      "vorschau": "So sieht die Kursseite aus",
+      "vorschauAnfrage": "So sieht die Kursseite aus. Auf der Website führt diese Art zur Anfrage oder zur Kreativwerkstatt."
+    },
+    "editor": {
+      "vorschau": "Vorschau",
+      "vorschauLeiste": "Vorschau ein- oder ausklappen",
+      "live": "Auf der Website ansehen",
+      "soSieht": "So sieht es aus",
+      "ganzeSeite": "Ganze Seite ansehen",
+      "entwurf": "Als Entwurf speichern",
+      "entwurfGespeichert": "Als Entwurf gespeichert.",
+      "verwerfen": "Verwerfen",
+      "verworfen": "Verworfen.",
+      "loeschen": "Löschen",
+      "pruefen": "Bitte ergänze die markierten Felder.",
+      "hoch": "Nach oben",
+      "runter": "Nach unten",
+      "entfernen": "Entfernen",
+      "ziehen": "Zum Verschieben ziehen",
+      "verlassen": "Ohne Speichern verlassen?",
+      "verlassenText": "Deine letzten Änderungen gehen sonst verloren.",
+      "bleiben": "Weiter bearbeiten",
+      "gehen": "Verwerfen und gehen",
+      "jetzt": "Live"
+    },
+    "bilder": {
+      "titelbild": "Titelbild",
+      "ersetzen": "Ersetzen",
+      "titelbildEntfernen": "Titelbild entfernen",
+      "hochladen": "Titelbild hochladen",
+      "hochladenText": "Das wichtigste Bild. Es erscheint auf den Karten, in Listen und zuoberst auf der Seite.",
+      "alsTitelbild": "Als Titelbild",
+      "entfernen": "Bild entfernen",
+      "weitere": "Weitere Bilder",
+      "laedt": "Wird geladen",
+      "info": "<b>Titelbild</b> erscheint auf Karten und zuoberst auf der Seite. <b>Weitere Bilder</b> zeigen wir als Galerie auf der Detailseite. Mit «Als Titelbild» tauschst du die Rollen.",
+      "neuesTitelbild": "Neues Titelbild gesetzt.",
+      "gespeichert": "Titelbild gespeichert.",
+      "hinzu": "{n, plural, =1 {Bild hinzugefügt.} other {# Bilder hinzugefügt.}}",
+      "weg": "Titelbild entfernt.",
+      "fehler": "Dieses Bild konnten wir nicht lesen. Bitte nimm ein JPG oder PNG."
+    },
+    "produkte": {
+      "titel": "Produkte",
+      "text": "Jedes Produkt hat feste Grundangaben und dazu frei wählbare Blöcke.",
+      "neu": "Neues Produkt",
+      "alle": "Alle",
+      "entwuerfe": "Entwürfe",
+      "entwurf": "Entwurf",
+      "preisFehlt": "Preis fehlt",
+      "wechseln": "Verfügbarkeit wechseln",
+      "standNeu": "«{titel}»: {stand}",
+      "leer": "In dieser Kategorie ist noch nichts.",
+      "leerText": "Leg das erste Stück an, mit Bild, Masse und Preis.",
+      "beimAnderen": "{n, plural, =1 {1 Treffer bei den Kursen} other {# Treffer bei den Kursen}}"
+    },
+    "produkt": {
+      "neu": "Neues Produkt",
+      "bearbeiten": "Produkt bearbeiten",
+      "text": "Pflicht ist nur der Name. Leere Blöcke erscheinen nicht auf der Website.",
+      "grund": {
+        "titel": "Grundangaben",
+        "text": "Diese Angaben hat jedes Produkt.",
+        "wo": "Shop-Karte und oben rechts auf der Produktseite"
+      },
+      "darstellung": {
+        "titel": "Darstellung im Shop",
+        "text": "So steht das Produkt in der Übersicht. Die Vorschau rechts zeigt es sofort.",
+        "wo": "Nur auf der Shop-Karte"
+      },
+      "bilder": {
+        "titel": "Bilder",
+        "text": "Ein Titelbild und so viele weitere Bilder, wie du magst.",
+        "wo": "Shop-Karte und links oben auf der Produktseite"
+      },
+      "inhalt": {
+        "titel": "Inhalt",
+        "text": "Die Vorlage gibt Blöcke in einer sinnvollen Reihenfolge vor. Du kannst jederzeit Blöcke dazunehmen, verschieben oder entfernen.",
+        "wo": "Produktseite, unter Name und Preis"
+      },
+      "feld": {
+        "name": "Name",
+        "namePh": "z.B. Blütenstudie",
+        "nameFehlt": "Bitte gib dem Produkt einen Namen.",
+        "kategorie": "Kategorie",
+        "kategorieInfo": "Wählt die passende Vorlage gleich mit",
+        "preis": "Preis",
+        "verfuegbar": "Verfügbarkeit",
+        "unikat": "Unikat",
+        "unikatText": "Zeigt im Shop das Etikett «Unikat»",
+        "format": "Format",
+        "wirkung": "Wirkung",
+        "vorlage": "Vorlage",
+        "bloecke": "Blöcke",
+        "ausgefuellt": "{n} von {total} ausgefüllt",
+        "blockNeu": "Block hinzufügen"
+      },
+      "format": {
+        "auto": {
+          "name": "Automatisch",
+          "text": "nach Masse"
+        },
+        "hoch": {
+          "name": "Hoch",
+          "text": "3 : 4"
+        },
+        "quadrat": {
+          "name": "Quadrat",
+          "text": "1 : 1"
+        },
+        "quer": {
+          "name": "Quer",
+          "text": "4 : 3"
+        },
+        "karte": {
+          "name": "Karte",
+          "text": "5 : 7"
+        }
+      },
+      "wirkung": {
+        "paper": {
+          "name": "Blatt",
+          "text": "Flach, mit Schatten"
+        },
+        "obj": {
+          "name": "Objekt",
+          "text": "Runde Ecken"
+        },
+        "plain": {
+          "name": "Bild",
+          "text": "Ohne Rahmen"
+        }
+      },
+      "vorlage": {
+        "buch": {
+          "name": "Buch",
+          "text": "Notizbücher, Alben, Journale"
+        },
+        "objekt": {
+          "name": "Objekt",
+          "text": "Schachteln und Gefaltetes"
+        },
+        "bild": {
+          "name": "Bild",
+          "text": "Cyanotypien und Drucke"
+        },
+        "karte": {
+          "name": "Karte",
+          "text": "Karten und Papier"
+        }
+      },
+      "block": {
+        "desc": {
+          "name": "Beschreibung",
+          "text": "Ein paar Sätze zum Stück",
+          "feld": {
+            "text": "Text"
+          },
+          "ph": {
+            "text": "Wie ist es entstanden, was macht es besonders?"
+          }
+        },
+        "masse": {
+          "name": "Masse",
+          "text": "Breite, Höhe, Tiefe",
+          "feld": {
+            "b": "Breite (cm)",
+            "h": "Höhe (cm)",
+            "tt": "Tiefe (cm)"
+          },
+          "ph": {
+            "b": "0",
+            "h": "0",
+            "tt": "optional"
+          }
+        },
+        "material": {
+          "name": "Material und Technik",
+          "text": "Woraus es gemacht ist",
+          "feld": {
+            "text": "Material"
+          },
+          "ph": {
+            "text": "z.B. Handgeschöpftes Papier, Leinen"
+          }
+        },
+        "artist": {
+          "name": "Künstlerin",
+          "text": "Wer es gemacht hat",
+          "feld": {
+            "who": "Gemacht von"
+          }
+        },
+        "rahmen": {
+          "name": "Rahmen",
+          "text": "Gerahmt oder nicht",
+          "feld": {
+            "text": "Rahmen"
+          },
+          "ph": {
+            "text": "z.B. Eichenrahmen, Glas"
+          }
+        },
+        "pflege": {
+          "name": "Pflege",
+          "text": "Wie man es pflegt",
+          "feld": {
+            "text": "Pflegehinweis"
+          },
+          "ph": {
+            "text": "z.B. Nicht in die Sonne hängen"
+          }
+        },
+        "versand": {
+          "name": "Abholung und Versand",
+          "text": "Wie es zu dir kommt",
+          "feld": {
+            "text": "Hinweis"
+          },
+          "ph": {
+            "text": "z.B. Abholung im Atelier oder Versand für CHF 9"
+          }
+        },
+        "zitat": {
+          "name": "Zitat",
+          "text": "Ein Satz der Künstlerin",
+          "feld": {
+            "text": "Zitat"
+          },
+          "ph": {
+            "text": "Ein Satz zum Stück"
+          }
+        },
+        "jahr": {
+          "name": "Entstanden",
+          "text": "Jahr oder Anlass",
+          "feld": {
+            "text": "Jahr"
+          },
+          "ph": {
+            "text": "z.B. 2026"
+          }
+        }
+      },
+      "vorlageNeu": "Vorlage «{name}» übernommen. Ausgefüllte Blöcke bleiben.",
+      "blockWeg": "Block «{name}» entfernt.",
+      "aufbau": "Aufbau der Produktseite",
+      "zone": {
+        "bild": "Bilder",
+        "kopf": "Name, Preis",
+        "inhalt": "Blöcke"
+      },
+      "imShop": "Im Shop",
+      "imDetail": "Blöcke im Detail",
+      "nochLeer": "Noch leer, erscheint nicht",
+      "speichern": "Speichern",
+      "gespeichert": "Gespeichert. Das Produkt ist im Shop.",
+      "gibtsNicht": "Dieses Produkt gibt es nicht mehr.",
+      "zurListe": "Zu allen Produkten",
+      "vorschau": "So sieht die Produktseite aus",
+      "metaLeer": "Material und Masse erscheinen hier"
+    },
+    "werkstatt": {
+      "titel": "Kreativwerkstatt",
+      "text": "Jeder Mittwoch mit Thema und Plätzen. Fällt ein Mittwoch aus, schaltest du ihn einfach aus.",
+      "neu": "Nächsten Mittwoch hinzufügen",
+      "datum": "Datum",
+      "thema": "Thema",
+      "plaetze": "Plätze",
+      "status": "Status",
+      "themaPh": "Thema des Nachmittags",
+      "findetStatt": "Findet statt",
+      "ausgebucht": "Ausgebucht",
+      "faelltAus": "Fällt aus",
+      "vorbei": "Vorbei",
+      "loeschen": "Termin löschen",
+      "leer": "Noch kein Mittwoch geplant.",
+      "leerText": "Füge den nächsten Mittwoch hinzu, dann können sich Kinder anmelden.",
+      "vergangene": "{n, plural, =1 {1 vergangenen Mittwoch zeigen} other {# vergangene Mittwoche zeigen}}",
+      "vergangeneZu": "Vergangene ausblenden",
+      "fuerAlle": "Gilt für alle Mittwoche",
+      "von": "Von",
+      "bis": "Bis",
+      "alter": "Alter",
+      "max": "Plätze pro Mittwoch",
+      "preis": "Preis pro Nachmittag",
+      "abo": "4er-Abo",
+      "rabatt": "Rabatt zweites Kind",
+      "hinweis": "Diese Angaben erscheinen auf der Kreativwerkstatt-Seite, in der Kursliste und in jeder WhatsApp-Anmeldung.",
+      "hinzu": "Mittwoch hinzugefügt. Trag noch ein Thema ein.",
+      "ausTxt": "Mittwoch {datum} fällt aus. Auf der Website ausgeblendet.",
+      "anTxt": "Mittwoch {datum} findet statt.",
+      "name": "Mittwoch {datum}",
+      "maxFehlt": "Bitte mindestens 1 Platz.",
+      "mi": "Mi"
+    },
+    "startbild": {
+      "titel": "Startbild",
+      "text": "Das grosse Bild zuoberst auf der Startseite. Pro Jahreszeit eines, es wechselt von selbst. «Atelier» passt das ganze Jahr und lässt sich fest einstellen.",
+      "punkt": "Wichtigsten Bildpunkt festlegen",
+      "jetztOnline": "Jetzt online",
+      "vorschau": "Vorschau {name}",
+      "auto": "Automatisch wechseln",
+      "autoText": "Am 1. März, Juni, September und Dezember",
+      "fest": "Dieses Bild fest zeigen",
+      "online": "Online: {name}",
+      "ab": "Ab 1. {monat}: {name}",
+      "nichtAuto": "Wechselt nicht automatisch",
+      "hinweis": "Klicke ins Bild, um den wichtigsten Punkt festzulegen. Er bleibt auf allen Bildschirmen sichtbar. Links wird das Bild für den Text weichgezeichnet.",
+      "ansehen": "{name} ansehen",
+      "platzhalter": "Platzhalter, Bild folgt",
+      "ersetzen": "Ersetzen",
+      "bleibtFest": "Startbild bleibt jetzt fest.",
+      "wiederAuto": "Startbild wechselt wieder automatisch.",
+      "gespeichert": "Bild für {name} gespeichert. Klicke ins Bild für den Ausschnitt.",
+      "alt": "Startbild {name}",
+      "probe": {
+        "klein": "Kunst und Kreativ Atelier",
+        "gross": "Hier wird gemalt, gebastelt und <em>ausprobiert.</em>",
+        "knopf": "Kurse ansehen"
+      }
+    },
+    "kontakt": {
+      "titel": "Kontakt",
+      "text": "Einmal eintragen, überall richtig. Diese Angaben nutzt die ganze Website.",
+      "kontakt": "Kontakt",
+      "kontaktText": "Erscheint im Footer, auf der Besuchsseite und in allen WhatsApp-Knöpfen.",
+      "wa": "WhatsApp-Nummer",
+      "waPh": "+41 79 000 00 00",
+      "waFalsch": "Bitte eine vollständige Nummer, zum Beispiel +41 79 000 00 00.",
+      "mail": "E-Mail",
+      "mailPh": "hallo@...",
+      "mailFalsch": "Bitte eine gültige E-Mail-Adresse.",
+      "adresse": "Adresse",
+      "adresseInfo": "Strasse, dann Komma, dann Ort",
+      "adresseFalsch": "Bitte Strasse und Ort mit Komma trennen.",
+      "insta": "Instagram",
+      "instaPh": "@atelier.tuerkis",
+      "leitung": "Kursleitung",
+      "leitungText": "Diese Personen kannst du bei Kursen und Produkten auswählen.",
+      "kurse": "{n, plural, =1 {1 Kurs} other {# Kurse}}",
+      "gespeichert": "Kontakt gespeichert. Gilt sofort auf der ganzen Website."
+    },
+    "loeschen": {
+      "titel": "«{titel}» löschen?",
+      "kurs": "Der Kurs verschwindet sofort von der Website. Du kannst es gleich danach rückgängig machen.",
+      "produkt": "Das Produkt verschwindet sofort aus dem Shop. Du kannst es gleich danach rückgängig machen.",
+      "mittwoch": "Der Termin verschwindet von der Kreativwerkstatt-Seite. Du kannst es gleich danach rückgängig machen.",
+      "abbrechen": "Abbrechen",
+      "loeschen": "Löschen",
+      "geloescht": "«{titel}» gelöscht.",
+      "zurueck": "Rückgängig",
+      "wieder": "Wiederhergestellt."
+    },
+    "vorschau": {
+      "titel": "Vorschau",
+      "desktop": "Desktop",
+      "mobil": "Mobil",
+      "schliessen": "Vorschau schliessen",
+      "laedt": "Vorschau lädt"
+    },
+    "fehler": {
+      "speichern": "Das konnten wir nicht speichern. Bitte versuch es nochmals.",
+      "seite": "Diese Seite gibt es nicht.",
+      "zurUebersicht": "Zur Übersicht"
+    },
+    "chf": "CHF"
   }
 }

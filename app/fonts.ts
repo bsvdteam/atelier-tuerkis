@@ -1,25 +1,16 @@
-import { Fraunces, Nunito, Fredoka } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 
-// Display / Headings
+export const dmSans = DM_Sans({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
 export const fraunces = Fraunces({
   subsets: ["latin"],
+  axes: ["SOFT", "opsz"],
+  style: ["normal", "italic"],
   variable: "--font-fraunces",
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-// Body / UI
-export const nunito = Nunito({
-  subsets: ["latin"],
-  variable: "--font-nunito",
-  weight: ["400", "600", "700", "800"],
-  display: "swap",
-});
-
-// Akzent / Kinder
-export const fredoka = Fredoka({
-  subsets: ["latin"],
-  variable: "--font-fredoka",
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });

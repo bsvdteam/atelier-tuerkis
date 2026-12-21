@@ -5,6 +5,47 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-19] NEUE WEBSITE · Detailabgleich mit dem Design (Branch neue-website)
+--------------------------------------------------------------------------------
+- Original und neue Seite nebeneinander verglichen: alle 21 Seiten als Bild (1440 in Türkis und
+  Papier, 820 und 390 in Türkis), 11'600 CSS-Regeln, jede SVG-Form, Menüs/Listen/Hover/Cookie-Karte
+  in beiden Looks, Zeiten und Klänge im Code, dazu alle Ansichten der Verwaltung.
+- Behoben: Glas-Effekt der Karten, Menüleiste beim Scrollen, Punkte im Grundriss (/raeume), helle
+  Logo-Variante auf Gutschein und Briefmarke, Bild beim Kindergeburtstag, Jahr beim neuen Werk,
+  zu klein geladene Bilder, ähnliche Kurse, Filter "mit freien Plätzen", Details der Verwaltung.
+- Schlusstest auf der Produktionsversion: 63 Adressen ohne toten Link, 60 fps beim Scrollen,
+  Seitenwechsel ohne Neuladen, Kurs anlegen/löschen erscheint/verschwindet überall.
+- Bewusst anders als das Design: vergangene Termine ausgeblendet, "Preis folgt" statt "CHF [Preis]",
+  Intro einmal pro Besuch, Korrekturen auf dem Handy, Events mit eigener Detailseite, Datenschutztext.
+
+OPEN (next): unverändert, siehe Block darunter. Zuerst Kontrolle durch Pablo.
+
+--------------------------------------------------------------------------------
+[2026-12-19] NEUE WEBSITE · Design 1:1 in Next.js, Verwaltung, Dummy-Daten (Branch neue-website)
+--------------------------------------------------------------------------------
+- Separater Ordner (git worktree) /atelier-tuerkis-neu. Die Live-Website auf main ist unberührt.
+- 18 Seitentypen nach Design-Artefakt gebaut, dazu Verwaltung unter /verwaltung. Übersicht
+  aller Adressen, Ordner und Befehle: README.md.
+- Alles Datengetriebene läuft über lib/data/repo.ts (Seed + data/store.json). Was die Verwaltung
+  speichert, erscheint sofort auf Liste, Detailseite, Startseite, Technikseite und im Shop.
+- Alte Adressen leiten weiter, umbenannte Kurse/Werke ebenfalls (oldSlugs).
+- Geprüft an der Produktionsversion: 59 Adressen ohne toten Link, Handy 360/390/768, Desktop 1440.
+
+ABWEICHUNGEN von CLAUDE.md (durch den Auftrag "1:1 wie im Design", CLAUDE.md selbst unverändert):
+- Design-CSS liegt als Komponenten-Klassen in styles/, nicht als Tailwind-Klassen im JSX.
+- Schriften: DM Sans + Fraunces (Design) statt Nunito/Fredoka.
+- Nur Deutsch aktiv. Struktur für EN steht (app/[locale], messages/), Texte fehlen.
+
+OPEN (next): (1) Pablo kontrolliert Website und Verwaltung auf localhost.
+  (2) Platzhalter in [eckigen Klammern] in messages/de.json ausfüllen, Preise im Shop,
+      Fotos vom Stempeln.
+  (3) Datenbank anschliessen: lib/data/ auf Supabase, Login in lib/verwaltung/zugang.ts,
+      Bilder in Storage. Schema der Live-DB passt nicht 1:1, neue Migration nötig.
+  (4) Umzug: Branch neue-website nach main, NEXT_PUBLIC_SITE_URL setzen.
+  (5) CLAUDE.md §2 (Fonts), §3.3 (Styling), §4 (Ordner) an die neue Website anpassen.
+  (6) Optional: Fraunces als feste Schnitte einbinden, spart rund 200 KB beim ersten Laden.
+
+--------------------------------------------------------------------------------
 [2026-10-03] RUNDE 3 · Datum sichtbar, Kalender-Export, Bearbeiten wie Website, Porto, Deploy
 --------------------------------------------------------------------------------
 - Inhaberinnen schrieben Daten in die Titel → Kursseite zeigt Datum/Zeit/Preis direkt unter

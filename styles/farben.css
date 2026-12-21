@@ -1,0 +1,33 @@
+/* Farb- und Schrift-Tokens für Tailwind. Gelten für Website und Verwaltung. */
+@theme {
+  /* Techniken und Kursarten */
+  --color-buchbinden: #9b4f4a;
+  --color-papier: #8fae9e;
+  --color-cyanotypie: #2f4f7f;
+  --color-kartonage: #c8a256;
+  --color-stempeln: #7a6a9b;
+  --color-werkstatt: #2e9ea4;
+  --color-saison: #a0524d;
+  --color-spezial: #6f7fa0;
+  --color-event: #1a6b6f;
+  /* weitere Aquarelltöne */
+  --color-terrakotta: #c46a4a;
+  --color-rose: #c9878f;
+  --color-moos: #8b9c7c;
+  --color-minze: #8fb3a3;
+  --color-tinte: #2b5c8a;
+  /* Gutscheinkarten */
+  --color-karte-tuerkis: #0e3537;
+  --color-karte-rose: #5b3a3e;
+  --color-karte-ocker: #4a3a1e;
+  --color-fehler: #a5403a;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-tq: var(--tq);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+}

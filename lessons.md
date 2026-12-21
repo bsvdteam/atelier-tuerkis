@@ -105,3 +105,59 @@ Fix:      Token per `zsh -ic 'printf %s "$SUPABASE_ACCESS_TOKEN"'` lesen, mit
           GET /v1/projects testen (401 = ungültig), SQL über POST /v1/projects/<ref>/database/query.
           Neuer Token: fein granular, nur Projekt, Database + Migrations Read/Write.
 Takeaway: Bei "Unauthorized" zuerst den Token selbst testen, nicht die Berechtigung annehmen.
+
+### [2026-12-19] — NEXT — Umleitungsschleife mit `next start -H 127.0.0.1`
+Context:  Produktionsversion lokal, next-intl in proxy.ts mit localePrefix "as-needed".
+Finding:  Jede Adresse antwortete mit 307 auf sich selbst. Der interne Rewrite ging auf
+          localhost und galt gegenüber 127.0.0.1 als fremder Host.
+Fix:      `next start -H localhost`.
+Takeaway: Bei 307 auf dieselbe Adresse zuerst Host des Servers und des Rewrites vergleichen.
+
+### [2026-12-19] — BILDER — Falsche `sizes` fallen nur auf dem Handy auf
+Context:  next/image mit `fill` in Rahmen, die auf dem Handy volle Breite bekommen.
+Finding:  `sizes` beschrieb nur das Desktop-Raster (30vw). Auf dem Handy wurde ein 256-px-Bild
+          auf 366 px gezogen und war unscharf. Querformate in hohen Rahmen brauchen mehr als 100vw.
+Fix:      Nötige Breite = max(Breite, Höhe × Seitenverhältnis) × Zoom × 2, dann mit `w=` vergleichen.
+Takeaway: Nach jeder Rasteränderung `sizes` mitprüfen, bei 390 px und bei 1440 px.
+
+### [2026-12-19] — BILDER — AVIF macht den ersten Aufruf langsam
+Context:  Startbild blieb beim allerersten Laden sichtbar leer.
+Finding:  Die AVIF-Umwandlung dauerte 2- bis 5-mal so lange wie WebP, danach kam alles aus dem Cache.
+Fix:      `images.formats: ["image/webp"]` in next.config.ts.
+Takeaway: Leeres Bild nur beim ersten Aufruf = Umwandlung, nicht die Seite.
+
+### [2026-12-19] — NEXT — Seiten kaputt nach dem Speichern, aber nur in der Produktionsversion
+Context:  Verwaltung speichert und ruft revalidatePath("/", "layout") auf.
+Finding:  Zwei Fehler, beide in `npm run dev` unsichtbar:
+          (1) `dynamicParams = false` auf /techniken/[slug] → nach revalidatePath 404 (NoFallbackError).
+          (2) next-intl las die Sprache aus headers() → umbenannter Kurs 500
+              ("Page changed from static to dynamic at runtime").
+Fix:      (1) dynamicParams weglassen, unbekannte Slugs per notFound(). (2) i18n/request.ts liest
+          die Sprache aus `next/root-params`, setRequestLocale entfällt überall.
+Takeaway: Speichern, Umbenennen, Entwurf und Löschen immer auch mit `npm run build` +
+          `npm run start:lokal` testen, danach alle Links prüfen.
+
+### [2026-12-19] — DESIGN — Der Design-Viewer zeigt eingesetzte Werte anders als gemeint
+Context:  Pixelvergleich Design-Artefakt gegen Next.js-Seite.
+Finding:  Der Viewer packt jeden eingesetzten Wert in <span class="sc-interp">. Regeln wie
+          `.ccard-date span` treffen dann auch die Zahl: Datum im Viewer winzig, gemeint ist gross.
+Fix:      Nichts. Unsere grosse Darstellung entspricht dem CSS des Designs.
+Takeaway: Abweichungen zuerst im Original auf sc-interp prüfen, bevor man sie nachbaut.
+
+### [2026-12-19] — REACT — Menüleiste reagierte beim Scrollen falsch herum
+Context:  Scroll-Listener in Header.tsx mit `setModus((m) => … y > letzte …); letzte = y;`
+Finding:  React führt die Updater-Funktion später aus, dann ist `letzte` bereits überschrieben.
+Fix:      `const vorher = letzte; letzte = y;` vor dem setState, im Updater nur `vorher` lesen.
+Takeaway: In Updater-Funktionen nie Variablen lesen, die danach im selben Durchlauf geändert werden.
+
+### [2026-12-19] — CSS — Glas-Effekt der Karten nicht "fürs Tempo" entfernen
+Context:  `backdrop-filter` war aus 88 Regeln entfernt worden.
+Finding:  Im Türkis-Look schimmerte das Aquarell scharf durch die Karten. Mit Glas weiterhin 60 fps.
+Fix:      `blur(14px) saturate(1.1)` überall wieder drin (tuerkis.css, *.tuerkis.css).
+Takeaway: Tempo messen, bevor man Optik streicht.
+
+### [2026-12-19] — SVG — Element- und CSS-Vergleich sehen Farben in SVG-Attributen nicht
+Context:  Logo auf Gutschein und Briefmarke hatte die dunkle statt der hellen Variante, die Punkte im
+          Grundriss waren <span> statt <i> und dadurch unsichtbar.
+Fix:      <Marke farbe="hell" />, <i /> im Grundriss.
+Takeaway: Neben CSS auch jede SVG-Form (d, fill, stroke) und ein Bild in 40-px-Kacheln vergleichen.

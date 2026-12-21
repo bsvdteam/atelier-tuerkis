@@ -1,0 +1,6 @@
+html[data-theme="tuerkis"] :where(.s-raeume) .fplan{background:rgba(255,253,247,0.62);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+html[data-theme="tuerkis"] :where(.s-raeume) .hs i{box-shadow:0 0 0 4px rgba(11,51,52,0.176)}
+html[data-theme="tuerkis"] :where(.s-raeume) .rq{background:rgba(255,253,247,0.62);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+html[data-theme="tuerkis"] :where(.s-raeume) .tiers{background:rgba(255,253,247,0.5);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+html[data-theme="tuerkis"] :where(.s-raeume) .tier-ind{background:rgba(255,253,247,0.62);box-shadow:0 6px 16px -10px rgba(11,51,52,0.495);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+html[data-theme="tuerkis"] :where(.s-raeume) .pt{background:#C4EEE6 url(/bilder/tuerkis.webp) center top/cover no-repeat}

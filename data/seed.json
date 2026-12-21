@@ -1,0 +1,1721 @@
+{
+  "courses": [
+    {
+      "id": "s1",
+      "slug": "weihnachtsbasteln-fuer-familien",
+      "oldSlugs": [],
+      "kind": "saison",
+      "tech": "",
+      "title": "Weihnachtsbasteln für Familien",
+      "date": "2026-12-05",
+      "t0": "14:00",
+      "t1": "16:30",
+      "aud": [
+        "fam"
+      ],
+      "total": 10,
+      "booked": 6,
+      "lead": 2,
+      "desc": "Sterne, Anhänger und kleine Geschenke. Kinder basteln zusammen mit Eltern oder Grosseltern, das Material ist da.",
+      "pK": "",
+      "pM": "",
+      "status": "on",
+      "home": true,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "kreativ"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "s3",
+      "slug": "engel-aus-karton",
+      "oldSlugs": [],
+      "kind": "saison",
+      "tech": "",
+      "title": "Engel aus Karton",
+      "date": "2026-12-10",
+      "t0": "19:00",
+      "t1": "21:30",
+      "aud": [
+        "erw"
+      ],
+      "total": 8,
+      "booked": 3,
+      "lead": 1,
+      "desc": "Wir schneiden, falten und bemalen Engel aus Karton. Du nimmst zwei bis drei Stück mit nach Hause.",
+      "pK": "",
+      "pM": "",
+      "status": "on",
+      "home": true,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [],
+      "similar": true
+    },
+    {
+      "id": "e1",
+      "slug": "adventskaffee-im-atelier",
+      "oldSlugs": [],
+      "kind": "event",
+      "tech": "",
+      "title": "Adventskaffee im Atelier",
+      "date": "2026-12-12",
+      "t0": "14:00",
+      "t1": "17:00",
+      "aud": [
+        "all"
+      ],
+      "total": 0,
+      "booked": 0,
+      "lead": 1,
+      "desc": "Kaffee, Kuchen und Zeit zum Stöbern. Wir zeigen neue Arbeiten und die Kurse fürs nächste Jahr. Einfach vorbeikommen.",
+      "pK": "",
+      "pM": "",
+      "status": "on",
+      "home": true,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "raum"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "s2",
+      "slug": "rund-um-den-lebkuchen",
+      "oldSlugs": [],
+      "kind": "saison",
+      "tech": "",
+      "title": "Rund um den Lebkuchen",
+      "date": "2026-12-19",
+      "t0": "10:00",
+      "t1": "12:00",
+      "aud": [
+        "kin"
+      ],
+      "total": 8,
+      "booked": 4,
+      "lead": 2,
+      "desc": "Wir verzieren Lebkuchen, bauen ein kleines Häuschen und basteln eine Verpackung dazu. Für Kinder von 6 bis 11 Jahren.",
+      "pK": "",
+      "pM": "",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "kreativ"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "k1",
+      "slug": "kreativwerkstatt-fuer-kinder",
+      "oldSlugs": [],
+      "kind": "werkstatt",
+      "tech": "",
+      "title": "Kreativwerkstatt für Kinder",
+      "date": "",
+      "t0": "14:00",
+      "t1": "16:30",
+      "aud": [
+        "kin"
+      ],
+      "total": 0,
+      "booked": 0,
+      "lead": 1,
+      "desc": "Jeden Mittwochnachmittag ein neues Projekt: malen, basteln, drucken oder werken. Einstieg jederzeit.",
+      "pK": "25",
+      "pM": "0",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "kreativ"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "e2",
+      "slug": "tag-der-offenen-tuer",
+      "oldSlugs": [],
+      "kind": "event",
+      "tech": "",
+      "title": "Tag der offenen Tür",
+      "date": "2027-01-09",
+      "t0": "11:00",
+      "t1": "16:00",
+      "aud": [
+        "all"
+      ],
+      "total": 0,
+      "booked": 0,
+      "lead": 1,
+      "desc": "Schau dir das Atelier an, probier etwas aus und lern uns kennen. Ohne Anmeldung.",
+      "pK": "",
+      "pM": "",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "raum"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "sp1",
+      "slug": "bauchtasche-naehen",
+      "oldSlugs": [],
+      "kind": "spezial",
+      "tech": "",
+      "title": "Bauchtasche nähen",
+      "date": "2027-01-15",
+      "t0": "18:30",
+      "t1": "21:30",
+      "aud": [
+        "erw"
+      ],
+      "total": 6,
+      "booked": 2,
+      "lead": 2,
+      "desc": "Du nähst deine eigene Bauchtasche aus Stoffresten. Die Nähmaschinen sind da, etwas Erfahrung hilft.",
+      "pK": "",
+      "pM": "",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [],
+      "similar": true
+    },
+    {
+      "id": "c1",
+      "slug": "notizbuch-binden",
+      "oldSlugs": [],
+      "kind": "kurs",
+      "tech": "buchbinden",
+      "title": "Notizbuch binden",
+      "date": "2027-01-16",
+      "t0": "09:30",
+      "t1": "12:30",
+      "aud": [
+        "erw"
+      ],
+      "total": 8,
+      "booked": 5,
+      "lead": 1,
+      "desc": "In drei Stunden bindest du dein eigenes Notizbuch, Schritt für Schritt und ganz in Ruhe. Du brauchst keine Erfahrung. Am Mittag nimmst du ein Buch mit nach Hause, das es nur einmal gibt.",
+      "pK": "50",
+      "pM": "0",
+      "status": "on",
+      "home": false,
+      "ablauf": [
+        {
+          "t": "09:30",
+          "h": "Ankommen",
+          "d": "Kaffee oder Tee, Platz finden, Papier und Leinen aussuchen."
+        },
+        {
+          "t": "09:45",
+          "h": "Falzen und Lagen",
+          "d": "Wir falzen das Papier und legen die Lagen zusammen."
+        },
+        {
+          "t": "10:30",
+          "h": "Heften",
+          "d": "Mit Nadel und Leinenfaden nähen wir die Lagen zum Buchblock."
+        },
+        {
+          "t": "11:30",
+          "h": "Einband",
+          "d": "Karton zuschneiden, mit Leinen und Bildern beziehen, Buchblock einhängen."
+        },
+        {
+          "t": "12:15",
+          "h": "Pressen und anschauen",
+          "d": "Die Bücher kommen kurz in die Presse, und wir schauen alles gemeinsam an."
+        }
+      ],
+      "incl": [
+        "Karton, Buchbindeleinen, Papier und Faden",
+        "Kaffee und Tee",
+        "Dein fertiges Notizbuch",
+        "Kleine Gruppe, maximal 8 Personen"
+      ],
+      "bring": [
+        "Bilder, Postkarten oder Fotos für den Einband, wenn du magst",
+        "Kleidung, die etwas Leim abkriegen darf",
+        "Neugier, kein Vorwissen nötig"
+      ],
+      "imgs": [
+        {
+          "k": "bb_buecher"
+        },
+        {
+          "k": "bb_pressen"
+        },
+        {
+          "k": "bb_pink"
+        },
+        {
+          "k": "bb_blau"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "c2",
+      "slug": "papierschoepfen-mit-der-familie",
+      "oldSlugs": [],
+      "kind": "kurs",
+      "tech": "papier",
+      "title": "Papierschöpfen mit der Familie",
+      "date": "2027-01-23",
+      "t0": "14:00",
+      "t1": "17:00",
+      "aud": [
+        "fam"
+      ],
+      "total": 10,
+      "booked": 4,
+      "lead": 2,
+      "desc": "Kinder und Erwachsene rühren zusammen Pulpe an, schöpfen Blätter und legen Blüten und Fäden ein. Das Papier trocknet bei uns und kann abgeholt werden.",
+      "pK": "50",
+      "pM": "0",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "kreativ"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "c4",
+      "slug": "eigene-stempel-eigene-karten",
+      "oldSlugs": [],
+      "kind": "kurs",
+      "tech": "stempeln",
+      "title": "Eigene Stempel, eigene Karten",
+      "date": "2027-01-29",
+      "t0": "18:30",
+      "t1": "21:30",
+      "aud": [
+        "erw"
+      ],
+      "total": 8,
+      "booked": 3,
+      "lead": 2,
+      "desc": "Du schnitzt zwei kleine Stempel und druckst damit gleich ein Set Karten mit Couverts.",
+      "pK": "",
+      "pM": "",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [],
+      "similar": true
+    },
+    {
+      "id": "c3",
+      "slug": "teeschachtel-mit-faechern",
+      "oldSlugs": [],
+      "kind": "kurs",
+      "tech": "kartonage",
+      "title": "Teeschachtel mit Fächern",
+      "date": "2027-01-30",
+      "t0": "09:30",
+      "t1": "14:30",
+      "aud": [
+        "erw"
+      ],
+      "total": 8,
+      "booked": 2,
+      "lead": 1,
+      "desc": "Du baust eine Schachtel für deinen Tee und bestimmst selbst, wie viele Fächer sie hat. Bezogen mit Leinen und Papier nach Wahl.",
+      "pK": "70",
+      "pM": "0",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "ka_tee"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "c6",
+      "slug": "japanische-bindung",
+      "oldSlugs": [],
+      "kind": "kurs",
+      "tech": "buchbinden",
+      "title": "Japanische Bindung",
+      "date": "2027-02-03",
+      "t0": "18:30",
+      "t1": "21:30",
+      "aud": [
+        "erw"
+      ],
+      "total": 8,
+      "booked": 4,
+      "lead": 1,
+      "desc": "Ein schlankes Heft mit sichtbaren Stichen auf dem Rücken. Schnell gelernt und sehr schön zum Verschenken.",
+      "pK": "50",
+      "pM": "0",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "bb_buecher"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "c7",
+      "slug": "stempelwerkstatt-fuer-kinder",
+      "oldSlugs": [],
+      "kind": "kurs",
+      "tech": "stempeln",
+      "title": "Stempelwerkstatt für Kinder",
+      "date": "2027-02-10",
+      "t0": "14:00",
+      "t1": "16:30",
+      "aud": [
+        "kin"
+      ],
+      "total": 8,
+      "booked": 3,
+      "lead": 2,
+      "desc": "Wir schnitzen einfache Motive und bedrucken Papier und Stoffbeutel. Für Kinder ab 9 Jahren.",
+      "pK": "",
+      "pM": "",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "kreativ"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "c8",
+      "slug": "krimskrams-schachtel",
+      "oldSlugs": [],
+      "kind": "kurs",
+      "tech": "kartonage",
+      "title": "Krimskrams-Schachtel",
+      "date": "2027-02-13",
+      "t0": "09:30",
+      "t1": "14:30",
+      "aud": [
+        "jug"
+      ],
+      "total": 8,
+      "booked": 4,
+      "lead": 1,
+      "desc": "Eine stabile Schachtel für alles, was sonst herumliegt. Für Jugendliche von 12 bis 16 Jahren.",
+      "pK": "70",
+      "pM": "0",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "ka_tee"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "c9",
+      "slug": "papier-schoepfen-und-karten-gestalten",
+      "oldSlugs": [],
+      "kind": "kurs",
+      "tech": "papier",
+      "title": "Papier schöpfen und Karten gestalten",
+      "date": "2027-02-19",
+      "t0": "18:30",
+      "t1": "21:30",
+      "aud": [
+        "erw"
+      ],
+      "total": 8,
+      "booked": 2,
+      "lead": 2,
+      "desc": "Du schöpfst dein eigenes Papier und machst daraus Karten, die niemand sonst hat.",
+      "pK": "50",
+      "pM": "0",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "ps_trocknen"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "c11",
+      "slug": "fotoalbum-binden",
+      "oldSlugs": [],
+      "kind": "kurs",
+      "tech": "buchbinden",
+      "title": "Fotoalbum binden",
+      "date": "2027-02-27",
+      "t0": "09:30",
+      "t1": "12:30",
+      "aud": [
+        "erw"
+      ],
+      "total": 8,
+      "booked": 3,
+      "lead": 1,
+      "desc": "Ein Album mit Leineneinband für deine Lieblingsfotos. Bring Fotos mit, die einen schönen Platz verdienen.",
+      "pK": "50",
+      "pM": "0",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "bb_buecher"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "c5",
+      "slug": "cyanotypie-im-fruehling",
+      "oldSlugs": [],
+      "kind": "kurs",
+      "tech": "cyanotypie",
+      "title": "Cyanotypie im Frühling",
+      "date": "2027-04-17",
+      "t0": "10:00",
+      "t1": "13:00",
+      "aud": [
+        "erw"
+      ],
+      "total": 8,
+      "booked": 1,
+      "lead": 1,
+      "desc": "Wir legen Gräser und Blüten auf vorbereitetes Papier und lassen die Sonne arbeiten. Findet bei schönem Wetter statt.",
+      "pK": "50",
+      "pM": "0",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "cy_blatt"
+        }
+      ],
+      "similar": true
+    },
+    {
+      "id": "g1",
+      "slug": "kurs-fuer-eure-gruppe",
+      "oldSlugs": [],
+      "kind": "gruppe",
+      "tech": "",
+      "title": "Kurs für eure Gruppe",
+      "date": "",
+      "t0": "",
+      "t1": "",
+      "aud": [
+        "grp"
+      ],
+      "total": 0,
+      "booked": 0,
+      "lead": 1,
+      "desc": "Für Vereine, Freundeskreise oder Teams ab 6 Personen. Ihr wählt Thema und Termin.",
+      "pK": "",
+      "pM": "",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [],
+      "similar": true
+    },
+    {
+      "id": "g2",
+      "slug": "kindergeburtstag-im-atelier",
+      "oldSlugs": [],
+      "kind": "gruppe",
+      "tech": "",
+      "title": "Kindergeburtstag im Atelier",
+      "date": "",
+      "t0": "",
+      "t1": "",
+      "aud": [
+        "grp"
+      ],
+      "total": 0,
+      "booked": 0,
+      "lead": 2,
+      "desc": "Zwei Stunden basteln oder malen, mit Zvieri. Jedes Kind nimmt etwas mit nach Hause.",
+      "pK": "",
+      "pM": "",
+      "status": "on",
+      "home": false,
+      "ablauf": [],
+      "incl": [],
+      "bring": [],
+      "imgs": [
+        {
+          "k": "kreativ"
+        }
+      ],
+      "similar": true
+    }
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "slug": "notizbuch-bluetenpapier",
+      "oldSlugs": [],
+      "title": "Notizbuch Blütenpapier",
+      "cat": "buecher",
+      "price": "",
+      "avail": "frei",
+      "unikat": true,
+      "status": "on",
+      "ar": "3 / 4",
+      "look": "paper",
+      "imgs": [
+        {
+          "k": "nb_bluete"
+        },
+        {
+          "k": "bb_buecher"
+        }
+      ],
+      "tpl": "buch",
+      "blocks": [
+        {
+          "id": "p1-0",
+          "t": "desc",
+          "text": "Ein Notizbuch zum Aufklappen und Weiterfüllen. Der Einband ist mit handgeschöpftem Papier bezogen, in das wir beim Schöpfen gepresste Blüten gelegt haben. Die Ringbindung lässt sich öffnen, so kannst du jederzeit Seiten ergänzen.",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p1-z",
+          "t": "zitat",
+          "text": "Die Blüten habe ich im Sommer gepresst und beim Schöpfen gleich ins Papier gelegt.",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p1-1",
+          "t": "masse",
+          "text": "",
+          "b": "15",
+          "h": "21",
+          "tt": "2",
+          "who": 1
+        },
+        {
+          "id": "p1-2",
+          "t": "material",
+          "text": "Handgeschöpftes Papier, Ringbindung",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p1-3",
+          "t": "artist",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p1-4",
+          "t": "versand",
+          "text": "Abholung im Atelier nach Absprache. Versand innerhalb der Schweiz sorgfältig verpackt, die Kosten teilen wir dir vorher mit.",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p1-5",
+          "t": "pflege",
+          "text": "Vor Feuchtigkeit und praller Sonne schützen, dann behalten die Blüten lange ihre Farbe.",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p1-6",
+          "t": "jahr",
+          "text": "2026",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "slug": "notizbuch-graeser",
+      "oldSlugs": [],
+      "title": "Notizbuch Gräser",
+      "cat": "buecher",
+      "price": "",
+      "avail": "frei",
+      "unikat": true,
+      "status": "on",
+      "ar": "3 / 4",
+      "look": "paper",
+      "imgs": [
+        {
+          "k": "nb_graeser"
+        }
+      ],
+      "tpl": "buch",
+      "blocks": [
+        {
+          "id": "p2-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p2-1",
+          "t": "masse",
+          "text": "",
+          "b": "14.8",
+          "h": "21",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p2-2",
+          "t": "material",
+          "text": "Handgeschöpftes Papier, Ringbindung",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p2-3",
+          "t": "artist",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p2-4",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "slug": "notizbuch-bergsommer",
+      "oldSlugs": [],
+      "title": "Notizbuch Bergsommer",
+      "cat": "buecher",
+      "price": "",
+      "avail": "frei",
+      "unikat": true,
+      "status": "on",
+      "ar": "3 / 4",
+      "look": "paper",
+      "imgs": [
+        {
+          "k": "nb_berg"
+        }
+      ],
+      "tpl": "buch",
+      "blocks": [
+        {
+          "id": "p3-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p3-1",
+          "t": "masse",
+          "text": "",
+          "b": "14.8",
+          "h": "21",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p3-2",
+          "t": "material",
+          "text": "Bild auf Graukarton, Ringbindung",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p3-3",
+          "t": "artist",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p3-4",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "slug": "notizbuch-botanik",
+      "oldSlugs": [],
+      "title": "Notizbuch Botanik",
+      "cat": "buecher",
+      "price": "",
+      "avail": "reserviert",
+      "unikat": true,
+      "status": "on",
+      "ar": "3 / 4",
+      "look": "paper",
+      "imgs": [
+        {
+          "k": "nb_botanik"
+        }
+      ],
+      "tpl": "buch",
+      "blocks": [
+        {
+          "id": "p4-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p4-1",
+          "t": "masse",
+          "text": "",
+          "b": "14.8",
+          "h": "21",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p4-2",
+          "t": "material",
+          "text": "Bild auf Graukarton, Ringbindung",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p4-3",
+          "t": "artist",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p4-4",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "slug": "notizbuch-kreise",
+      "oldSlugs": [],
+      "title": "Notizbuch Kreise",
+      "cat": "buecher",
+      "price": "",
+      "avail": "frei",
+      "unikat": true,
+      "status": "on",
+      "ar": "3 / 4",
+      "look": "paper",
+      "imgs": [
+        {
+          "k": "nb_kreise"
+        }
+      ],
+      "tpl": "buch",
+      "blocks": [
+        {
+          "id": "p5-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p5-1",
+          "t": "masse",
+          "text": "",
+          "b": "14.8",
+          "h": "21",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p5-2",
+          "t": "material",
+          "text": "Bild auf Graukarton, Ringbindung",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p5-3",
+          "t": "artist",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p5-4",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "slug": "notizbuch-stadtlicht",
+      "oldSlugs": [],
+      "title": "Notizbuch Stadtlicht",
+      "cat": "buecher",
+      "price": "",
+      "avail": "frei",
+      "unikat": true,
+      "status": "on",
+      "ar": "3 / 4",
+      "look": "paper",
+      "imgs": [
+        {
+          "k": "nb_stadt"
+        }
+      ],
+      "tpl": "buch",
+      "blocks": [
+        {
+          "id": "p6-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p6-1",
+          "t": "masse",
+          "text": "",
+          "b": "14.8",
+          "h": "21",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p6-2",
+          "t": "material",
+          "text": "Foto auf Graukarton, Ringbindung",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p6-3",
+          "t": "artist",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p6-4",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "slug": "teeschachtel",
+      "oldSlugs": [],
+      "title": "Teeschachtel",
+      "cat": "schachteln",
+      "price": "",
+      "avail": "frei",
+      "unikat": true,
+      "status": "on",
+      "ar": "3 / 4",
+      "look": "obj",
+      "imgs": [
+        {
+          "k": "ka_tee"
+        }
+      ],
+      "tpl": "objekt",
+      "blocks": [
+        {
+          "id": "p7-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p7-1",
+          "t": "masse",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p7-2",
+          "t": "material",
+          "text": "Karton und Leinen, fünf Fächer",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p7-3",
+          "t": "pflege",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p7-4",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "slug": "anemonen-in-blau",
+      "oldSlugs": [],
+      "title": "Anemonen in Blau",
+      "cat": "bilder",
+      "price": "",
+      "avail": "frei",
+      "unikat": true,
+      "status": "on",
+      "ar": "3 / 4",
+      "look": "plain",
+      "imgs": [
+        {
+          "k": "cy_blatt"
+        }
+      ],
+      "tpl": "bild",
+      "blocks": [
+        {
+          "id": "p8-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p8-1",
+          "t": "masse",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p8-2",
+          "t": "material",
+          "text": "Cyanotypie auf Aquarellpapier",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p8-3",
+          "t": "artist",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p8-4",
+          "t": "rahmen",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p8-5",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        }
+      ]
+    },
+    {
+      "id": "p13",
+      "slug": "cyanotypie-hefte",
+      "oldSlugs": [],
+      "title": "Cyanotypie-Hefte",
+      "cat": "buecher",
+      "price": "",
+      "avail": "frei",
+      "unikat": true,
+      "status": "on",
+      "ar": "3 / 4",
+      "look": "paper",
+      "imgs": [
+        {
+          "k": "cy_hefte"
+        }
+      ],
+      "tpl": "buch",
+      "blocks": [
+        {
+          "id": "p13-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p13-1",
+          "t": "masse",
+          "text": "",
+          "b": "14.8",
+          "h": "21",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p13-2",
+          "t": "material",
+          "text": "Drei Hefte mit Einband aus Cyanotypie",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p13-3",
+          "t": "artist",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p13-4",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "slug": "schachtel-graublau",
+      "oldSlugs": [],
+      "title": "Schachtel Graublau",
+      "cat": "schachteln",
+      "price": "",
+      "avail": "frei",
+      "unikat": true,
+      "status": "on",
+      "ar": "3 / 4",
+      "look": "obj",
+      "imgs": [
+        {
+          "k": "ka_blau"
+        }
+      ],
+      "tpl": "objekt",
+      "blocks": [
+        {
+          "id": "p14-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p14-1",
+          "t": "masse",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p14-2",
+          "t": "material",
+          "text": "Stülpdeckel, drei Fächer",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p14-3",
+          "t": "pflege",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p14-4",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        }
+      ]
+    },
+    {
+      "id": "p15",
+      "slug": "schmuckschachtel",
+      "oldSlugs": [],
+      "title": "Schmuckschachtel",
+      "cat": "schachteln",
+      "price": "",
+      "avail": "reserviert",
+      "unikat": true,
+      "status": "on",
+      "ar": "3 / 4",
+      "look": "obj",
+      "imgs": [
+        {
+          "k": "ka_faecher"
+        }
+      ],
+      "tpl": "objekt",
+      "blocks": [
+        {
+          "id": "p15-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p15-1",
+          "t": "masse",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p15-2",
+          "t": "material",
+          "text": "Acht Fächer, Leinen und Goldpapier",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p15-3",
+          "t": "pflege",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        },
+        {
+          "id": "p15-4",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 1
+        }
+      ]
+    },
+    {
+      "id": "p9",
+      "slug": "stempelkarten",
+      "oldSlugs": [],
+      "title": "Stempelkarten",
+      "cat": "karten",
+      "price": "",
+      "avail": "frei",
+      "unikat": false,
+      "status": "on",
+      "ar": "5 / 7",
+      "look": "paper",
+      "imgs": [],
+      "tpl": "karte",
+      "blocks": [
+        {
+          "id": "p9-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 2
+        },
+        {
+          "id": "p9-1",
+          "t": "material",
+          "text": "5 Karten mit Couvert · A6",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 2
+        },
+        {
+          "id": "p9-2",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 2
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "slug": "weihnachtskarten",
+      "oldSlugs": [],
+      "title": "Weihnachtskarten",
+      "cat": "karten",
+      "price": "",
+      "avail": "frei",
+      "unikat": false,
+      "status": "on",
+      "ar": "5 / 7",
+      "look": "paper",
+      "imgs": [],
+      "tpl": "karte",
+      "blocks": [
+        {
+          "id": "p10-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 2
+        },
+        {
+          "id": "p10-1",
+          "t": "material",
+          "text": "3 Karten, gestempelt · A6",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 2
+        },
+        {
+          "id": "p10-2",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 2
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "slug": "handgeschoepftes-papier",
+      "oldSlugs": [],
+      "title": "Handgeschöpftes Papier",
+      "cat": "kleines",
+      "price": "",
+      "avail": "frei",
+      "unikat": false,
+      "status": "on",
+      "ar": "3 / 4",
+      "look": "paper",
+      "imgs": [
+        {
+          "k": "ps_trocknen"
+        }
+      ],
+      "tpl": "karte",
+      "blocks": [
+        {
+          "id": "p11-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 2
+        },
+        {
+          "id": "p11-1",
+          "t": "material",
+          "text": "5 Bögen mit Blätterabdruck · A5",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 2
+        },
+        {
+          "id": "p11-2",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 2
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "slug": "geschenkanhaenger",
+      "oldSlugs": [],
+      "title": "Geschenkanhänger",
+      "cat": "kleines",
+      "price": "",
+      "avail": "frei",
+      "unikat": false,
+      "status": "on",
+      "ar": "1 / 1",
+      "look": "obj",
+      "imgs": [],
+      "tpl": "karte",
+      "blocks": [
+        {
+          "id": "p12-0",
+          "t": "desc",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 2
+        },
+        {
+          "id": "p12-1",
+          "t": "material",
+          "text": "8 Anhänger, gestempelt",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 2
+        },
+        {
+          "id": "p12-2",
+          "t": "versand",
+          "text": "",
+          "b": "",
+          "h": "",
+          "tt": "",
+          "who": 2
+        }
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "kw1",
+      "date": "2026-12-09",
+      "theme": "Sterne aus Goldpapier",
+      "booked": 5,
+      "total": 8,
+      "on": true
+    },
+    {
+      "id": "kw2",
+      "date": "2026-12-16",
+      "theme": "Kerzen verzieren",
+      "booked": 7,
+      "total": 8,
+      "on": true
+    },
+    {
+      "id": "kw3",
+      "date": "2027-01-06",
+      "theme": "Schneekugeln basteln",
+      "booked": 2,
+      "total": 8,
+      "on": true
+    },
+    {
+      "id": "kw4",
+      "date": "2027-01-13",
+      "theme": "Drucken mit Rollen und Stempeln",
+      "booked": 3,
+      "total": 8,
+      "on": true
+    },
+    {
+      "id": "kw5",
+      "date": "2027-01-20",
+      "theme": "Tiere aus Pappmaché",
+      "booked": 1,
+      "total": 8,
+      "on": true
+    },
+    {
+      "id": "kw6",
+      "date": "2027-01-27",
+      "theme": "Malen mit Kaffee und Tee",
+      "booked": 0,
+      "total": 8,
+      "on": true
+    },
+    {
+      "id": "kw7",
+      "date": "2027-02-03",
+      "theme": "Figuren aus Ton",
+      "booked": 2,
+      "total": 8,
+      "on": true
+    },
+    {
+      "id": "kw8",
+      "date": "2027-02-10",
+      "theme": "Fasnachtsmasken",
+      "booked": 8,
+      "total": 8,
+      "on": true
+    }
+  ],
+  "workshopSettings": {
+    "t0": "14:00",
+    "t1": "16:30",
+    "age": "6 bis 11 Jahre",
+    "max": "8",
+    "price": "25",
+    "price5": "90",
+    "sib": "5"
+  },
+  "hero": {
+    "auto": true,
+    "fixed": "winter",
+    "seasons": [
+      {
+        "id": "winter",
+        "name": "Winter",
+        "months": "Dezember bis Februar",
+        "m": [
+          11,
+          0,
+          1
+        ],
+        "src": "/bilder/startbild-winter.jpg",
+        "pos": "70% 50%",
+        "alt": "Holztisch mit Aquarellkarte, Papierstern, Tee und Kerze",
+        "real": true
+      },
+      {
+        "id": "fruehling",
+        "name": "Frühling",
+        "months": "März bis Mai",
+        "m": [
+          2,
+          3,
+          4
+        ],
+        "src": "/bilder/startbild-fruehling.jpg",
+        "pos": "66% 55%",
+        "alt": "Aquarellkarten mit Kirschblüten, Tulpe und Veilchen auf Holz",
+        "real": true
+      },
+      {
+        "id": "sommer",
+        "name": "Sommer",
+        "months": "Juni bis August",
+        "m": [
+          5,
+          6,
+          7
+        ],
+        "src": "/bilder/startbild-sommer.jpg",
+        "pos": "70% 50%",
+        "alt": "Palette mit Acrylfarben, gefaltetes Papier und Wasserglas im Sonnenlicht",
+        "real": true
+      },
+      {
+        "id": "herbst",
+        "name": "Herbst",
+        "months": "September bis November",
+        "m": [
+          8,
+          9,
+          10
+        ],
+        "src": "/bilder/startbild-herbst.jpg",
+        "pos": "64% 50%",
+        "alt": "Mörser mit Pigmenten, Herbstblätter und Farbproben auf Papier",
+        "real": true
+      },
+      {
+        "id": "atelier",
+        "name": "Atelier",
+        "months": "Ganzjährig, nur fest",
+        "m": [],
+        "src": "/bilder/startbild-atelier.jpg",
+        "pos": "62% 55%",
+        "alt": "Ateliertisch mit Aquarellen, Pinseln und Paletten im Abendlicht",
+        "real": true
+      }
+    ]
+  },
+  "contact": {
+    "wa": "+41 79 656 11 26",
+    "mail": "m.holenstein64@gmail.com",
+    "addr": "Wolfensbergstrasse 9, 9113 Degersheim",
+    "insta": "@atelier.tuerkis"
+  }
+}

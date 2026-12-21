@@ -1,0 +1,37 @@
+:where(.s-techniken) .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 20px;align-items:stretch}
+:where(.s-techniken) .tile{position:relative;display:flex;flex-direction:column;gap:18px;grid-column:span 2}
+:where(.s-techniken) .tile.big{grid-column:span 3}
+:where(.s-techniken) .tile-vis{position:relative;display:block;height:300px;border-radius:14px;background:rgba(255,255,255,.5);border:1px solid var(--line);overflow:hidden;transition:border-color .5s,background-color .5s}
+:where(.s-techniken) .big .tile-vis{height:380px}
+:where(.s-techniken) .tile:hover .tile-vis{border-color:var(--line-2);background:#fff}
+:where(.s-techniken) .tile-vis svg{position:absolute;inset:0;width:100%;height:100%}
+:where(.s-techniken) .tile-blob{fill:var(--c);fill-opacity:.24;stroke:var(--c);stroke-opacity:.5;stroke-width:2.5;transform-origin:center;transform-box:fill-box;transform:scale(.78);transition:transform 1.4s var(--ease),fill-opacity .8s}
+:where(.s-techniken) .tile:hover .tile-blob{transform:scale(.92) rotate(8deg);fill-opacity:.34}
+:where(.s-techniken) .tile:hover .art path{animation:drawIn 1.6s var(--ease) both}
+:where(.s-techniken) .tile:hover .art path:nth-child(2){animation-delay:.15s}
+:where(.s-techniken) .tile:hover .art path:nth-child(3){animation-delay:.3s}
+:where(.s-techniken) .tile:hover .art path:nth-child(4){animation-delay:.45s}
+:where(.s-techniken) .tile:hover .art path:nth-child(5){animation-delay:.6s}
+:where(.s-techniken) .tile-num{position:absolute;left:20px;top:18px}
+:where(.s-techniken) .tile-body{display:flex;flex-direction:column;gap:6px;padding:0 4px;flex:1}
+:where(.s-techniken) .tile-name{font-size:30px;line-height:1.1;transition:transform .8s var(--ease)}
+:where(.s-techniken) .tile:hover .tile-name{transform:translateX(6px)}
+:where(.s-techniken) .tile-desc{font-size:13px;color:var(--mute);max-width:440px}
+:where(.s-techniken) .tile-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px 0;border-top:1px solid var(--line);font-size:12px}
+:where(.s-techniken) .tile-foot>span:first-child{display:inline-flex;align-items:center;gap:8px}
+@media (max-width:1000px){
+:where(.s-techniken) .tile,:where(.s-techniken) .tile.big{grid-column:span 3}
+}
+@media (max-width:720px){
+:where(.s-techniken) .tile,:where(.s-techniken) .tile.big{grid-column:span 6}
+:where(.s-techniken) .tile-vis,:where(.s-techniken) .big .tile-vis{height:260px}
+}
+:where(.s-techniken) .tsec{padding:0 0 40px}
+:where(.s-techniken) .ccard-kind{position:absolute;right:14px;top:14px;z-index:2;height:26px;padding:0 10px;display:inline-flex;align-items:center;border-radius:999px;font-size:11px;font-weight:500;background:rgba(246,244,239,.92)}
+:where(.s-techniken) .kwm{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:28px;align-items:center;margin-top:20px;padding:16px 24px 16px 16px;border-radius:18px;background:var(--tq-mist);transition:transform .8s var(--ease),background-color .5s}
+:where(.s-techniken) .kwm:hover{transform:translateY(-3px);background:var(--tq-soft)}
+:where(.s-techniken) .kwm .crop{border-radius:12px}
+:where(.s-techniken) .kwm-b{display:flex;flex-direction:column;gap:6px}
+:where(.s-techniken) .kwm-b .serif{font-size:30px;line-height:1.1}
+:where(.s-techniken) .kwm-b .mute{font-size:13px}
+:where(.s-techniken) .kwm:hover .go{background:var(--tq);border-color:var(--tq);color:#fff;transform:rotate(-45deg)}

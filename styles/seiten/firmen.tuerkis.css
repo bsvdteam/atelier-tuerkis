@@ -1,0 +1,2 @@
+html[data-theme="tuerkis"] :where(.s-firmen) .fcard:hover{box-shadow:0 30px 50px -36px rgba(11,51,52,0.495)}
+html[data-theme="tuerkis"] :where(.s-firmen) .pt{background:#C4EEE6 url(/bilder/tuerkis.webp) center top/cover no-repeat}

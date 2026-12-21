@@ -1,8 +1,11 @@
 import { defineRouting } from "next-intl/routing";
 
+/**
+ * Deutsch ohne Präfix (/kurse). Englisch wird mit einer Zeile aktiviert,
+ * sobald messages/en.json übersetzt ist: locales: ["de", "en"].
+ */
 export const routing = defineRouting({
-  locales: ["de", "en"],
+  locales: ["de"],
   defaultLocale: "de",
-  // DE ohne Präfix (/atelier), EN mit Präfix (/en/atelier)
   localePrefix: "as-needed",
 });
