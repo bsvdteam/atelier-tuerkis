@@ -5,6 +5,27 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-21] NEUE WEBSITE LIVE · Supabase angeschlossen, main = neue Website (5db627c)
+--------------------------------------------------------------------------------
+- Daten in site_content (website.courses/products/workshops/workshopSettings/hero/contact), JSON
+  je Bereich. Kein Schema-Umbau nötig (kein Supabase-Access-Token in dieser Session). Speichern nur
+  geänderter Bereiche, Konfliktschutz über updated_at.
+- Verwaltung: Anmeldung /verwaltung/anmelden mit den bisherigen Zugängen (profiles.is_admin), Schreiben
+  über die Anmeldung (RLS). Lokal ohne Login über SUPABASE_SERVICE_ROLE_KEY. Abmelden in der Leiste.
+- Bilder: Storage atelier/website/<hash>, Adresse bleibt /medien/<hash> (Route reicht durch).
+- Übernahme (scripts/datenuebernahme.mjs): 12 Kurse (davon 5 kommend), 9 Kreativwerkstatt-Mittwoche
+  (aus den alten "Kreativwerkstatt"-Kursen), 6 Produkte, 16 Bilder. Nicht übernommen: unveröffentlichte
+  "Kreativwerkstatt (Kopie)", Galerie (3), Team (2, neue Seite hat feste Personen), Seitentexte atelier.*.
+- Alte Kursadressen /angebot/{erwachsene,kinder,kurse}/<slug> -> /kurse/<slug>, Kreativwerkstatt ->
+  /kreativwerkstatt, Kindergeburtstage -> /anfrage. Fehler behoben: POST /medien lief durch den Proxy (404).
+- Geprüft lokal (echte Daten): Kurs anlegen/bearbeiten/löschen, Bild hochladen, Login-Schutz,
+  falsches Passwort, tsc/eslint/build, 41 Adressen, keine toten Knöpfe. Gepusht: neue-website -> main.
+
+OPEN (next): Elena/Marianne einmal in /verwaltung anmelden lassen (Login mit echtem Konto nicht von
+  Claude getestet). 27 Platzhalter [bitte ergänzen] (u. a. Impressum, AGB, Datenschutz) füllen. Echte
+  Geräte testen. Alter Ordner atelier-tuerkis steht noch auf altem main (git pull nötig, falls benutzt).
+
+--------------------------------------------------------------------------------
 [2026-12-21] NEUE WEBSITE · Fehlerseiten und leere Zustände (Branch neue-website)
 --------------------------------------------------------------------------------
 - Konzept "Ausstellung": Strichzeichnung plus Museumsetikett (components/zustand/, styles/zustaende.css).

@@ -1,6 +1,6 @@
 # Atelier Türkis: neue Website
 
-Next.js 16, React 19, TypeScript, Tailwind v4, next-intl. Läuft lokal mit Dummy-Daten, noch ohne Datenbank.
+Next.js 16, React 19, TypeScript, Tailwind v4, next-intl, Supabase. Live auf https://atelier-tuerkis.ch (Push auf `main` = Vercel-Deploy).
 
 ## Starten
 
@@ -17,7 +17,9 @@ Das echte Tempo zeigt die Produktionsversion:
 npm run build && npm run start:lokal
 ```
 
-Die Verwaltung hat noch keinen Login. Sie öffnet sich darum nur mit den beiden Befehlen oben. Mit `npm start` oder online ist sie gesperrt (404).
+Lokal (`dev`, `start:lokal`) öffnet sich die Verwaltung ohne Anmeldung. Online (und mit `npm start`) braucht sie die Anmeldung unter `/verwaltung/anmelden`: dieselben Zugänge wie auf der bisherigen Website (Supabase Auth, `profiles.is_admin`).
+
+Achtung: Mit `.env.local` (Supabase-Werte) arbeitet auch lokal alles auf den echten Daten. Zum Ausprobieren `DATEN=datei` setzen (siehe `.env.example`).
 
 ## Adressen
 
@@ -43,11 +45,14 @@ Alte Adressen der bisherigen Website leiten weiter (`next.config.ts`). Ändert s
 | `components/` | Bausteine, nach Bereich sortiert |
 | `styles/` | Design: `basis.css` (gemeinsam), `seiten/` (je Seite), `*.tuerkis.css` (türkiser Look), `verwaltung.css` |
 | `messages/de.json` | Alle Texte. Platzhalter stehen in `[eckigen Klammern]` |
-| `lib/data/repo.ts` | Einzige Stelle, die Daten liest und schreibt |
-| `data/seed.json` | Dummy-Daten. Änderungen der Verwaltung landen in `data/store.json` und `data/uploads/` (nicht in Git) |
+| `lib/data/repo.ts` | Lesen für die Website. Speichern: `lib/data/store.ts` |
+| `lib/supabase/` | Verbindungen: öffentlich (lesen), mit Anmeldung (schreiben), ohne Anmeldung (nur lokal) |
+| `data/seed.json` | Beispieldaten, nur ohne Supabase. Dann landen Änderungen in `data/store.json` und `data/uploads/` (nicht in Git) |
+| `scripts/datenuebernahme.mjs` | Einmalige Übernahme der Kurse und Produkte der bisherigen Website |
 
-Zurück auf Anfang: `data/store.json` und `data/uploads/` löschen, Server neu starten.
+## Daten
 
-## Datenbank anschliessen
-
-Nur `lib/data/` wird ersetzt, Seiten und Verwaltung bleiben gleich. Dazu kommen der Login in `lib/verwaltung/zugang.ts` und ein Bildspeicher statt `data/uploads/`.
+- Inhalte: Tabelle `site_content`, je Bereich eine Zeile (`website.courses`, `website.products`, `website.workshops`, `website.workshopSettings`, `website.hero`, `website.contact`), Inhalt als JSON. Speichern schreibt nur geänderte Bereiche und nur, wenn niemand anders seit dem Lesen gespeichert hat.
+- Rechte: Lesen öffentlich, Schreiben nur Admins (RLS `is_admin()`, Migration 0005).
+- Bilder: Storage-Bucket `atelier`, Ordner `website/`, Dateiname = Inhalt. Ausgeliefert unter `/medien/<name>`.
+- Die alten Tabellen (`courses`, `products`, …) der bisherigen Website bleiben unverändert stehen und werden nicht mehr gelesen.

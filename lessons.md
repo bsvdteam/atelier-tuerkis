@@ -250,3 +250,17 @@ Context:  global-error importierte messages/de.json direkt.
 Finding:  Der Chunk (92 KB) stand in jeder Seite (geprüft in .next/server/app/de/kurse.html).
 Fix:      Texte per dynamic import() erst im Fehlerfall laden.
 Takeaway: In global-error.tsx nichts Grosses statisch importieren.
+
+### [2026-12-21] — Proxy — Ausnahme "medien/" mit Schrägstrich fängt POST /medien nicht
+Context:  Bilder-Upload ging an POST /medien (ohne Schrägstrich am Ende).
+Finding:  Der Matcher nahm nur `medien/` aus. /medien lief durch next-intl, wurde zu /de/medien
+          umgeschrieben und gab die 404-Seite zurück. Kein Test hatte den Upload abgedeckt.
+Fix:      `medien(?:/|$)` in der Ausnahme.
+Takeaway: Nach jeder Änderung am Matcher auch die Routen ohne Unterpfad prüfen (POST /medien).
+
+### [2026-12-21] — Supabase — Konfliktschutz mit updated_at bei JSON-Zeilen
+Context:  Mehrere Admins, Serverless (Vercel): eine Sperre im Speicher reicht nicht mehr.
+Finding:  `update(...).eq("updated_at", gelesen).select()` gibt 0 Zeilen zurück, wenn jemand anders
+          dazwischen gespeichert hat. Den gelesenen Zeitstempel unverändert zurückgeben (Mikrosekunden).
+Fix:      lib/data/store.ts: bei 0 Zeilen neu lesen, Befehl nochmals anwenden (bis 5 Versuche).
+Takeaway: Befehle, die mehrere Bereiche ändern, müssen wiederholbar sein (gleiches Ergebnis beim zweiten Mal).
