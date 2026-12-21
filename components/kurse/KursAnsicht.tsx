@@ -14,6 +14,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { KalenderMenu } from "./KalenderMenu";
 import { KursGalerie } from "./KursGalerie";
 import { KursKachel } from "./KursKachel";
+import { MobilLeiste } from "./MobilLeiste";
 import { Punkte } from "./Plaetze";
 
 const FRAGEN = [
@@ -234,7 +235,7 @@ export function KursAnsicht({ k, aehnliche, wa }: { k: KursDetail; aehnliche: Ku
           </div>
         </section>
       )}
-      <div className="mbar">
+      <MobilLeiste>
         <span>
           <b>{k.datumKurz}</b>
           <span className="mute">{`${k.preisTotal} · ${k.freiKurz}`}</span>
@@ -243,7 +244,7 @@ export function KursAnsicht({ k, aehnliche, wa }: { k: KursDetail; aehnliche: Ku
           <Ico n="whatsapp" s={14} />
           <span>{t(k.vorbei ? "anfragen" : "anmelden")}</span>
         </a>
-      </div>
+      </MobilLeiste>
     </main>
   );
 }

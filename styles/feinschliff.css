@@ -1,4 +1,4 @@
-/* Feinschliff über dem Design: nur was dort stockt, springt oder durchscheint. Desktop und Tablet. */
+/* Feinschliff über dem Design: nur was dort stockt, springt, fehlt oder durchscheint. Handy-Umbau: styles/mobil.css. */
 
 /* Cookie-Karte voll deckend. Der Weichzeichner greift in der Klapp-Animation nicht, sonst schien die Seite durch. */
 html[data-theme="tuerkis"] .ck-paper{background-color:#FBF9F4;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -16,6 +16,18 @@ html[data-theme="tuerkis"] .ck-paper::after{background:linear-gradient(225deg,va
 .is-mini .nav:not(:hover):not(:focus-within) .brand-w{flex-grow:0}
 .is-mini .nav:not(:hover):not(:focus-within) :is(.brand,.nav-end){gap:0}
 .is-mini .nav:not(:hover):not(:focus-within) .brand{padding-right:0}
+}
+/* Tablet und Handy: Im kleinen Zustand blieb ein bildschirmbreiter, leerer Glasbalken (nur Logo-Ring und Menüknopf).
+   Jetzt wie auf Desktop eine kompakte Pille in der Mitte. Breite = Rand 1 + 8 + Ring 40 + 6 + Inhalt + 6 + Rand 1. */
+@media (max-width:1100px){
+.brand-w{transition:flex-grow 1.05s var(--ease)}
+.brand{transition:gap 1s var(--ease),padding 1s var(--ease)}
+.is-mini .nav:not(:hover):not(:focus-within){max-width:234px}
+.is-mini .nav:not(:hover):not(:focus-within) .brand-w{flex-grow:0}
+.is-mini .nav:not(:hover):not(:focus-within) .brand{gap:0;padding-right:0}
+}
+@media (max-width:720px){
+.is-mini .nav:not(:hover):not(:focus-within){max-width:106px}
 }
 
 /* Türkis-Hintergrund: Wo der Browser es kann, wandert das Aquarell direkt mit dem Scrollen statt ein Bild später per Skript. */
@@ -52,3 +64,20 @@ html[data-theme="tuerkis"] .tq-bg i{animation:tqWandern linear both;animation-ti
 :where(.s-anfrage) .wa-vorschau{display:flex;flex-direction:column;gap:10px;margin:6px 0 0}
 :where(.s-anfrage) .wa-vorschau p{position:relative;align-self:flex-start;max-width:min(100%,480px);padding:12px 16px 14px;border-radius:4px 16px 16px 16px;background:var(--tq-mist);border:1px solid var(--line);font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
 :where(.s-anfrage) .wa-vorschau p::before{content:'';position:absolute;left:-1px;top:-1px;width:12px;height:12px;background:inherit;border-left:1px solid var(--line);border-top:1px solid var(--line);clip-path:polygon(0 0,100% 0,0 100%);transform:translateX(-7px);border-radius:2px 0 0 0}
+
+/* Werkseite, "Weitere Werke": Die Werkkarten haben im Design nur auf der Startseite Stile.
+   Gleiche Regeln hier, damit die Karten auf jeder Breite gleich aussehen wie auf der Startseite. */
+:where(.s-werk) .wcard{display:flex;flex-direction:column;gap:14px}
+:where(.s-werk) .wcard .crop{border-radius:10px;box-shadow:0 0 0 0 rgba(14,53,55,0);transition:box-shadow .8s var(--ease),transform .8s var(--ease)}
+:where(.s-werk) .wcard:hover .crop{transform:translateY(-4px);box-shadow:0 30px 40px -28px rgba(14,53,55,.5)}
+html[data-theme="tuerkis"] :where(.s-werk) .wcard:hover .crop{box-shadow:0 30px 40px -28px rgba(11,51,52,0.55)}
+:where(.s-werk) .wc-b{display:flex;flex-direction:column;gap:4px;flex:1}
+:where(.s-werk) .wc-t{font-size:22px;line-height:1.15}
+:where(.s-werk) .wc-m{font-size:12px;color:var(--mute)}
+:where(.s-werk) .wc-f{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12px}
+:where(.s-werk) .wc-av{display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
+
+/* Kursseite, Handy: Die Anmelde-Leiste unten weicht, sobald die Buchungskarte selbst im Bild ist. */
+:where(.s-kurs) .mbar{transition:transform .6s var(--ease),opacity .4s var(--ease)}
+:where(.s-kurs) .mbar.is-weg{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
+@media (prefers-reduced-motion: reduce){:where(.s-kurs) .mbar{transition:none}}

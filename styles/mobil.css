@@ -563,48 +563,6 @@
   }
 }
 
-/* ------------------------------------------------------------------ Werk */
-@media (max-width: 1000px) {
-  /* "Weitere Werke": Die Karten hatten hier keine Stile (nur auf der Startseite definiert), der Text lief zusammen */
-  .s-werk .wcard {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .s-werk .wcard .crop {
-    border-radius: 10px;
-  }
-  .s-werk .wc-b {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    flex: 1;
-  }
-  .s-werk .wc-t {
-    font-size: 22px;
-    line-height: 1.15;
-  }
-  .s-werk .wc-m {
-    font-size: 12px;
-    color: var(--mute);
-  }
-  .s-werk .wc-f {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-    font-size: 12px;
-  }
-  .s-werk .wc-av {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--mute);
-  }
-}
-
 /* ------------------------------------------------------------------ Räume */
 @media (max-width: 720px) {
   /* Tarif-Umschalter ragte rechts aus der Karte (3 × 112 px fest) */
