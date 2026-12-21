@@ -35,7 +35,7 @@ export default async function KursPage({ params }: Props) {
   const c = await kursVonSlug(slug);
   if (!c) notFound();
   if (c.slug !== slug) permanentRedirect({ href: `/kurse/${c.slug}`, locale });
-  const [t, alle, { wa, addr }] = await Promise.all([getTranslations("daten"), kurse(), kontakt()]);
+  const [t, alle, { wa, addr, personen }] = await Promise.all([getTranslations("daten"), kurse(), kontakt()]);
   const k = kursDetail(c, t);
   const preis = (parseFloat(c.pK) || 0) + (parseFloat(c.pM) || 0);
   return (
@@ -66,7 +66,7 @@ export default async function KursPage({ params }: Props) {
         />
       )}
       <Texte ns={["kurs"]}>
-        <KursAnsicht k={k} aehnliche={c.similar ? aehnlicheKurse(c, alle).map((x) => kursKarte(x, t)) : []} wa={wa} />
+        <KursAnsicht k={k} aehnliche={c.similar ? aehnlicheKurse(c, alle).map((x) => kursKarte(x, t)) : []} wa={wa} leitung={personen.find((p) => p.key === k.person.key)} />
       </Texte>
     </>
   );

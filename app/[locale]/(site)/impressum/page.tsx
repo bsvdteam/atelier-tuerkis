@@ -21,8 +21,21 @@ export default async function ImpressumPage() {
     [t("anbieter.name"), t("anbieter.nameWert")],
     [t("anbieter.verantwortlich"), t("anbieter.verantwortlichWert")],
     [t("anbieter.adresse"), `${k.addr}, Schweiz`],
-    [t("anbieter.mail"), <a href={`mailto:${k.mail}`} key="mail">{k.mail}</a>],
-    [t("anbieter.telefon"), <a href={buildTelUrl(k.wa)} key="tel">{k.wa}</a>],
+    ...k.personen.map((p): [string, ReactNode] => [
+      p.name,
+      <span key={p.key}>
+        {p.tel && (
+          <a className="block" href={buildTelUrl(p.tel)}>
+            {p.tel}
+          </a>
+        )}
+        {p.mail && (
+          <a className="block" href={`mailto:${p.mail}`}>
+            {p.mail}
+          </a>
+        )}
+      </span>,
+    ]),
     [t("anbieter.rechtsform"), t("anbieter.rechtsformWert")],
     [t("anbieter.uid"), t("anbieter.uidWert")],
   ];
@@ -34,7 +47,7 @@ export default async function ImpressumPage() {
       lesezeit={t("lesezeit")}
       wa={k.wa}
       inhalt={ABSCHNITTE.map(([id, n]) => ({ id, name: t.has(`${n}.inhalt`) ? t(`${n}.inhalt`) : t(`${n}.titel`) }))}
-      kopf={<Visitenkarte adresse={k.addr} mail={k.mail} wa={k.wa} />}
+      kopf={<Visitenkarte adresse={k.addr} personen={k.personen} mails={k.mails} wa={k.wa} />}
     >
         <RechtAbschnitt id="i-anbieter" nr="01" titel={t("anbieter.titel")} kurz={t("anbieter.kurz")}>
           <dl className="lg-dl">

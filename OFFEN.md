@@ -8,7 +8,7 @@ Diese Texte stehen in `messages/de.json` und werden von uns eingesetzt.
 
 | Seite | Was fehlt |
 |---|---|
-| Jede Kursseite, «Gut zu wissen» | Abmeldefrist («bis x Tage vorher kostenlos, danach …»), stufenlos erreichbar?, Parkplätze vor dem Haus? |
+| Jede Kursseite, «Gut zu wissen» | Abmeldefrist («bis x Tage vorher kostenlos, danach …»), stufenlos erreichbar? |
 | Atelier | Wann und wie das Atelier entstanden ist (2–3 Sätze) |
 | Auszeit | Wochentag und Zeit |
 | Räume | Eingang stufenlos erreichbar? |
@@ -29,7 +29,7 @@ Alle anderen Texte stammen aus dem Design und können jederzeit ersetzt werden.
 
 | Bereich | Was |
 |---|---|
-| **Kontakt** | **E-Mail entscheiden:** Auf der neuen Website steht `m.holenstein64@gmail.com` (aus dem Design), auf der bisherigen stand `kreativ@atelier-tuerkis.ch`. |
+| **Kontakt** | Überall stehen jetzt beide mit Nummer und E-Mail. **Es fehlen noch Elenas E-Mail und Mariannes Nummer.** Eingetragen sind Elena +41 79 656 11 26 (gilt für alle WhatsApp-Knöpfe) und Marianne m.holenstein64@gmail.com. |
 | Produkte | Beschreibung fehlt bei «Schachtel mit Fächli», «Notizbüchlein» und «Büchlein mit Japanischer Bindung». Masse fehlen bei 4, Versand bei allen 6 Produkten. |
 | Kurse | Beim «Gratisschnupperkurs Kreativwerkstatt» (7. April) sind 8 Plätze eingetragen, die bisherige Website hatte keine Angabe. «Ablauf» und «Mitbringen» sind freiwillig und bei allen Kursen leer. |
 | Kindergeburtstage | Preis CHF 25 pro Kind. Die bisherige Regel «ab 6 Kindern CHF 20» gehört in die Beschreibung, falls sie weiter gilt. |

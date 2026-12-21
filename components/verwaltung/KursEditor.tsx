@@ -11,7 +11,8 @@ import { bildAus } from "@/lib/bilder";
 import type { Course, Sichtbarkeit } from "@/lib/data/types";
 import { aehnlicheKurse, chf, hatDetailseite, KURSARTEN, kurseSortieren, kursHref, kursKarte, ZIELGRUPPEN } from "@/lib/kurse";
 import { slugify } from "@/lib/slug";
-import { ART_FARBE, TECHNIKEN, technikVonId } from "@/lib/techniken";
+import { kontaktAnsicht } from "@/lib/kontakt";
+import { ART_FARBE, personVonId, TECHNIKEN, technikVonId } from "@/lib/techniken";
 import { BRAUCHT_DATUM, leererKurs, neueId, zielgruppeUmschalten } from "@/lib/verwaltung/vorlagen";
 import { Abschnitt, Flaeche, Hinweis, Leer, PersonWahl, SchalterZeile, useZiehen, VorschauLabel, Wahlknopf, Zaehler, ZahlFeld, ZeilenKnoepfe } from "./bausteine";
 import { BilderFeld } from "./BilderFeld";
@@ -382,7 +383,7 @@ function Formular({ vorlage, istKopie }: { vorlage?: Course; istKopie: boolean }
       />
       {vorschau && (
         <Vorschau
-          entwurf={{ typ: "kurs", kurs: e, aehnliche: e.similar ? aehnlicheKurse(e, online) : [], wa: store.contact.wa }}
+          entwurf={{ typ: "kurs", kurs: e, aehnliche: e.similar ? aehnlicheKurse(e, online) : [], wa: kontaktAnsicht(store.contact).wa, leitung: store.contact.personen[personVonId(e.lead).key] }}
           pfad={hatDetailseite(e) ? `/kurse/${slugify(e.title) || "neu"}` : kursHref(e)}
           text={t(hatDetailseite(e) ? "vorschau" : "vorschauAnfrage")}
           onZu={() => setVorschau(false)}

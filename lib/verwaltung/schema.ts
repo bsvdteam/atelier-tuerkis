@@ -75,6 +75,7 @@ const produkt = z.strictObject({
     .max(30),
 });
 
+const personKontakt = z.strictObject({ tel: text(40), mail: z.union([z.literal(""), z.email().max(120)]) });
 const termin = z.strictObject({ id, date: z.iso.date(), theme: text(80), booked: anzahl, total: anzahl, on: z.boolean() });
 const pos = z.string().regex(/^\d{1,3}% \d{1,3}%$/);
 
@@ -98,6 +99,10 @@ export const BEFEHL: z.ZodType<Befehl> = z.discriminatedUnion("art", [
   z.strictObject({ art: z.literal("startbild.bild"), id, pos, src: quelle.optional(), alt: text(200).optional() }),
   z.strictObject({
     art: z.literal("kontakt.speichern"),
-    kontakt: z.strictObject({ wa: text(40), mail: z.email(), addr: text(160), insta: text(120) }),
+    kontakt: z.strictObject({
+      addr: text(160),
+      insta: text(120),
+      personen: z.strictObject({ marianne: personKontakt, elena: personKontakt }),
+    }),
   }),
 ]) as z.ZodType<Befehl>;

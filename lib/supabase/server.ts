@@ -9,8 +9,16 @@ const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 /** Ist die Datenbank eingerichtet? Ohne diese Werte läuft die Seite mit den Beispieldaten. */
 export const supabaseDa = () => !!URL && !!ANON && process.env.DATEN !== "datei";
 
+/**
+ * Next legt die Antworten im Daten-Cache ab (ISR, revalidate), auf Vercel auch über Deployments hinweg.
+ * Der Stand-Header ist Teil des Cache-Schlüssels: Ein neuer Build liest nie Antworten eines alten Builds,
+ * auch wenn sich die Form der Daten geändert hat. Gespeichert wird über die Verwaltung (revalidatePath).
+ */
+const STAND = process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_GIT_COMMIT_SHA ?? String(Date.now());
+
 /** Lesen für die öffentliche Website: ohne Cookies, darum zwischenspeicherbar. */
-export const oeffentlich = () => createClient(URL!, ANON!, { auth: { persistSession: false, autoRefreshToken: false } });
+export const oeffentlich = () =>
+  createClient(URL!, ANON!, { auth: { persistSession: false, autoRefreshToken: false }, global: { headers: { "x-website-stand": STAND } } });
 
 /** Mit der Anmeldung aus den Cookies: Schreiben nur, wenn die Datenbank (RLS) die Person als Admin kennt. */
 export async function mitAnmeldung() {

@@ -5,8 +5,10 @@ import { useTranslations } from "next-intl";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Bild } from "@/components/ui/Bild";
 import { Ico } from "@/components/ui/Ico";
+import { PersonKontaktLinks } from "@/components/ui/KontaktLeute";
 import { rich } from "@/components/ui/rich";
 import { Link } from "@/i18n/navigation";
+import type { PersonKey } from "@/lib/data/types";
 import { PERSONEN } from "@/lib/techniken";
 
 const KOENNEN = {
@@ -25,9 +27,11 @@ const KOENNEN = {
 } as const;
 
 type Person = (typeof PERSONEN)[number];
+/** Nummer, E-Mail und WhatsApp-Link (eigene Nummer, sonst die des Ateliers) je Inhaberin. */
+type Erreichbar = { tel: string; mail: string; wa: string };
 
 /** Die beiden Inhaberinnen als Porträtkarten, die ganze Geschichte öffnet sich als Dialog. */
-export function Inhaberinnen({ wa }: { wa: string }) {
+export function Inhaberinnen({ wa, kontakte }: { wa: string; kontakte: Partial<Record<PersonKey, Erreichbar>> }) {
   const t = useTranslations("atelier");
   const [offen, setOffen] = useState<Person | null>(null);
   return (
@@ -67,6 +71,7 @@ export function Inhaberinnen({ wa }: { wa: string }) {
                   ))}
                 </dl>
                 <Koennen p={p} />
+                <PersonKontaktLinks tel={kontakte[p.key]?.tel ?? ""} mail={kontakte[p.key]?.mail ?? ""} klasse="pk dc-k" />
                 <button className="tl dc-open" type="button" onClick={() => setOffen(p)}>
                   <span>{t("ganzeGeschichteLesen")}</span>
                   <Ico n="pfeil" s={14} />
@@ -76,7 +81,7 @@ export function Inhaberinnen({ wa }: { wa: string }) {
           </Fragment>
         ))}
       </div>
-      {offen && <Geschichte p={offen} wa={wa} onZu={() => setOffen(null)} />}
+      {offen && <Geschichte p={offen} wa={kontakte[offen.key]?.wa ?? wa} onZu={() => setOffen(null)} />}
     </>
   );
 }

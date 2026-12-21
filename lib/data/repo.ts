@@ -1,5 +1,6 @@
 import "server-only";
 import { getTranslations } from "next-intl/server";
+import { kontaktAnsicht } from "@/lib/kontakt";
 import { hatDetailseite, kurseSortieren, kursKarte, type KursKarte } from "@/lib/kurse";
 import { werkDetail, werkKarte, type WerkKarte } from "@/lib/werke";
 import { heute, istVorbei } from "@/lib/zeit";
@@ -55,7 +56,7 @@ export async function startbild(): Promise<Season> {
 }
 
 export async function kontakt() {
-  return (await readStore()).contact;
+  return kontaktAnsicht((await readStore()).contact);
 }
 
 /** Startseite: Kurse mit "Auf der Startseite zeigen" zuerst, dann die nächsten Termine. */

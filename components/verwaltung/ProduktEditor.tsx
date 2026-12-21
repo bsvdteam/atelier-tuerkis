@@ -10,6 +10,7 @@ import { useAufklappen } from "@/components/ui/Auswahl";
 import { Ico } from "@/components/ui/Ico";
 import type { Darstellung, Product, ProduktBlock, Sichtbarkeit, Verfuegbarkeit, Vorlage } from "@/lib/data/types";
 import { slugify } from "@/lib/slug";
+import { kontaktAnsicht } from "@/lib/kontakt";
 import { personVonId } from "@/lib/techniken";
 import { BLOCK, BLOCK_TYPEN, blockVoll, leeresProdukt, mitVorlage, neuerBlock, VORLAGE_ZU, VORLAGEN, WIRKUNG_ZU } from "@/lib/verwaltung/vorlagen";
 import { KATEGORIEN, STAND_FARBE, weitereWerke, werkDetail, werkKarte } from "@/lib/werke";
@@ -321,7 +322,7 @@ function Formular({ vorlage }: { vorlage?: Product }) {
       />
       {vorschau && (
         <Vorschau
-          entwurf={{ typ: "werk", produkt: e, weitere: weitereWerke(e, online), kurs: passenderKurs ?? null, wa: store.contact.wa }}
+          entwurf={{ typ: "werk", produkt: e, weitere: weitereWerke(e, online), kurs: passenderKurs ?? null, wa: kontaktAnsicht(store.contact).wa }}
           pfad={`/shop/${slugify(e.title) || "neu"}`}
           text={t("vorschau")}
           onZu={() => setVorschau(false)}

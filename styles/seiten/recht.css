@@ -133,3 +133,4 @@
 :where(.s-recht) .vk-name{font-size:40px}
 :where(.s-recht) .vk-copy{opacity:1;transform:none}
 }
+:where(.s-recht) .vk-pn{display:block;padding:14px 0 2px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}

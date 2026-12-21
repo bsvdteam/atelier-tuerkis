@@ -4,11 +4,13 @@ import { Akkordeon } from "@/components/ui/Akkordeon";
 import { AnfrageHinweis } from "@/components/ui/AnfrageHinweis";
 import { Bild } from "@/components/ui/Bild";
 import { Ico, type IcoName } from "@/components/ui/Ico";
+import { PersonKontaktLinks } from "@/components/ui/KontaktLeute";
 import { LinkKopieren } from "@/components/ui/LinkKopieren";
 import { rich } from "@/components/ui/rich";
 import { Scrib } from "@/components/ui/Scrib";
 import { SektionsKopf } from "@/components/ui/SektionsKopf";
 import { Link } from "@/i18n/navigation";
+import type { PersonKontakt } from "@/lib/data/types";
 import type { KursDetail, KursKarte } from "@/lib/kurse";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { KalenderMenu } from "./KalenderMenu";
@@ -31,7 +33,7 @@ const WISSEN: [IcoName, string, string][] = [
 ];
 
 /** Die Kursseite. Website und Verwaltungs-Vorschau zeigen genau diese Komponente. */
-export function KursAnsicht({ k, aehnliche, wa }: { k: KursDetail; aehnliche: KursKarte[]; wa: string }) {
+export function KursAnsicht({ k, aehnliche, wa, leitung }: { k: KursDetail; aehnliche: KursKarte[]; wa: string; leitung?: PersonKontakt }) {
   const t = useTranslations("kurs");
   const d = useTranslations("daten");
   const voll = k.total > 0 && k.frei === 0;
@@ -136,6 +138,7 @@ export function KursAnsicht({ k, aehnliche, wa }: { k: KursDetail; aehnliche: Ku
                     <span className="serif">{k.person.name}</span>
                     <span className="label">{d(`person.${k.person.key}.rolle`)}</span>
                     <p>{d(`person.${k.person.key}.bio`)}</p>
+                    {leitung && <PersonKontaktLinks tel={leitung.tel} mail={leitung.mail} klasse="pk" />}
                     <Link className="tl" href={`/kurse?mit=${k.person.key}`}>
                       <span>{t("alleKurseVon", { name: k.person.name })}</span>
                       <Ico n="pfeil" s={14} />

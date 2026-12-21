@@ -1,9 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import { Ico } from "@/components/ui/Ico";
+import { KontaktLeute } from "@/components/ui/KontaktLeute";
 import { rich } from "@/components/ui/rich";
 import { Link } from "@/i18n/navigation";
 import { kontakt } from "@/lib/data/repo";
-import { buildTelUrl, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { CookieLink, KlangLink, NachOben } from "./FussKnoepfe";
 import { JetztInDegersheim } from "./JetztInDegersheim";
 import { Skulptur } from "./Skulptur";
@@ -67,14 +68,7 @@ export async function Footer() {
               <Ico n="whatsapp" s={14} />
               <span>WhatsApp</span>
             </a>
-            <a href={`mailto:${k.mail}`}>
-              <Ico n="mail" s={14} />
-              <span>{t("eMail")}</span>
-            </a>
-            <a href={buildTelUrl(k.wa)}>
-              <Ico n="telefon" s={14} />
-              <span>{k.wa}</span>
-            </a>
+            <KontaktLeute personen={k.personen} nameKlasse="m" />
             {k.insta && (
               <a href={k.insta.startsWith("http") ? k.insta : `https://instagram.com/${k.insta.replace(/^@/, "")}`} target="_blank" rel="noopener">
                 <Ico n="instagram" s={14} />

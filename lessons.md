@@ -272,3 +272,12 @@ Fix:      Nur Felder mit klarer Entsprechung füllen. Was nicht passt, bleibt le
           ergänzt; der volle Text bleibt in der alten Tabelle. Danach alles gegen BEFEHL (zod) prüfen.
 Takeaway: Jede Übernahme mit dem Schema der Verwaltung prüfen: was dort nicht gespeichert werden kann,
           blockiert später das Bearbeiten.
+
+### [2026-12-21] — Next Daten-Cache — Supabase-Antworten überleben Builds
+Context:  Kontakt in der Datenbank umgebaut, danach lokaler Build: "Cannot read properties of undefined".
+Finding:  Seiten mit revalidate legen fetch-Antworten (auch supabase-js) im Daten-Cache ab
+          (.next/cache/fetch-cache, auf Vercel projektweit). Der neue Build las die alte Datenform.
+Fix:      Header x-website-stand = VERCEL_DEPLOYMENT_ID/Commit im öffentlichen Supabase-Client: Header
+          gehören zum Cache-Schlüssel, jeder Deploy hat seinen eigenen Cache.
+Takeaway: Datenform ändern: erst Datenbank so umstellen, dass alter und neuer Code sie lesen können,
+          dann deployen, dann Übergangsfelder entfernen.

@@ -3,10 +3,11 @@ import { Marke } from "@/components/shell/Marke";
 import { Ico } from "@/components/ui/Ico";
 import { KopierKnopf } from "@/components/ui/KopierKnopf";
 import { rich } from "@/components/ui/rich";
+import type { KontaktPerson } from "@/lib/kontakt";
 import { buildTelUrl, buildWhatsAppUrl } from "@/lib/whatsapp";
 
-/** Die Postkarte im Impressum mit Adresse, E-Mail und Telefon zum Kopieren. */
-export async function Visitenkarte({ adresse, mail, wa }: { adresse: string; mail: string; wa: string }) {
+/** Die Postkarte im Impressum mit Adresse und je Inhaberin Nummer und E-Mail zum Kopieren. */
+export async function Visitenkarte({ adresse, personen, mails, wa }: { adresse: string; personen: KontaktPerson[]; mails: string[]; wa: string }) {
   const [t, th] = await Promise.all([getTranslations("recht"), getTranslations("huelle")]);
   const kopie = { text: t("kopieren"), fertig: t("kopiert") };
   return (
@@ -30,16 +31,25 @@ export async function Visitenkarte({ adresse, mail, wa }: { adresse: string; mai
                 </span>
                 <KopierKnopf wert={`Atelier Türkis, ${adresse}`} label={t("adresseKopieren")} {...kopie} />
               </div>
-              <div className="vk-row">
-                <Ico n="mail" s={15} />
-                <a href={`mailto:${mail}`}>{mail}</a>
-                <KopierKnopf wert={mail} label={t("eMailKopieren")} {...kopie} />
-              </div>
-              <div className="vk-row">
-                <Ico n="telefon" s={15} />
-                <a href={buildTelUrl(wa)}>{wa}</a>
-                <KopierKnopf wert={wa} label={t("telefonKopieren")} {...kopie} />
-              </div>
+              {personen.map((p) => (
+                <div className="vk-p" key={p.key}>
+                  <span className="vk-pn">{p.name}</span>
+                  {p.tel && (
+                    <div className="vk-row">
+                      <Ico n="telefon" s={15} />
+                      <a href={buildTelUrl(p.tel)}>{p.tel}</a>
+                      <KopierKnopf wert={p.tel} label={t("telefonKopieren")} {...kopie} />
+                    </div>
+                  )}
+                  {p.mail && (
+                    <div className="vk-row">
+                      <Ico n="mail" s={15} />
+                      <a href={`mailto:${p.mail}`}>{p.mail}</a>
+                      <KopierKnopf wert={p.mail} label={t("eMailKopieren")} {...kopie} />
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
           <div className="vk-r">
@@ -77,10 +87,12 @@ export async function Visitenkarte({ adresse, mail, wa }: { adresse: string; mai
               <Ico n="whatsapp" s={15} />
               <span>{t("whatsapp")}</span>
             </a>
-            <a className="btn btn-ghost" href={`mailto:${mail}`}>
-              <Ico n="mail" s={15} />
-              <span>{t("eMail")}</span>
-            </a>
+            {mails.length > 0 && (
+              <a className="btn btn-ghost" href={`mailto:${mails.join(",")}`}>
+                <Ico n="mail" s={15} />
+                <span>{t("eMail")}</span>
+              </a>
+            )}
           </div>
         </div>
       </div>

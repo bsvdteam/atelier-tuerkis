@@ -41,7 +41,7 @@ export function VorschauFenster() {
       {!e ? (
         <main className="min-h-dvh" />
       ) : e.typ === "kurs" ? (
-        <KursAnsicht k={kursDetail(e.kurs, t)} aehnliche={e.aehnliche.map((c) => kursKarte(c, t))} wa={e.wa} />
+        <KursAnsicht k={kursDetail(e.kurs, t)} aehnliche={e.aehnliche.map((c) => kursKarte(c, t))} wa={e.wa} leitung={e.leitung} />
       ) : (
         <WerkAnsicht p={werkDetail(e.produkt, t)} weitere={e.weitere.map((p) => werkKarte(p, t))} kurs={e.kurs && kursKarte(e.kurs, t)} wa={e.wa} />
       )}

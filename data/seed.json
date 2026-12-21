@@ -1713,9 +1713,17 @@
     ]
   },
   "contact": {
-    "wa": "+41 79 656 11 26",
-    "mail": "m.holenstein64@gmail.com",
     "addr": "Wolfensbergstrasse 9, 9113 Degersheim",
-    "insta": "@atelier.tuerkis"
+    "insta": "@atelier.tuerkis",
+    "personen": {
+      "elena": {
+        "tel": "+41 79 656 11 26",
+        "mail": ""
+      },
+      "marianne": {
+        "tel": "",
+        "mail": "m.holenstein64@gmail.com"
+      }
+    }
   }
 }

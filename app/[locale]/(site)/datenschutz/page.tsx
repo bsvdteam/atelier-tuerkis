@@ -28,7 +28,22 @@ export default async function DatenschutzPage() {
         <RechtAbschnitt id="d-wer" nr="01" titel={t("wer.titel")} kurz={t("wer.kurz")}>
           <p>{t("wer.t1")}</p>
           <p className="lg-addr">{t.rich("wer.t2", rich)}</p>
-          <p>{t.rich("wer.t3", { ...rich, mail: () => <a href={`mailto:${k.mail}`}>{k.mail}</a>, tel: () => <a href={buildTelUrl(k.wa)}>{k.wa}</a> })}</p>
+          <p>{t("wer.t3")}</p>
+          {k.personen.map((p) => (
+            <p className="lg-addr" key={p.key}>
+              {p.name}
+              {p.tel && (
+                <a className="block" href={buildTelUrl(p.tel)}>
+                  {p.tel}
+                </a>
+              )}
+              {p.mail && (
+                <a className="block" href={`mailto:${p.mail}`}>
+                  {p.mail}
+                </a>
+              )}
+            </p>
+          ))}
           <p>{t("wer.t4")}</p>
         </RechtAbschnitt>
         <RechtAbschnitt id="d-was" nr="02" titel={t("was.titel")} kurz={t("was.kurz")}>

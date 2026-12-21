@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Inhaberinnen } from "@/components/atelier/Inhaberinnen";
 import { Bild } from "@/components/ui/Bild";
 import { Ico } from "@/components/ui/Ico";
+import { KontaktLeute } from "@/components/ui/KontaktLeute";
 import { Karte } from "@/components/ui/Karte";
 import { rich } from "@/components/ui/rich";
 import { Scrib } from "@/components/ui/Scrib";
@@ -10,7 +11,7 @@ import { Texte } from "@/components/ui/Texte";
 import { Link } from "@/i18n/navigation";
 import { kontakt } from "@/lib/data/repo";
 import { seo } from "@/lib/seo";
-import { buildTelUrl, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const HALTUNG = [
   ["leicht", "niemandMussEtwasKoennen"],
@@ -78,7 +79,10 @@ export default async function AtelierPage() {
             <p className="mute rv">{t("wirLeitenDieKurse")}</p>
           </div>
           <Texte ns={["atelier"]}>
-              <Inhaberinnen wa={waHallo} />
+              <Inhaberinnen
+                wa={waHallo}
+                kontakte={Object.fromEntries(k.personen.map((p) => [p.key, { tel: p.tel, mail: p.mail, wa: p.tel ? buildWhatsAppUrl(p.tel, th("waHallo")) : waHallo }]))}
+              />
             </Texte>
         </div>
       </section>
@@ -162,15 +166,8 @@ export default async function AtelierPage() {
                   </span>
                 ))}
               </p>
-            <div className="addr-c rv">
-              <a href={buildTelUrl(k.wa)}>
-                <Ico n="telefon" s={14} />
-                <span>{k.wa}</span>
-              </a>
-              <a href={`mailto:${k.mail}`}>
-                <Ico n="mail" s={14} />
-                <span>{k.mail}</span>
-              </a>
+            <div className="addr-c addr-leute rv">
+              <KontaktLeute personen={k.personen} />
             </div>
             <p className="mute rv text-[13px]">{t("kurseNachProgrammBesuche")}</p>
             <div className="actions rv">
@@ -178,10 +175,12 @@ export default async function AtelierPage() {
                 <Ico n="whatsapp" s={15} />
                 <span>{t("whatsapp")}</span>
               </a>
-              <a className="btn btn-ghost" href={`mailto:${k.mail}`}>
-                <Ico n="mail" s={15} />
-                <span>{t("eMail")}</span>
-              </a>
+              {k.mails.length > 0 && (
+                <a className="btn btn-ghost" href={`mailto:${k.mails.join(",")}`}>
+                  <Ico n="mail" s={15} />
+                  <span>{t("eMail")}</span>
+                </a>
+              )}
             </div>
           </div>
           <Karte />

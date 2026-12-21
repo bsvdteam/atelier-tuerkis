@@ -8,6 +8,7 @@ import { TechnikBuehne } from "@/components/start/TechnikBuehne";
 import { AnfrageHinweis } from "@/components/ui/AnfrageHinweis";
 import { Bild } from "@/components/ui/Bild";
 import { Ico } from "@/components/ui/Ico";
+import { KontaktLeute } from "@/components/ui/KontaktLeute";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Karte } from "@/components/ui/Karte";
 import { rich } from "@/components/ui/rich";
@@ -19,7 +20,7 @@ import { BILDER } from "@/lib/bilder";
 import { kontakt, kursKarten, startbild, startKurse, startWerke } from "@/lib/data/repo";
 import { SITE_URL } from "@/lib/site";
 import { TECHNIKEN } from "@/lib/techniken";
-import { buildTelUrl, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -54,7 +55,7 @@ export default async function StartPage() {
           url: SITE_URL,
           image: `${SITE_URL}/bilder/raum.jpg`,
           telephone: k.wa,
-          email: k.mail,
+          ...(k.mails[0] && { email: k.mails[0] }),
           address: { "@type": "PostalAddress", streetAddress: "Wolfensbergstrasse 9", postalCode: "9113", addressLocality: "Degersheim", addressCountry: "CH" },
         }}
       />
@@ -435,15 +436,8 @@ export default async function StartPage() {
                 </span>
                 <h2 className="serif h2 rv">{t("kommVorbei")}</h2>
                 <p className="serif addr rv">{t.rich("atelierTuerkisWolfensbergstrasse9", rich)}</p>
-                <div className="addr-c rv">
-                  <a href={buildTelUrl(k.wa)}>
-                    <Ico n="telefon" s={14} />
-                    <span>{k.wa}</span>
-                  </a>
-                  <a href={`mailto:${k.mail}`}>
-                    <Ico n="mail" s={14} />
-                    <span>{k.mail}</span>
-                  </a>
+                <div className="addr-c addr-leute rv">
+                  <KontaktLeute personen={k.personen} />
                 </div>
                 <p className="mute rv text-[13px]">{t("ausserhalbDerKurseSind")}</p>
                 <div className="actions rv">
@@ -451,10 +445,12 @@ export default async function StartPage() {
                     <Ico n="whatsapp" s={15} />
                     <span>{t("whatsapp")}</span>
                   </a>
-                  <a className="btn btn-ghost" href={`mailto:${k.mail}`}>
-                    <Ico n="mail" s={15} />
-                    <span>{t("eMail")}</span>
-                  </a>
+                  {k.mails.length > 0 && (
+                    <a className="btn btn-ghost" href={`mailto:${k.mails.join(",")}`}>
+                      <Ico n="mail" s={15} />
+                      <span>{t("eMail")}</span>
+                    </a>
+                  )}
                 </div>
               </div>
               <Karte />

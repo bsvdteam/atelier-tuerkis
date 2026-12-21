@@ -68,7 +68,10 @@ export type WorkshopSettings = { t0: string; t1: string; age: string; max: strin
 export type Season = { id: string; name: string; months: string; m: number[]; src: string; pos: string; alt: string; real: boolean };
 export type Hero = { auto: boolean; fixed: string; seasons: Season[] };
 
-export type Contact = { wa: string; mail: string; addr: string; insta: string };
+export type PersonKey = "marianne" | "elena";
+export type PersonKontakt = { tel: string; mail: string };
+/** Kontakt der Website: Adresse, Instagram und je Inhaberin Nummer und E-Mail. Elenas Nummer gilt für alle WhatsApp-Knöpfe. */
+export type Contact = { addr: string; insta: string; personen: Record<PersonKey, PersonKontakt> };
 
 export type Store = {
   courses: Course[];

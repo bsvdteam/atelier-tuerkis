@@ -28,3 +28,12 @@
 .m-stn{position:absolute;width:0;height:0}
 .map:hover .map-pin>b{transform:translateY(-3px) scale(1.06)}
 .metas{display:flex;flex-wrap:wrap;gap:8px}
+/* Kontakt: Elena und Marianne nebeneinander, je Nummer und E-Mail */
+.addr-leute{align-self:stretch;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px 28px}
+.kp{display:flex;flex-direction:column;gap:6px;min-width:0}
+.kp-n{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.kp a span,.pk a span{overflow-wrap:anywhere}
+.pk{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px}
+.pk a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);transition:color .3s}
+.pk a:hover{color:var(--tq)}
+.pk .ico{color:var(--tq)}
