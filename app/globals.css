@@ -44,6 +44,7 @@
 @import "../styles/seiten/gutscheine.tuerkis.css" layer(components);
 @import "../styles/seiten/recht.tuerkis.css" layer(components);
 @import "../styles/feinschliff.css" layer(components);
+@import "../styles/mobil.css" layer(components);
 
 @layer components {
   /* Intro nur, wenn es fällig ist (siehe lib/client/intro.ts). Die Cookie-Karte wartet so lange. */

@@ -34,7 +34,7 @@ const ANGEBOT: { href: string; ico: IcoName; key: string }[] = [
   { href: "/firmen", ico: "koffer", key: "firmen" },
   { href: "/gutscheine", ico: "geschenk", key: "gutscheine" },
 ];
-const MOBIL = ["kurse", "kreativwerkstatt", "techniken", "shop", "atelier", "auszeit", "raeume", "firmen", "gutscheine"];
+const MOBIL = ["kurse", "kreativwerkstatt", "techniken", "shop", "atelier", "auszeit", "raeume", "firmen", "gutscheine", "anfrage"];
 const gehoertZu = (pfad: string, basen: string[]) => basen.some((b) => pfad === b || pfad.startsWith(`${b}/`));
 
 /** Kopfleiste mit drei Zuständen: offen (oben), kompakt (runterscrollen), Pille (hochscrollen). */
@@ -340,7 +340,7 @@ export function Header({ techniken, naechster, waHallo }: HeaderDaten) {
           </div>
           <div>
             {MOBIL.map((x, i) => (
-              <Link className="sheet-l" href={`/${x}`} style={{ "--i": i }} key={x}>
+              <Link className="sheet-l" href={`/${x}`} style={{ "--i": i }} aria-current={gehoertZu(pfad, [`/${x}`]) ? "page" : undefined} key={x}>
                 <span className="label">{String(i + 1).padStart(2, "0")}</span>
                 <span className="serif">{t(`nav.${x}`)}</span>
               </Link>

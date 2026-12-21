@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { AnfrageHinweis } from "@/components/ui/AnfrageHinweis";
 import { Auswahl } from "@/components/ui/Auswahl";
 import { Ico } from "@/components/ui/Ico";
@@ -29,12 +30,91 @@ export function KursListe({ karten, filter: f }: { karten: KursKarte[]; filter: 
   const monate = [...new Map(karten.map((c) => [c.monat, c.monatName]))];
   const arten = ["", ...FILTER_ARTEN, ...(f.art === "spezial" ? ["spezial"] : [])];
   const aktiv = JSON.stringify(f) !== JSON.stringify(KEIN_FILTER);
+  const gesetzt = [f.art, f.technik, f.fuer, f.monat, f.mit, f.frei].filter(Boolean).length;
+
+  // Handy: Die Filterkarte klebt nicht. Ist sie weggescrollt, öffnet ein Knopf unten dieselben Filter als Blatt.
+  const [blatt, setBlatt] = useState(false);
+  const [knopf, setKnopf] = useState(false);
+  const leiste = useRef<HTMLDivElement>(null);
+  const liste = useRef<HTMLElement>(null);
+  const zu = useRef<HTMLButtonElement>(null);
+  const fab = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const l = leiste.current;
+    const k = liste.current;
+    if (!l || !k) return;
+    let oben = false;
+    let drin = false;
+    const io = new IntersectionObserver((eintraege) => {
+      for (const e of eintraege) {
+        if (e.target === l) oben = !e.isIntersecting && e.boundingClientRect.top < 0;
+        else drin = e.isIntersecting;
+      }
+      setKnopf(oben && drin);
+      // Unteres Drittel zählt nicht: Läuft die Liste aus, verschwindet der Knopf vor der Fusszeile
+    }, { rootMargin: "0px 0px -35% 0px" });
+    io.observe(l);
+    io.observe(k);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!blatt) return;
+    const html = document.documentElement;
+    html.classList.add("overflow-hidden");
+    zu.current?.focus();
+    // Escape schliesst, Tab bleibt im Blatt
+    const taste = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setBlatt(false);
+        return;
+      }
+      const fb = leiste.current?.querySelector(".fbar");
+      if (e.key !== "Tab" || !fb) return;
+      const ziele = [...fb.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input:not([disabled])")].filter((x) => x.offsetParent);
+      const erstes = ziele[0];
+      const letztes = ziele[ziele.length - 1];
+      if (e.shiftKey && document.activeElement === erstes) {
+        e.preventDefault();
+        letztes?.focus();
+      } else if (!e.shiftKey && document.activeElement === letztes) {
+        e.preventDefault();
+        erstes?.focus();
+      }
+    };
+    // Wird das Fenster breiter als das Handy-Layout, gibt es kein Blatt mehr
+    const mq = window.matchMedia("(max-width: 720px)");
+    const breit = () => !mq.matches && setBlatt(false);
+    document.addEventListener("keydown", taste);
+    mq.addEventListener("change", breit);
+    return () => {
+      html.classList.remove("overflow-hidden");
+      document.removeEventListener("keydown", taste);
+      mq.removeEventListener("change", breit);
+    };
+  }, [blatt]);
+  const blattAuf = () => {
+    const l = leiste.current;
+    if (l) l.style.setProperty("--fh", `${l.offsetHeight}px`);
+    setBlatt(true);
+  };
+  const blattZu = (zurListe: boolean) => {
+    setBlatt(false);
+    if (zurListe) liste.current?.scrollIntoView({ block: "start" });
+    else fab.current?.focus();
+  };
 
   return (
     <>
-      <div className="fbar-wrap">
+      <div className={clsx("fbar-wrap", blatt && "is-blatt")} ref={leiste}>
+        {blatt && <button type="button" className="f-scrim" aria-label={t("filterSchliessen")} onClick={() => blattZu(false)} />}
         <div className="wrap">
-          <div className="fbar">
+          <div className="fbar" role={blatt ? "dialog" : undefined} aria-modal={blatt || undefined} aria-label={blatt ? t("filter") : undefined}>
+            <div className="f-sheet-h">
+              <span className="serif">{t("filter")}</span>
+              <button type="button" className="sheet-x" aria-label={t("filterSchliessen")} onClick={() => blattZu(false)} ref={zu}>
+                <Ico n="schliessen" s={16} />
+              </button>
+            </div>
             <div className="f-row">
               <span className="f-lab">{t("angebot")}</span>
               <div className="chips">
@@ -85,10 +165,34 @@ export function KursListe({ karten, filter: f }: { karten: KursKarte[]; filter: 
                 </button>
               </div>
             </div>
+            <div className="f-sheet-f">
+              {aktiv && (
+                <button type="button" className="tl" onClick={zurueck}>
+                  <span>{t("filterZuruecksetzen")}</span>
+                  <Ico n="wiederholen" s={13} />
+                </button>
+              )}
+              <button type="button" className="btn btn-tq" onClick={() => blattZu(true)}>
+                <span>{t("zeigen", { n: treffer.length })}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
-      <section className="klist">
+      <button
+        type="button"
+        className={clsx("f-fab btn", knopf && !blatt && "is-on")}
+        onClick={blattAuf}
+        aria-hidden={!knopf || blatt}
+        tabIndex={knopf && !blatt ? 0 : -1}
+        ref={fab}
+      >
+        <Ico n="regler" s={16} />
+        <span>{t("filter")}</span>
+        {gesetzt > 0 && <b className="f-fab-n">{gesetzt}</b>}
+        <span className="f-fab-m">{t("angebote", { n: treffer.length })}</span>
+      </button>
+      <section className="klist" ref={liste}>
         <div className="wrap">
           <div className="k-head">
             <p className="k-count" aria-live="polite">

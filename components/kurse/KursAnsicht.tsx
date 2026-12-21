@@ -129,7 +129,7 @@ export function KursAnsicht({ k, aehnliche, wa }: { k: KursDetail; aehnliche: Ku
                 <h2 className="serif kd-h2 rv">{t("kursleitung")}</h2>
                 <div className="lead-c rv">
                   <figure className="lead-ph relative">
-                    <Bild bild={{ src: k.person.photo }} alt={k.person.name} sizes="180px" />
+                    <Bild bild={{ src: k.person.photo }} alt={k.person.name} sizes="(max-width: 720px) 92vw, 180px" />
                   </figure>
                   <div className="lead-b">
                     <span className="serif">{k.person.name}</span>
