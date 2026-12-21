@@ -2,6 +2,8 @@
 
 Next.js 16, React 19, TypeScript, Tailwind v4, next-intl, Supabase. Live auf https://atelier-tuerkis.ch (Push auf `main` = Vercel-Deploy).
 
+Was inhaltlich noch fehlt (Texte, Angaben in der Verwaltung): [OFFEN.md](OFFEN.md).
+
 ## Starten
 
 ```bash

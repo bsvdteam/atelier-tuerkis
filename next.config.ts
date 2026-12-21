@@ -11,23 +11,24 @@ const ALTE_ADRESSEN: [string, string][] = [
   ["/angebot/erwachsene/cyanotypie-workshop", "/techniken/cyanotypie"],
   ["/angebot/erwachsene/stempel-selber-machen", "/techniken/stempeln"],
   ["/angebot/erwachsene/naehen-fuer-einsteiger", "/kurse?art=spezial"],
-  ["/angebot/erwachsene/:slug", "/kurse/:slug"],
   ["/angebot/kinder", "/kreativwerkstatt"],
-  // Kurse der bisherigen Website: gleiche Adresse (Slug), die Kreativwerkstatt hat eine eigene Seite
-  ["/angebot/kinder/:slug(kreativwerkstatt.*)", "/kreativwerkstatt"],
-  ["/angebot/kinder/kindergeburtstage", "/anfrage?kurs=kindergeburtstage"],
-  ["/angebot/kinder/:slug", "/kurse/:slug"],
   ["/angebot/jugendliche", "/kurse?fuer=jugendliche"],
   ["/angebot/gruppen", "/anfrage"],
   ["/angebot/facherl", "/shop"],
   ["/angebot/raeume", "/raeume"],
-  ["/angebot/kurse/:slug", "/kurse/:slug"],
+  // Kurse der bisherigen Website (unter erwachsene, kinder oder kurse): gleicher Slug wie neu.
+  // Die Kreativwerkstatt-Termine haben neu eine gemeinsame Seite, Kindergeburtstage laufen über die Anfrage.
+  ["/angebot/:bereich(erwachsene|kinder|kurse)/:slug(kreativwerkstatt.*)", "/kreativwerkstatt"],
+  ["/angebot/:bereich(erwachsene|kinder|kurse)/kindergeburtstage", "/anfrage?kurs=kindergeburtstage"],
+  ["/angebot/:bereich(erwachsene|kinder|kurse)/:slug", "/kurse/:slug"],
   ["/angebot/:rest*", "/kurse"],
   ["/galerie/:rest*", "/shop"],
   ["/kunst/:rest*", "/shop"],
   ["/kontakt", "/atelier"],
   ["/faq", "/atelier"],
   ["/admin/:rest*", "/verwaltung"],
+  // Kalender-Download der bisherigen Kursseiten: neu steht der Kalender-Knopf auf der Kursseite
+  ["/api/kalender/:slug", "/kurse/:slug"],
 ];
 
 const nextConfig: NextConfig = {

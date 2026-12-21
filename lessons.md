@@ -264,3 +264,11 @@ Finding:  `update(...).eq("updated_at", gelesen).select()` gibt 0 Zeilen zurück
           dazwischen gespeichert hat. Den gelesenen Zeitstempel unverändert zurückgeben (Mikrosekunden).
 Fix:      lib/data/store.ts: bei 0 Zeilen neu lesen, Befehl nochmals anwenden (bis 5 Versuche).
 Takeaway: Befehle, die mehrere Bereiche ändern, müssen wiederholbar sein (gleiches Ergebnis beim zweiten Mal).
+
+### [2026-12-21] — Datenübernahme — Altdaten dem Schema anpassen, nicht die Seite den Altdaten
+Context:  Alte Kurse hatten lange Beschreibungen; die neue Kursbeschreibung hat höchstens 220 Zeichen.
+Finding:  Der erste Entwurf schob den Rest der Beschreibung in "Inklusive". Das sah auf der Seite falsch aus.
+Fix:      Nur Felder mit klarer Entsprechung füllen. Was nicht passt, bleibt leer und wird in der Verwaltung
+          ergänzt; der volle Text bleibt in der alten Tabelle. Danach alles gegen BEFEHL (zod) prüfen.
+Takeaway: Jede Übernahme mit dem Schema der Verwaltung prüfen: was dort nicht gespeichert werden kann,
+          blockiert später das Bearbeiten.

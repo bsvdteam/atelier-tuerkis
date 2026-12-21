@@ -1,153 +1,85 @@
-# CLAUDE.md — Projekt-Verfassung · Atelier Türkis
+# CLAUDE.md · Atelier Türkis
 
-**Lies diese Datei zuerst. Jede Session. Ohne Ausnahme.**
+**Jede Session zuerst lesen.** Hier steht, was dauerhaft gilt. Der aktuelle Stand steht in
+`progress.txt` (neuester Block oben), Fallen und Erkenntnisse in `lessons.md`. Weicht eine
+Chat-Anweisung von dieser Datei ab, den Konflikt nennen und nur auf ausdrücklichen Wunsch abweichen.
 
-Dies ist die verbindliche Regel- und Orientierungsdatei. Sie beschreibt nicht den
-aktuellen Zustand (→ `progress.txt`) und keine Fehlerhistorie (→ `lessons.md`),
-sondern was **dauerhaft gilt**. Bei Konflikt zwischen einer Chat-Anweisung und
-dieser Datei gilt diese Datei — weiche nur ab, wenn der Mensch es in der laufenden
-Session ausdrücklich anordnet, und flagge den Konflikt.
+## 0. Projekt
 
----
+Website von Atelier Türkis (Kunst- und Kreativatelier in Degersheim): Kurse und Termine,
+Kreativwerkstatt für Kinder, Shop mit Einzelstücken, Räume, Gutscheine, Anfragen.
+Buchen und Anfragen laufen über WhatsApp, nicht über einen Warenkorb.
+Die Inhaberinnen pflegen Kurse, Kreativwerkstatt, Produkte, Startbild und Kontakt selbst unter `/verwaltung`.
 
-## 0. WAS DAS PROJEKT IST
+**Live:** https://atelier-tuerkis.ch. Ein Push auf `main` ist ein Vercel-Deploy, also ein Livegang.
 
-Eine zweisprachige (DE/EN) Website für **Atelier Türkis**, ein Kunst- und
-Kreativ-Atelier: Kurse (Kinder, Erwachsene, Gruppen), Kunst-Galerie und -Verkauf,
-Vermietung von Räumen, Gutscheine. Kern-Interaktion für Buchungen/Anfragen läuft
-über WhatsApp-Deeplinks (`wa.me`), nicht über einen Warenkorb.
+## 1. Erste Schritte jeder Session
 
-Jede Kurs-, Produkt- und Kinder-Angebotsseite ist eine **eigene, echte Detailseite**
-mit eigenem Inhalt — niemals dieselbe Platzhalterseite mehrfach.
+1. `progress.txt` lesen: obersten Block und `OPEN (next)`.
+2. `lessons.md` prüfen, bevor ein Bereich mit bekannter Falle angefasst wird.
+3. Bei Unklarheit fragen, bevor gebaut wird.
 
----
+## 2. Technik
 
-## 1. ERSTE HANDLUNGEN — JEDE SESSION
-
-In dieser Reihenfolge, bevor Code geschrieben wird:
-1. **`progress.txt` lesen** — obersten Block finden, aktuelle Phase/Schritt + `OPEN (next)`.
-2. **Schritt laut benennen:** „Wir sind bei Schritt X — [Name]."
-3. **`lessons.md` prüfen**, bevor ein Subsystem angefasst wird, das dort eine Falle hat.
-4. **Bei Unklarheit fragen** — vor dem Bauen, nicht danach.
-
----
-
-## 2. TECH-STACK (Source of Truth: `project docs/TECH_STACK.md`)
-
-| Bereich | Technologie |
+| Bereich | Technik |
 |---|---|
-| Framework | Next.js 16 (App Router) + React 19 + TypeScript 5 (strict) |
-| Runtime / PM | Node 20+ · npm |
-| Styling | Tailwind CSS v4 (`@theme` in `app/globals.css`) + `tw-animate-css` |
-| UI-Primitives | shadcn/ui auf **Base UI** (`@base-ui/react`) · `cva` · `clsx` · `tailwind-merge` |
-| Icons | `lucide-react` |
-| Animation | GSAP (`gsap` + `@gsap/react`) — sparsam, `useGSAP`, `prefers-reduced-motion` beachten |
-| i18n | `next-intl` (DE default, EN) |
-| Daten/Backend | Supabase (`@supabase/supabase-js` + `@supabase/ssr`) |
-| Data-Fetching | `@tanstack/react-query` |
-| Formulare | `react-hook-form` + `zod` (`@hookform/resolvers`) |
-| Toasts | `sonner` |
-| Dev | prettier (+`prettier-plugin-tailwindcss`), eslint, supabase-CLI, shadcn-CLI, ffmpeg-static |
+| Framework | Next.js 16 (App Router, Turbopack), React 19, TypeScript strict |
+| Styling | Eigene CSS-Dateien in `styles/` (aus dem Design übernommen), Tailwind v4 nur für Tokens (`styles/farben.css`, `@theme`) |
+| Schriften | Fraunces und DM Sans über `next/font` (`app/fonts.ts`) |
+| Texte | next-intl, nur Deutsch (`messages/de.json`), ohne Sprachpräfix |
+| Daten | Supabase: Tabelle `site_content`, Zeilen `website.*`, Bilder im Storage-Bucket `atelier` |
+| Formulare | zod (Prüfung in der Verwaltung und auf dem Server), react-hook-form |
 
-**Regel:** Keine Dependency einführen, die hier nicht steht. Wenn eine gebraucht wird
-→ stoppen und explizit flaggen, nicht eigenmächtig installieren.
+Neue Pakete nur nach Rückfrage. Nicht genutzte Pakete entfernen.
 
-**Fonts:** `Fraunces` (Display/Headings), `Nunito` (Body), `Fredoka` (Akzent/Kinder) —
-via `next/font`, nicht per CDN-`<link>`.
+## 3. Regeln
 
----
+1. Server Components als Standard, `"use client"` nur für Interaktion.
+2. Keine Texte im JSX: alles in `messages/de.json`. Platzhalter stehen in `[eckigen Klammern]`.
+3. Farben und Abstände aus den Tokens und CSS-Variablen, keine rohen Hex-Werte im JSX, keine Inline-Styles ausser berechneten Werten.
+4. Detailseiten (`/kurse/[slug]`, `/shop/[slug]`, `/techniken/[slug]`) sind datengetrieben, nie kopiert.
+5. WhatsApp-Links nur über `buildWhatsAppUrl` (`lib/whatsapp.ts`).
+6. Jede Bewegung respektiert `prefers-reduced-motion`. Semantisches HTML, Alt-Texte, sichtbarer Fokus.
+7. **Secrets nie committen.** Nur `.env.example` ist im Repo, echte Werte in `.env.local`.
+   `SUPABASE_SERVICE_ROLE_KEY` nur lokal (Verwaltung ohne Login beim Entwickeln, `scripts/`), nie auf Vercel, nie im Client.
+8. Daten lesen nur über `lib/data/repo.ts`, speichern nur über `lib/verwaltung/aktionen.ts` → `lib/data/store.ts`.
+   Neue Felder zuerst in `lib/data/types.ts` und im zod-Schema (`lib/verwaltung/schema.ts`), dann in Verwaltung und Seite.
+9. Die Website passt sich nicht an Altdaten an: Daten müssen dem Schema entsprechen, Fehlendes bleibt leer und wird in der Verwaltung ergänzt.
 
-## 3. ARCHITEKTUR-REGELN (nicht verhandelbar)
-
-1. **App Router only.** Kein Pages Router. Server Components sind Default;
-   `"use client"` nur wo nötig (Interaktivität, Hooks, Browser-APIs).
-2. **TypeScript strict.** Kein `any` ohne Kommentar mit Begründung.
-3. **Styling nur über Tailwind-Klassen** + Theme-Tokens in `globals.css`. Keine
-   Inline-Styles, keine CSS-Module, kein styled-components. Farben/Spacing/Radius
-   kommen aus den Design-Tokens, keine Magic-Hex-Werte im JSX.
-4. **i18n:** Kein hartkodierter UI-Text in Komponenten. Alle Strings über
-   `next-intl`-Messages (`messages/de.json`, `messages/en.json`). Routen unter
-   `app/[locale]/`.
-5. **Detailseiten sind datengetrieben:** Kurse/Kunstwerke/Kinder-Angebote kommen aus
-   einer Datenquelle (`content/` bzw. später Supabase) und werden über dynamische
-   Routen (`[slug]`) gerendert — nicht 20× dieselbe Datei kopieren.
-6. **Secrets nie committen.** Nur `.env.example` ist im Repo. Echte Werte in
-   `.env.local` (gitignored). Service-Role-Key nie im Client verwenden.
-7. **Barrierefreiheit & Reduced Motion:** semantisches HTML, Alt-Texte, Fokus-States;
-   jede Animation respektiert `prefers-reduced-motion`.
-8. **WhatsApp-Deeplinks** über einen zentralen Helper (`buildWhatsAppUrl`), nicht
-   verstreute `wa.me`-Strings.
-
----
-
-## 4. KANONISCHE ORDNERSTRUKTUR
+## 4. Ordner
 
 ```
-app/
-  [locale]/            # DE/EN – alle Seiten liegen hierunter
-    layout.tsx         # Header, Footer, Provider
-    page.tsx           # Startseite
-    atelier/ angebot/ kunst/ kontakt/ faq/ gutscheine/
-    angebot/[slug]/    # dynamische Kurs-Detailseite
-    kunst/[slug]/      # dynamische Kunstwerk-Detailseite
-  globals.css          # Tailwind v4 @theme (Farben, Fonts, Radius, Spacing)
-components/
-  ui/                  # shadcn-Primitives (button, card, …)
-  <Header, Footer, CourseCard, ArtworkCard, …>
-lib/
-  utils.ts             # cn()
-  whatsapp.ts          # buildWhatsAppUrl()
-  supabase/            # client.ts, server.ts
-content/               # Kurs-/Kunstwerk-/Angebots-Daten (bis CMS)
-messages/              # de.json, en.json
-i18n/                  # next-intl request config + routing
-types/                 # gemeinsame TS-Typen
-public/                # Bilder, Assets
+app/[locale]/(site)/          öffentliche Seiten
+app/[locale]/(verwaltung)/    Verwaltung: (innen)/ mit Anmeldung, anmelden/
+app/medien/                   Bild-Upload (POST) und Auslieferung aus dem Storage (GET /medien/<hash>)
+components/                   nach Bereich (shell, start, kurse, shop, werkstatt, verwaltung, zustand, ui …)
+lib/data/                     Typen, Lesen, Speichern
+lib/supabase/                 Verbindungen: öffentlich, mit Anmeldung, ohne Anmeldung (nur lokal)
+lib/verwaltung/               Schema, Aktionen, Zugang
+messages/de.json              alle Texte
+styles/                       Design (basis, seiten/, *.tuerkis.css, verwaltung)
+data/seed.json                Beispieldaten, nur ohne Supabase-Werte
+scripts/datenuebernahme.mjs   einmalige Übernahme von der bisherigen Website
+supabase/migrations/          Datenbank-Historie (Tabellen der bisherigen Website + site_content)
 ```
 
----
+## 5. Daten und Verwaltung
 
-## 5. CODING-PATTERNS
+- Je Bereich eine Zeile in `site_content`: `website.courses`, `website.products`, `website.workshops`,
+  `website.workshopSettings`, `website.hero`, `website.contact`. Lesen öffentlich, Schreiben nur Admins (RLS `is_admin()`).
+- Speichern schreibt nur geänderte Bereiche, mit Konfliktschutz über `updated_at`.
+- Anmeldung: Supabase Auth, Konten mit `profiles.is_admin`. Lokal (`npm run dev`, `start:lokal`) ohne Login.
+- Mit `.env.local` arbeitet auch lokal alles auf den echten Daten. Zum Ausprobieren `DATEN=datei` setzen.
+- Die alten Tabellen (`courses`, `products`, `gallery_images`, `team_members`) und die Zeilen `atelier.*`
+  gehören zur bisherigen Website und werden nicht mehr gelesen.
 
-**`cn()`-Helper** (`lib/utils.ts`):
-```ts
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-export const cn = (...i: ClassValue[]) => twMerge(clsx(i));
-```
+## 6. Prüfen vor jedem Push auf main
 
-**WhatsApp-Link** (`lib/whatsapp.ts`):
-```ts
-export const buildWhatsAppUrl = (phone: string, text: string) =>
-  `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-```
+`npx tsc --noEmit`, `npx eslint .`, `npm run build`, danach die geänderten Seiten in der Produktionsversion
+(`npm run start:lokal`) ansehen. Nach dem Push die Domain prüfen.
 
-**Server Component holt Daten, Client Component ist interaktiv.** Datenzugriff und
-`await` gehören in Server Components; `"use client"` nur für Buttons/Menüs/Slider.
+## 7. Gedächtnis-Dateien
 
----
-
-## 6. WAS NICHT TUN (Anti-Patterns)
-
-- ❌ Dieselbe Platzhalter-Detailseite für mehrere Kurse/Produkte kopieren.
-- ❌ Hartkodierte deutsche Strings im JSX (bricht i18n).
-- ❌ Inline-Styles oder rohe Hex-Farben statt Theme-Tokens.
-- ❌ `any`, `@ts-ignore` ohne Begründung.
-- ❌ Neue Dependency ohne Eintrag in TECH_STACK.md.
-- ❌ Secrets/Keys committen; Service-Role-Key im Client.
-- ❌ Animationen ohne `prefers-reduced-motion`.
-- ❌ Client Component, wo eine Server Component reicht.
-
----
-
-## 7. SESSION-PROTOKOLL (Gedächtnis-Dateien)
-
-- **`CLAUDE.md`** (diese Datei) — dauerhafte Regeln. Selten geändert, überschrieben
-  (nicht angehängt). Hat Vorrang vor dem Ist-Zustand des Codes.
-- **`progress.txt`** — Logbuch, neuester Block oben. Am **Ende** jeder Session neuen
-  Block anhängen; `OPEN (next)` ist die wichtigste Zeile für die nächste Session.
-- **`lessons.md`** — append-only Fehler-/Erkenntnis-Log. Bei jeder nicht-offensichtlichen
-  Falle **sofort** Eintrag anhängen; nie löschen, nur `[SUPERSEDED]` markieren.
-- **Design-Referenz** liegt in `project docs/` (PRD, APP_FLOW, FRONTEND_GUIDELINES,
-  BACKEND_STRUCTURE, SITE_ARCHITECTURE). Bei Konflikt gilt CLAUDE.md.
-```
+- `CLAUDE.md`: dauerhafte Regeln, selten geändert.
+- `progress.txt`: Logbuch, am Ende jeder Session neuer Block oben, `OPEN (next)` als wichtigste Zeile.
+- `lessons.md`: nur anhängen, nie löschen, Veraltetes mit `[SUPERSEDED]` markieren.

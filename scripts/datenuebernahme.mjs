@@ -48,18 +48,27 @@ const slugify = (s) =>
 const sauber = (s) => (s ?? "").replace(/\s+/g, " ").replace(/\s+([.,!?])/g, "$1").trim();
 const kuerzen = (s, max) => (s.length <= max ? s : `${s.slice(0, max - 1).replace(/\s+\S*$/, "")}…`);
 
-/** Ganze Sätze bis max Zeichen; der Rest kommt zurück (geht nichts verloren). */
+/**
+ * Ganze Sätze bis max Zeichen. Passt schon der erste Satz nicht, bleibt das Feld leer und wird in der
+ * Verwaltung ergänzt: nichts wird abgeschnitten oder in fremde Felder verschoben. Der volle Text bleibt
+ * in der alten Tabelle stehen.
+ */
 function saetze(text, max) {
   const teile = sauber(text).match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map((x) => x.trim()) ?? [];
   let vorne = "";
-  const rest = [];
   for (const s of teile) {
-    if (!rest.length && (vorne ? `${vorne} ${s}` : s).length <= max) vorne = vorne ? `${vorne} ${s}` : s;
-    else rest.push(s);
+    const mit = vorne ? `${vorne} ${s}` : s;
+    if (mit.length > max) break;
+    vorne = mit;
   }
-  if (!vorne && rest.length) vorne = kuerzen(rest.shift(), max);
-  return { vorne, rest };
+  return vorne;
 }
+
+/** Ein kurzer Listenpunkt (ein Satz, max Zeichen), sonst nichts. */
+const punkt = (s, max = 80) => {
+  const x = sauber(s).replace(/\.$/, "");
+  return x && x.length <= max && !/[.!?]\s/.test(x) ? x : "";
+};
 
 const uhr = (h, m = "00") => `${String(h).padStart(2, "0")}:${String(m ?? "00").padStart(2, "0")}`;
 const gueltig = (z) => /^\d{2}:\d{2}$/.test(z ?? "");
@@ -140,7 +149,7 @@ function art(c) {
 async function kurs(c, belegt) {
   const kind = art(c);
   const [t0, t1] = zeiten(c);
-  const { vorne, rest } = saetze(c.description || c.teaser, 220);
+  const desc = saetze(c.description || c.teaser, 220);
   const gruppe = /(\d+)\D*$/.exec(metaWert(c.meta, /^\s*gruppe/i));
   const material = metaWert(c.meta, /material/i);
   const mitbringen = [metaWert(c.meta, /mitbringen/i), /mitbring/i.test(material) ? material : ""].filter(Boolean);
@@ -162,14 +171,15 @@ async function kurs(c, belegt) {
     total: kind === "gruppe" ? 0 : Math.min(500, Number(gruppe?.[1] ?? 8)),
     booked: 0,
     lead: person(c.instructor_slugs?.[0] ?? c.instructor_slug),
-    desc: vorne,
+    desc,
     pK: kind === "event" ? "" : betrag(c.price),
     pM: "",
     status: c.is_published ? "on" : "draft",
     home: false,
     ablauf: [],
-    incl: [sauber(c.takeaway), /vorhanden|inklusive/i.test(material) ? "Material" : "", ...rest].filter(Boolean).map((x) => kuerzen(x, 160)),
-    bring: mitbringen.map((x) => kuerzen(x, 160)),
+    // Inklusive: was man mitnimmt und ob Material dabei ist. Längere Texte gehören nicht in die Liste.
+    incl: [punkt(c.takeaway), /vorhanden|inklusive/i.test(material) ? "Material" : ""].filter(Boolean),
+    bring: mitbringen.map((x) => punkt(x, 160)).filter(Boolean),
     imgs: await bilder([c.image_url, ...(c.images ?? [])]),
     similar: true,
   };

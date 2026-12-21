@@ -5,6 +5,24 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-21] ABSCHLUSS · Altlasten raus, Übernahme streng nach neuem Schema
+--------------------------------------------------------------------------------
+- Alle 93 alten Adressen (Seiten, Kurse unter /angebot/{erwachsene,kinder,kurse}, Shop, /admin, /en,
+  /api/kalender) führen live auf neue Seiten. Kreativwerkstatt-Kurse und Kindergeburtstage unter jedem
+  alten Pfad korrigiert (vorher teils 404).
+- Repo: alte "project docs/" entfernt, CLAUDE.md für die neue Website neu geschrieben, 14 ungenutzte
+  Pakete der alten Seite entfernt (gsap, lenis, react-query, shadcn, sonner, lucide, …).
+- Datenbank geprüft: anon kann site_content und Storage weder schreiben noch löschen, Profile unsichtbar.
+  Admins schreiben über RLS is_admin() (site_content: for all; Storage atelier: insert/update/delete).
+- Übernahme neu eingespielt (datenuebernahme.mjs --ueberschreiben): Beschreibung nur ganze Sätze bis 220
+  Zeichen, sonst leer; "Inklusive" nur Mitnehmen + Material (keine Beschreibungsreste mehr). Alle Daten
+  gegen das zod-Schema der Verwaltung geprüft (.next/pruefung/pruefen.mts, lokal): fehlerfrei.
+- OFFEN.md: Liste der fehlenden Texte (23 Platzhalter) und Angaben für die Verwaltung.
+
+OPEN (next): Texte aus OFFEN.md einsetzen. Kontakt-E-Mail entscheiden (gmail aus Design vs.
+  kreativ@atelier-tuerkis.ch). Elena/Marianne einmal anmelden und speichern lassen.
+
+--------------------------------------------------------------------------------
 [2026-12-21] NEUE WEBSITE LIVE · Supabase angeschlossen, main = neue Website (5db627c)
 --------------------------------------------------------------------------------
 - Daten in site_content (website.courses/products/workshops/workshopSettings/hero/contact), JSON
