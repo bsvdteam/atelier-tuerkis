@@ -1,0 +1,95 @@
+/* Fehler- und Hinweisseiten (404, Fehler, Kurs vorbei, Werk vergeben).
+   Jede Seite ist ein kleines Ausstellungsstück: Strichzeichnung an der Wand, daneben ein Museumsetikett. */
+
+.zs{padding:150px 0 100px}
+.zs-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px 72px;align-items:center}
+
+/* Text */
+.zs-kopf{display:inline-flex;align-items:center;gap:12px;margin-bottom:24px;color:var(--tq)}
+.zs-kopf::before{content:'';width:28px;height:1px;background:currentColor;opacity:.55}
+.zs-text{margin-top:22px;font-size:15px;line-height:1.65;color:var(--mute);max-width:460px}
+.zs-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:32px}
+.zs-code{margin-top:28px;font-size:11.5px;color:var(--mute)}
+.zs-code code{margin-left:8px;padding:3px 8px;border-radius:6px;background:var(--tq-mist);color:var(--ink);font:500 11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em}
+.zs-txt>*{opacity:0;transform:translateY(8px);animation:empIn .9s var(--ease) forwards}
+.zs-txt>:nth-child(1){animation-delay:.1s}.zs-txt>:nth-child(2){animation-delay:.22s}.zs-txt>:nth-child(3){animation-delay:.36s}
+.zs-txt>:nth-child(4){animation-delay:.5s}.zs-txt>:nth-child(5){animation-delay:.64s}
+
+/* Bühne: Zeichnung links, Etikett rechts daneben an der Wand */
+.zs-wand{position:relative;width:100%;max-width:540px;aspect-ratio:10/9;margin:0;justify-self:center}
+.zs-wand::before{content:'';position:absolute;left:6%;top:8%;width:68%;height:80%;border-radius:50%;background:var(--tq-soft);filter:blur(42px);opacity:.6;animation:empBreath 8s ease-in-out infinite}
+.zs-wand svg{position:absolute;left:0;top:0;width:90%;height:100%;overflow:visible}
+/* Ohne non-scaling-stroke: sonst stimmt das Nachzeichnen (pathLength) bei skalierter Zeichnung nicht. */
+.zs-wand path,.zs-wand circle{fill:none;stroke:var(--tq-2);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:none}
+.zs-wand .emp-d>*{animation-duration:1.7s}
+
+/* Museumsetikett */
+.zs-etikett{position:absolute;left:67%;bottom:22%;width:36%;max-width:206px;display:flex;flex-direction:column;gap:2px;padding:14px 16px 15px;border-radius:3px;background:var(--paper);box-shadow:0 1px 1px rgba(11,51,52,.06),0 18px 32px -20px rgba(11,51,52,.55);font-size:11px;line-height:1.45;color:var(--mute);opacity:0;transform:translateY(8px) rotate(-.8deg);animation:zsEtikett 1s var(--ease) 1.25s forwards}
+.zs-etikett b{margin-bottom:5px;font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.zs-werk{margin-bottom:5px;font-size:17px;line-height:1.2;font-style:italic;color:var(--ink)}
+.zs-werk span{font-style:normal;font-size:13px;color:var(--mute)}
+.zs-punkt{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-weight:500;color:var(--ink)}
+.zs-punkt i{width:10px;height:10px;border-radius:50%;background:#C4453C;box-shadow:0 0 0 3px rgba(196,69,60,.14)}
+.zs-wand[data-bild="glas"] .zs-etikett{left:44%;bottom:auto;top:15%}
+
+/* Leere Wand: heller Fleck, wo das Bild hing; der Rahmen pendelt am Nagel */
+.zs-wand .zs-licht{fill:var(--tq-mist);stroke:none;opacity:0;animation:empFade 1.4s ease .9s forwards}
+.zs-schwingt{transform-box:view-box;transform-origin:160px 44px;animation:zsSchwingen 6s ease-in-out 1.8s infinite alternate}
+.zs-wand .zs-ecken path{fill:var(--tq-soft);stroke:var(--tq);stroke-width:1.1;opacity:0;animation:empFade 1s ease 1.1s forwards}
+
+/* Wasserglas: das Wasser verläuft, ab und zu fällt ein Tropfen */
+.zs-wand .zs-pfuetze{fill:color-mix(in srgb,var(--tq-2) 16%,transparent);stroke:var(--tq-2);opacity:0;transform-box:fill-box;transform-origin:8% 50%;transform:scale(.2,.4);animation:zsVerlaufen 2.6s var(--ease) 1.1s forwards}
+.zs-wand .zs-fluss{stroke-dasharray:1.01;stroke-dashoffset:1.01;animation:empDraw 1s ease .95s forwards}
+.zs-wand .zs-spritzer{fill:var(--tq);stroke:none;opacity:0;animation:empFade 1s ease 2.4s forwards}
+.zs-wand .zs-spitze{opacity:0;animation:empFade 1s ease 1.4s forwards}
+.zs-wand .zs-tropfen{fill:var(--tq);stroke:none;opacity:0;transform-box:fill-box;transform-origin:50% 0;animation:zsTropfen 3.2s cubic-bezier(.55,0,.8,.4) 2.2s infinite}
+
+/* Abreisskalender: das oberste Blatt fällt */
+.zs-blatt{opacity:0;transform-box:view-box;transform-origin:160px 110px;animation:zsBlatt 7s cubic-bezier(.45,0,.55,1) 1.2s infinite}
+.zs-wand .zs-blatt path{fill:var(--paper)}
+.zs-wand .zs-blatt .zs-blatt-z{fill:none;stroke:var(--line-2)}
+
+/* Wege weiter */
+.zs-wege{margin-top:96px;padding-top:36px;border-top:1px solid var(--line)}
+.zs-wege>.label{display:block;margin-bottom:18px}
+.zs-wege .mbigs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zs-wege .mbig{opacity:0;animation:empIn .8s var(--ease) forwards}
+.zs-wege .mbig:nth-child(1){animation-delay:.8s}.zs-wege .mbig:nth-child(2){animation-delay:.88s}
+.zs-wege .mbig:nth-child(3){animation-delay:.96s}.zs-wege .mbig:nth-child(4){animation-delay:1.04s}
+.zs-wa{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin-top:20px;font-size:13px;color:var(--mute)}
+
+/* Vorschläge (nächste Kurse, andere Werke) */
+.zs-mehr{margin-top:96px}
+
+@keyframes zsEtikett{to{opacity:1;transform:rotate(-.8deg)}}
+@keyframes zsSchwingen{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+@keyframes zsVerlaufen{to{opacity:1;transform:none}}
+@keyframes zsTropfen{0%{opacity:0;transform:translateY(-4px) scale(.3)}14%{opacity:1;transform:none}52%{opacity:1;transform:none}74%{opacity:0;transform:translateY(22px) scale(.85)}100%{opacity:0}}
+@keyframes zsBlatt{0%{opacity:0;transform:none}6%,16%{opacity:1;transform:none}58%{opacity:1;transform:translate(-22px,118px) rotate(-14deg)}72%,100%{opacity:0;transform:translate(-30px,150px) rotate(-20deg)}}
+
+@media (max-width:1000px){
+.zs{padding:118px 0 72px}
+.zs-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+.zs-wand{max-width:440px}
+.zs-wege{margin-top:64px}
+.zs-wege .mbigs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.zs-mehr{margin-top:72px}
+}
+@media (max-width:600px){
+.zs-etikett{padding:10px 11px 11px;font-size:10px}
+.zs-etikett b{font-size:8.5px;margin-bottom:3px}
+.zs-werk{font-size:14px;margin-bottom:3px}
+.zs-werk span{font-size:11px}
+.zs-wege .mbigs{grid-template-columns:minmax(0,1fr)}
+.zs-wege .mbig{padding:14px}
+}
+
+@media (prefers-reduced-motion: reduce){
+.zs *,.zs *::before{animation:none !important}
+.zs-txt>*,.zs-etikett,.zs-wege .mbig,.zs-wand .zs-licht,.zs-wand .zs-ecken path,.zs-wand .zs-pfuetze,.zs-wand .zs-spritzer,.zs-wand .zs-spitze,.zs-blatt{opacity:1;transform:none}
+.zs-etikett{transform:rotate(-.8deg)}
+.zs-wand .emp-d>*,.zs-wand .zs-fluss{stroke-dashoffset:0}
+}
+
+/* 404 ohne Website-Hülle (app/[locale]/not-found.tsx): nur die Marke oben links */
+.zs-marke{position:absolute;left:0;right:0;top:26px;z-index:2;display:flex}

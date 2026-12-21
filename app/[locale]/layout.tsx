@@ -6,6 +6,7 @@ import { dmSans, fraunces } from "@/app/fonts";
 import { InlineSkript } from "@/components/ui/InlineSkript";
 import { routing } from "@/i18n/routing";
 import { INTRO_SKRIPT } from "@/lib/client/intro";
+import { LOOK_SKRIPT } from "@/lib/kopfskripte";
 import { SITE_URL } from "@/lib/site";
 import "@/app/globals.css";
 
@@ -27,9 +28,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     formatDetection: { telephone: false },
   };
 }
-
-// Vor dem ersten Bild: gespeicherten Look setzen, damit nichts aufblitzt. Standard ist Türkis, die Verwaltung ist immer Papier.
-const LOOK_SKRIPT = `try{if(location.pathname.startsWith("/verwaltung")||localStorage.getItem("at-look")==="papier")delete document.documentElement.dataset.theme}catch(e){}`;
 
 export default async function WurzelLayout({ children, params }: Props) {
   const { locale } = await params;

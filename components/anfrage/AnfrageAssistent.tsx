@@ -10,6 +10,7 @@ import { z } from "zod";
 import { Ico } from "@/components/ui/Ico";
 import { rich } from "@/components/ui/rich";
 import { Stepper } from "@/components/ui/Stepper";
+import { Leer } from "@/components/zustand/Leer";
 import { Link } from "@/i18n/navigation";
 import type { TechId } from "@/lib/data/types";
 import { TECHNIKEN, technikVonSlug } from "@/lib/techniken";
@@ -145,7 +146,14 @@ export function AnfrageAssistent({ kurse, monate, wa, start = {} }: Props & { st
           })}
         </p>
         <div className="opts">
-          {kurse.length === 0 && <p className="mute">{t("keineKurse")}</p>}
+          {kurse.length === 0 && (
+            <Leer bild="kalender" titel={t("keineKurseTitel")} text={t("keineKurse")} klein>
+              <button className="btn btn-tq" type="button" onClick={() => wechsle("eigen")}>
+                <span>{t("eigenenKursAnfragen2")}</span>
+                <Ico n="pfeil" s={14} />
+              </button>
+            </Leer>
+          )}
           {auswahl.map((o) => (
             <button className={clsx("opt", o.slug === kurs && "is-on")} type="button" onClick={() => setKurs(o.slug)} aria-pressed={o.slug === kurs} key={o.slug}>
               <span className="radio">

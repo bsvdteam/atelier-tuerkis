@@ -6,9 +6,11 @@ import { Bild } from "@/components/ui/Bild";
 import { Ico } from "@/components/ui/Ico";
 import { rich } from "@/components/ui/rich";
 import { Texte } from "@/components/ui/Texte";
+import { Leer } from "@/components/zustand/Leer";
 import { Link } from "@/i18n/navigation";
-import { neuesWerk, werkKarten } from "@/lib/data/repo";
+import { kontakt, neuesWerk, werkKarten } from "@/lib/data/repo";
 import { seo } from "@/lib/seo";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("shop.seo");
@@ -16,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ShopPage() {
-  const [t, werke, neu] = await Promise.all([getTranslations("shop"), werkKarten(), neuesWerk()]);
+  const [t, werke, neu, { wa }] = await Promise.all([getTranslations("shop"), werkKarten(), neuesWerk(), kontakt()]);
   return (
     <main className="s-shop" id="inhalt">
       <section className="ph sh-ph">
@@ -86,11 +88,24 @@ export default async function ShopPage() {
           </div>
         </section>
       )}
-      <Texte ns={["shop"]}>
-        <Suspense fallback={<Sortiment werke={werke} />}>
-          <SortimentMitFilter werke={werke} />
-        </Suspense>
-      </Texte>
+      {werke.length > 0 ? (
+        <Texte ns={["shop"]}>
+          <Suspense fallback={<Sortiment werke={werke} />}>
+            <SortimentMitFilter werke={werke} />
+          </Suspense>
+        </Texte>
+      ) : (
+        <section className="coll" id="sortiment">
+          <div className="wrap">
+            <Leer bild="etikett" titel={t("leerTitel")} text={t("leerText")}>
+              <a className="btn btn-tq" href={buildWhatsAppUrl(wa, t("waNeues"))} target="_blank" rel="noopener">
+                <Ico n="whatsapp" s={14} />
+                <span>{t("nachNeuemFragen")}</span>
+              </a>
+            </Leer>
+          </div>
+        </section>
+      )}
       <section className="sec-s">
         <div className="wrap">
           <div className="sec-top">

@@ -5,6 +5,27 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-21] NEUE WEBSITE · Fehlerseiten und leere Zustände (Branch neue-website)
+--------------------------------------------------------------------------------
+- Konzept "Ausstellung": Strichzeichnung plus Museumsetikett (components/zustand/, styles/zustaende.css).
+  404: leerer Rahmen "Ohne Titel (404)", dazu 4 Wege und WhatsApp. Fehler (error.tsx): umgekipptes
+  Wasserglas, "Nochmals versuchen", Fehlercode, WhatsApp-Meldung mit Seite und Code.
+  Kurs vorbei (/kurse/[slug]): Abreisskalender plus nächste Kurse. Werk vergeben (/shop/[slug]):
+  leerer Rahmen mit rotem Punkt plus verfügbare Werke.
+- global-error.tsx (Fehler im äussersten Layout): eigene Hülle, Texte erst im Fehlerfall geladen.
+  Sonst wäre de.json (90 KB) auf jeder Seite mitgekommen.
+- Verwaltung: eigene 404 (auch /verwaltung/irgendwas) und Fehlerseite, immer Papier-Look.
+- Leere Zustände mit Zeichnung und WhatsApp-Knopf: Startseite Werke, Shop, Kurse, Kreativwerkstatt,
+  Anfrage (Knopf wechselt zu "Eigener Kurs"), Technik-Seiten.
+- Adressen mit Punkt (/foo.php, /wp-login.php) zeigen jetzt die gestaltete 404 statt der schwarzen
+  Next-Seite (proxy.ts-Matcher erweitert). Favicon app/icon.svg + apple-icon, /favicon.ico -> 308.
+- Geprüft (Produktionsversion): tsc, eslint, build ohne Warnung; 63 Adressen ohne Problem;
+  25 Seiten ohne toten Knopf/Link; leere Daten, 375 px, Papier-Look.
+
+OPEN (next): Datenbank-Session (lib/data auf Supabase, echte Daten übernehmen, Verwaltungs-Login,
+  Bilder in Storage), dann 27 Platzhalter füllen, dann neue-website in main (Fast-Forward) und pushen.
+
+--------------------------------------------------------------------------------
 [2026-12-21] NEUE WEBSITE · Handy: letzte Punkte (Branch claude/mobil-c96303, ein Commit auf neue-website a511288)
 --------------------------------------------------------------------------------
 - Gutscheine einspaltig (bis 1000 px): Knopf "Vorschau ansehen" unter den Textfeldern scrollt zur

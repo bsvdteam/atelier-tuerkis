@@ -9,6 +9,7 @@ import { Scrib } from "@/components/ui/Scrib";
 import { SektionsKopf } from "@/components/ui/SektionsKopf";
 import { Texte } from "@/components/ui/Texte";
 import { TerminWahl } from "@/components/werkstatt/TerminWahl";
+import { Leer } from "@/components/zustand/Leer";
 import { kontakt, werkstattTermine } from "@/lib/data/repo";
 import { seo } from "@/lib/seo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -103,17 +104,26 @@ export default async function KreativwerkstattPage() {
             <h2 className="serif h2 rv">{t("termineWaehlen")}</h2>
             <p className="mute rv">{t("waehleEinenOderMehrere")}</p>
           </div>
-          <Texte ns={["kreativwerkstatt"]}>
-            <TerminWahl
-              termine={termine.map((w) => {
-                const d = datumsteile(w.date)!;
-                return { id: w.id, day: d.tag2, wd: d.wtKurz, mon: d.monatKurz, title: w.theme, frei: Math.max(0, w.total - w.booked), seats: Array.from({ length: w.total }, (_, i) => i < w.booked) };
-              })}
-              zeit={zeit}
-              preis={`CHF ${e.price}`}
-              wa={wa}
-            />
-          </Texte>
+          {termine.length > 0 ? (
+            <Texte ns={["kreativwerkstatt"]}>
+              <TerminWahl
+                termine={termine.map((w) => {
+                  const d = datumsteile(w.date)!;
+                  return { id: w.id, day: d.tag2, wd: d.wtKurz, mon: d.monatKurz, title: w.theme, frei: Math.max(0, w.total - w.booked), seats: Array.from({ length: w.total }, (_, i) => i < w.booked) };
+                })}
+                zeit={zeit}
+                preis={`CHF ${e.price}`}
+                wa={wa}
+              />
+            </Texte>
+          ) : (
+            <Leer bild="kalender" titel={t("keineTermineTitel")} text={t("keineTermine")}>
+              <a className="btn btn-tq" href={buildWhatsAppUrl(wa, t("waFrage"))} target="_blank" rel="noopener">
+                <Ico n="whatsapp" s={14} />
+                <span>{t("fragePerWhatsapp")}</span>
+              </a>
+            </Leer>
+          )}
         </div>
       </section>
       <section className="sec-s pt-0">

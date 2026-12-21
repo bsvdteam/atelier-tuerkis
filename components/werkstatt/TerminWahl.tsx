@@ -42,7 +42,6 @@ export function TerminWahl({ termine, zeit, preis, wa }: { termine: WerkstattTer
   return (
     <div className="kw-book">
       <div className="kd-list">
-        {termine.length === 0 && <p className="mute">{t("keineTermine")}</p>}
         {termine.map((d) => {
           const an = wahl.includes(d.id);
           return (

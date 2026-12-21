@@ -210,7 +210,7 @@ export function useSelbstSichern<W>(anfang: W, sichern: (w: W) => void) {
   return [wert, setzen, jetzt] as const;
 }
 
-const LEER: Record<"kalender" | "erledigt" | "liste" | "etikett", ReactNode> = {
+const LEER: Record<"kalender" | "erledigt" | "liste" | "etikett" | "rahmen" | "glas", ReactNode> = {
   kalender: (
     <>
       <g className="emp-d">
@@ -258,6 +258,29 @@ const LEER: Record<"kalender" | "erledigt" | "liste" | "etikett", ReactNode> = {
         </g>
       </g>
       <circle pathLength="1" className="emp-pin" cx="80" cy="14" r="2.6" />
+    </>
+  ),
+  rahmen: (
+    <>
+      <g className="emp-sway origin-[80px_14px]">
+        <g className="emp-d">
+          <path pathLength="1" d="M80 16L50 40M80 16l30 24" />
+          <path pathLength="1" d="M42 40h76v66H42z" />
+          <path pathLength="1" className="emp-dot" d="M54 52h52v42H54z" />
+        </g>
+        <path className="emp-ac" pathLength="1" d="M52 50h8l-8 8zM108 50h-8l8 8zM52 96h8l-8-8zM108 96h-8l8-8z" />
+      </g>
+      <circle pathLength="1" className="emp-pin" cx="80" cy="14" r="2.6" />
+    </>
+  ),
+  glas: (
+    <>
+      <g className="emp-d">
+        <path pathLength="1" d="M20 104h120" />
+        <path pathLength="1" d="M34 64h46a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6V70a6 6 0 0 1 6-6z" />
+        <path pathLength="1" d="M86 60v38" />
+      </g>
+      <path className="emp-ac2" pathLength="1" d="M88 96c10-6 30-7 42-3 9 3 8 8-2 10-12 2-30 2-40-1-6-2-6-4 0-6z" />
     </>
   ),
 };

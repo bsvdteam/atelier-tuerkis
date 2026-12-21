@@ -55,11 +55,12 @@ export function lookUmschalten(knopf: HTMLElement) {
  * Kopf-Skript nicht, ohne Abgleich stünde auch bei gewähltem Papier-Look Türkis.
  */
 export function lookAbgleichen() {
+  // Gleiche Regel wie das Kopf-Skript (lib/kopfskripte.ts): Verwaltung immer Papier, sonst gespeicherte Wahl.
+  let papier = location.pathname.startsWith("/verwaltung");
   try {
-    if (localStorage.getItem(LOOK_KEY) !== "papier" || lesen() === "papier") return;
-  } catch {
-    return;
-  }
+    papier ||= localStorage.getItem(LOOK_KEY) === "papier";
+  } catch {}
+  if (!papier || lesen() === "papier") return;
   delete document.documentElement.dataset.theme;
   hoerer.forEach((f) => f());
 }

@@ -13,6 +13,7 @@ import { Karte } from "@/components/ui/Karte";
 import { rich } from "@/components/ui/rich";
 import { Scrib } from "@/components/ui/Scrib";
 import { Texte } from "@/components/ui/Texte";
+import { Leer } from "@/components/zustand/Leer";
 import { Link } from "@/i18n/navigation";
 import { BILDER } from "@/lib/bilder";
 import { kontakt, kursKarten, startbild, startKurse, startWerke } from "@/lib/data/repo";
@@ -297,11 +298,20 @@ export default async function StartPage() {
                   </Link>
                 </div>
               </div>
-              <div className="cards4">
-                {werke.map((w) => (
-                  <WerkKachel w={w} key={w.id} />
-                ))}
-              </div>
+              {werke.length > 0 ? (
+                <div className="cards4">
+                  {werke.map((w) => (
+                    <WerkKachel w={w} key={w.id} />
+                  ))}
+                </div>
+              ) : (
+                <Leer bild="etikett" titel={t("keineWerkeTitel")} text={t("keineWerkeText")}>
+                  <a className="btn btn-ghost" href={buildWhatsAppUrl(k.wa, t("waNeues"))} target="_blank" rel="noopener">
+                    <Ico n="whatsapp" s={14} />
+                    <span>{t("nachNeuemFragen")}</span>
+                  </a>
+                </Leer>
+              )}
             </div>
           </section>
           <section className="sec-tight" id="auszeit">

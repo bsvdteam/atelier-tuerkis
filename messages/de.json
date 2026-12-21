@@ -258,15 +258,45 @@
       "beschreibung": "Buchbinden, Papierschöpfen, Cyanotypie, Kartonage und Stempeln. Kurse für Kinder und Erwachsene, Kunst und Papierarbeiten im Atelier in Degersheim."
     },
     "nichtGefunden": {
-      "titel": "Diese Seite gibt es <em>nicht.</em>",
-      "text": "Vielleicht ist der Kurs vorbei oder der Link hat sich geändert. Von hier findest du alles wieder.",
+      "seitentitel": "Seite nicht gefunden",
+      "kopf": "Fehler 404",
+      "titel": "Dieses Bild hängt hier <em>nicht.</em>",
+      "text": "Vielleicht ist der Kurs vorbei, das Stück verkauft oder der Link hat sich geändert. Von hier findest du alles wieder.",
       "start": "Zur Startseite",
-      "kurse": "Alle Kurse"
+      "kurse": "Alle Kurse",
+      "etikett": {
+        "von": "Atelier Türkis",
+        "werk": "Ohne Titel",
+        "nr": "(404)",
+        "technik": "Fotoecken auf leerer Wand, {jahr}",
+        "masse": "Masse variabel"
+      },
+      "wegeTitel": "Vielleicht suchst du",
+      "wege": {
+        "kurse": "Alle Termine auf einen Blick.",
+        "kreativwerkstatt": "Jeden Mittwoch für Kinder.",
+        "shop": "Handgemachtes aus dem Atelier."
+      },
+      "waText": "Nichts dabei?",
+      "waLink": "Frag uns per WhatsApp",
+      "waNachricht": "Hallo Atelier Türkis, ich habe auf eurer Website etwas gesucht und nicht gefunden:\n\n"
     },
     "fehler": {
-      "titel": "Da ist etwas schiefgelaufen.",
-      "text": "Bitte versuch es nochmals. Wenn es nicht klappt, schreib uns kurz per WhatsApp.",
-      "nochmal": "Nochmals versuchen"
+      "seitentitel": "Kurz verlaufen",
+      "kopf": "Kleiner Fehler",
+      "titel": "Da ist uns etwas <em>verlaufen.</em>",
+      "text": "Ein Fehler auf unserer Seite, nicht bei dir. Meistens klappt es beim zweiten Versuch. Wenn nicht, schreib uns kurz.",
+      "nochmal": "Nochmals versuchen",
+      "start": "Zur Startseite",
+      "melden": "Per WhatsApp melden",
+      "code": "Fehlercode",
+      "etikett": {
+        "von": "Atelier Türkis",
+        "werk": "Kleines Missgeschick",
+        "technik": "Wasser auf Papier, {jahr}",
+        "masse": "Trocknet gleich wieder"
+      },
+      "waNachricht": "Hallo Atelier Türkis, auf eurer Website kam ein Fehler.\n\nSeite: {seite}\nFehlercode: {code}"
     }
   },
   "kurse": {
@@ -314,7 +344,9 @@
     "kursAnfragen": "Kurs anfragen",
     "auswahlZuruecksetzen": "Auswahl zurücksetzen",
     "gruppeTitel": "Für eure Gruppe",
-    "gruppeText": "Für Geburtstage, Vereine oder Teams planen wir einen eigenen Termin."
+    "gruppeText": "Für Geburtstage, Vereine oder Teams planen wir einen eigenen Termin.",
+    "keineKurseTitel": "Die nächsten Kurse planen wir gerade.",
+    "keineKurseText": "Bald stehen hier neue Termine. Für kleine Gruppen finden wir gerne einen eigenen."
   },
   "kurs": {
     "brotkrumen": "Brotkrumen",
@@ -375,7 +407,24 @@
     "linkKopieren": "Link kopieren",
     "terminVorbei": "Dieser Termin ist vorbei.",
     "anfragen": "Anfragen",
-    "waVorbei": "Hallo Atelier Türkis, ich interessiere mich für den Kurs «{kurs}». Wann findet er das nächste Mal statt?"
+    "waVorbei": "Hallo Atelier Türkis, ich interessiere mich für den Kurs «{kurs}». Wann findet er das nächste Mal statt?",
+    "weg": {
+      "seitentitel": "Kurs nicht gefunden",
+      "kopf": "Termin vorbei",
+      "titel": "Diesen Kurs gibt es <em>nicht mehr.</em>",
+      "text": "Er ist vorbei oder der Link hat sich geändert. Diese Kurse stehen als Nächstes an.",
+      "textOhne": "Er ist vorbei oder der Link hat sich geändert. Die nächsten Termine schreiben wir gerade aus.",
+      "alleKurse": "Alle Kurse",
+      "anfragen": "Kurs anfragen",
+      "etikett": {
+        "von": "Atelier Türkis",
+        "werk": "Vergangene Tage",
+        "technik": "Abreisskalender, {jahr}",
+        "masse": "Ein Blatt fehlt"
+      },
+      "mehr": "Als Nächstes",
+      "mehrTitel": "Bald im <em>Atelier</em>"
+    }
   },
   "start": {
     "atelier": "Atelier",
@@ -479,7 +528,11 @@
     "googleMaps": "Google Maps",
     "appleKarten": "Apple Karten",
     "n": "N",
-    "bahnhof": "Bahnhof"
+    "bahnhof": "Bahnhof",
+    "keineWerkeTitel": "Gerade ist alles vergeben.",
+    "keineWerkeText": "Neue Stücke entstehen laufend im Atelier. Frag uns gerne, was gerade in Arbeit ist.",
+    "nachNeuemFragen": "Nach Neuem fragen",
+    "waNeues": "Hallo Atelier Türkis, habt ihr bald wieder neue Stücke? Mich interessiert:\n\n"
   },
   "techniken": {
     "techniken": "Techniken",
@@ -747,7 +800,8 @@
     "weniger": "CHF {n} weniger",
     "waAnmelden": "Hallo Atelier Türkis, ich möchte mein Kind für die Kreativwerkstatt anmelden:\n\n{termine}\n\nName des Kindes: \nAlter: ",
     "waFrage": "Hallo Atelier Türkis, ich habe eine Frage zur Kreativwerkstatt:\n\n",
-    "entfernen": "{termin} entfernen"
+    "entfernen": "{termin} entfernen",
+    "keineTermineTitel": "Die nächsten Mittwoche planen wir gerade."
   },
   "anfrage": {
     "anfrage": "Anfrage",
@@ -832,12 +886,13 @@
     "perWhatsappSenden": "Per WhatsApp senden",
     "uebersichtZu": "Übersicht einklappen",
     "uebersichtAuf": "Übersicht ausklappen",
-    "keineKurse": "Gerade ist kein Termin ausgeschrieben. Frag gerne einen eigenen Kurs an.",
+    "keineKurse": "Wünsch dir einen eigenen Kurs: Technik und Zeit wählst du selbst.",
     "waDirekt": "Hallo Atelier Türkis, ich habe eine Frage:\n\n",
     "vorschau": "So kommt deine Nachricht an",
     "waKurs": "Hallo Atelier Türkis, ich möchte mich für einen Kurs anmelden:\n\n{angaben}",
     "waEigen": "Hallo Atelier Türkis, ich möchte einen eigenen Kurs anfragen:\n\n{angaben}",
-    "waGruss": "Liebe Grüsse"
+    "waGruss": "Liebe Grüsse",
+    "keineKurseTitel": "Gerade ist kein Termin ausgeschrieben."
   },
   "shop": {
     "shop": "Shop",
@@ -890,7 +945,11 @@
       "titel": "Shop",
       "beschreibung": "Notizbücher, Schachteln, Cyanotypien und Karten, von Hand gemacht im Atelier Türkis in Degersheim. Direkt bei uns anfragen, abholen oder schicken lassen."
     },
-    "von": "von {name}"
+    "von": "von {name}",
+    "leerTitel": "Gerade ist alles vergeben.",
+    "leerText": "Neue Stücke entstehen laufend im Atelier. Schau bald wieder vorbei oder frag uns, was gerade in Arbeit ist.",
+    "nachNeuemFragen": "Nach Neuem fragen",
+    "waNeues": "Hallo Atelier Türkis, habt ihr bald wieder neue Stücke? Mich interessiert:\n\n"
   },
   "werk": {
     "brotkrumen": "Brotkrumen",
@@ -938,7 +997,25 @@
       "stempeln": "Dein eigener <em>Stempel</em>",
       "papier": "Dein eigenes <em>Papier</em>"
     },
-    "techniken": "Mehr über {technik}"
+    "techniken": "Mehr über {technik}",
+    "weg": {
+      "seitentitel": "Werk nicht mehr da",
+      "kopf": "Nicht mehr im Shop",
+      "titel": "Dieses Stück hat ein <em>Zuhause</em> gefunden.",
+      "text": "Es ist verkauft oder nicht mehr im Shop. Vielleicht gefällt dir eines von diesen.",
+      "textOhne": "Es ist verkauft oder nicht mehr im Shop. Neue Stücke entstehen laufend im Atelier.",
+      "zumShop": "Zum Shop",
+      "anfragen": "Nach Neuem fragen",
+      "waNachricht": "Hallo Atelier Türkis, habt ihr bald wieder neue Stücke? Mich interessiert:\n\n",
+      "etikett": {
+        "von": "Atelier Türkis",
+        "werk": "Ohne Titel",
+        "technik": "Leerer Rahmen, {jahr}",
+        "punkt": "Vergeben"
+      },
+      "mehr": "Aus dem Atelier",
+      "mehrTitel": "Noch <em>zu haben</em>"
+    }
   },
   "atelier": {
     "atelier": "Atelier",
@@ -2285,6 +2362,19 @@
       "seite": "Diese Seite gibt es nicht.",
       "zurUebersicht": "Zur Übersicht"
     },
-    "chf": "CHF"
+    "chf": "CHF",
+    "weg": {
+      "kopf": "Nicht gefunden",
+      "titel": "Diese Seite gibt es nicht.",
+      "text": "Vielleicht ein alter Link. Links in der Leiste findest du alles, was du bearbeiten kannst.",
+      "zurUebersicht": "Zur Übersicht"
+    },
+    "absturz": {
+      "kopf": "Kleiner Fehler",
+      "titel": "Da ist etwas schiefgelaufen.",
+      "text": "Was schon gespeichert ist, bleibt gespeichert. Versuch es nochmals. Wenn es bleibt, gib den Fehlercode weiter.",
+      "nochmal": "Nochmals versuchen",
+      "code": "Fehlercode {code}"
+    }
   }
 }

@@ -44,6 +44,8 @@
 @import "../styles/seiten/gutscheine.tuerkis.css" layer(components);
 @import "../styles/seiten/recht.tuerkis.css" layer(components);
 @import "../styles/feinschliff.css" layer(components);
+/* Fehlerseiten und Hinweisseiten (404, Fehler, Kurs vorbei, Werk vergeben) */
+@import "../styles/zustaende.css" layer(components);
 @import "../styles/mobil.css" layer(components);
 
 @layer components {

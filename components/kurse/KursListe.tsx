@@ -238,16 +238,19 @@ export function KursListe({ karten, filter: f }: { karten: KursKarte[]; filter: 
                   </g>
                 </svg>
               </span>
-              <p className="serif emp-title">{t("leerTitel")}</p>
-              <p className="emp-text">{t("leerText")}</p>
+              {/* Gar keine Kurse: nichts zum Zurücksetzen, nur der Weg zur Anfrage. */}
+              <p className="serif emp-title">{t(karten.length ? "leerTitel" : "keineKurseTitel")}</p>
+              <p className="emp-text">{t(karten.length ? "leerText" : "keineKurseText")}</p>
               <div className="emp-act">
                 <Link className="btn btn-tq" href="/anfrage">
                   <span>{t("kursAnfragen")}</span>
                   <Ico n="pfeil" s={14} />
                 </Link>
-                <button type="button" className="tl" onClick={zurueck}>
-                  <span>{t("auswahlZuruecksetzen")}</span>
-                </button>
+                {karten.length > 0 && (
+                  <button type="button" className="tl" onClick={zurueck}>
+                    <span>{t("auswahlZuruecksetzen")}</span>
+                  </button>
+                )}
               </div>
             </div>
           )}

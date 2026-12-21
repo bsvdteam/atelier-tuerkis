@@ -223,3 +223,30 @@ Fix:      components/ui/InlineSkript.tsx (Client-Komponente): auf dem Server typ
           im Browser "text/plain", suppressHydrationWarning. So steht es in der Next-16-Anleitung
           "Preventing flash before hydration".
 Takeaway: Skripte, die vor dem ersten Bild laufen müssen, immer über InlineSkript einbinden.
+
+### [2026-12-21] — Turbopack — fehlgeschlagener CSS-@import bleibt im Cache
+Context:  `@import "../styles/zustaende.css"` geschrieben, bevor die Datei existierte.
+Finding:  "Can't resolve" blieb auch nach Anlegen der Datei, touch und Neustart des Dev-Servers.
+Fix:      Inhalt von app/globals.css ändern (z. B. Kommentarzeile), dann löst Turbopack neu auf.
+Takeaway: CSS-Datei immer zuerst anlegen, dann importieren.
+
+### [2026-12-21] — SVG — pathLength + vector-effect:non-scaling-stroke zerreisst skalierte Linien
+Context:  Strich-Zeichen-Animation (stroke-dasharray mit pathLength="1") in grösserer Zeichnung.
+Finding:  Mit non-scaling-stroke rechnet der Browser die Strichlänge in Bildschirm-Pixeln, pathLength
+          gilt aber in Nutzer-Einheiten. Bei Skalierung ≠ 1 brechen Rechtecke mittendrin ab.
+Fix:      In .zs-wand vector-effect:none und stroke-width im viewBox-Mass.
+Takeaway: .emp-Zeichnungen nur in Originalgrösse; grössere Zeichnungen ohne non-scaling-stroke.
+
+### [2026-12-21] — Next 16 — global-not-found greift nicht bei [locale] als Wurzel
+Context:  /foo.php zeigte die schwarze Standard-404 von Next.
+Finding:  [locale] passt auf jede erste Adressstufe, es gibt also nie eine "nicht zugeordnete" Adresse.
+          Der Proxy-Matcher liess Adressen mit Punkt aus, darum kam kein Locale-Präfix dazu.
+          dynamicParams=false auf [locale] würde jede Unterseite zur 404 machen.
+Fix:      Matcher erweitert (nur Assets ausgenommen), Adressen mit Punkt landen in (site)/[...rest].
+Takeaway: Neue Asset-Ordner in proxy.ts im Matcher ausnehmen, sonst laufen sie durch next-intl.
+
+### [2026-12-21] — Next 16 — global-error.tsx wird auf jeder Seite mitgeladen
+Context:  global-error importierte messages/de.json direkt.
+Finding:  Der Chunk (92 KB) stand in jeder Seite (geprüft in .next/server/app/de/kurse.html).
+Fix:      Texte per dynamic import() erst im Fehlerfall laden.
+Takeaway: In global-error.tsx nichts Grosses statisch importieren.

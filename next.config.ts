@@ -40,6 +40,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       ...ALTE_ADRESSEN.map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Ältere Browser fragen ohne Nachsehen nach /favicon.ico; das Symbol liegt als SVG vor.
+      { source: "/favicon.ico", destination: "/icon.svg", permanent: true },
       { source: "/en", destination: "/", permanent: false },
       { source: "/en/:rest*", destination: "/:rest*", permanent: false },
     ];
