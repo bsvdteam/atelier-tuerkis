@@ -5,6 +5,29 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-21] HANDY-NEUGESTALTUNG · Menü, Hintergrund, Footer, Anfrage (Branch claude/mobil-c96303)
+--------------------------------------------------------------------------------
+- Kopfleiste bis 1100 px: eine Kapsel in der Mitte (Zeichen, Schriftzug, dunkler Menüknopf), beim
+  Runterscrollen gleitet sie auf Zeichen und Knopf zusammen. Menü neu als Karte unter der Kapsel:
+  Kurse, Kreativwerkstatt, Shop, Atelier gross und mittig, der Rest klein zweispaltig, unten WhatsApp,
+  Klang, Look. Klappt auf wie das Desktop-Megamenü und gleitet auch beim Schliessen (bleibt im DOM,
+  inert wenn zu). Querformat zweispaltig. Altes Vollbild-Blatt (.sheet) im Header entfernt.
+- Hintergrund ohne Kanten: Aquarell gespiegelt über oben und unten hinaus (beim Überziehen), unter der
+  Fusszeile deren Farbe (box-shadow). Statusleiste/theme-color folgen auf Handy der Farbe am oberen
+  Rand (lib/client/kante.ts), über der Fusszeile dunkel. Desktop unverändert.
+- Intro auf Handy absolut statt fixiert: iOS-Safari zeichnete es nicht unter der Adressleiste.
+  Scrollen überspringt es.
+- Footer Handy: Knöpfe gleich breit, Skulptur 400 px, Kontakt zuerst (WhatsApp/Instagram als Knöpfe,
+  Elena und Marianne getrennt), Jetzt-Karte ohne doppelte Adresse, Rechtliches mittig.
+- Anfrage Handy: Umschalter nebeneinander, Schrittname sichtbar, Techniken zweispaltig (92 statt
+  150 px), unten nur Zurück/Weiter, Übersicht-Liste ausgeblendet (letzter Schritt zeigt die Vorschau).
+- Kursseite Handy: Kursleitung mit kleinem Porträt neben Name statt bildschirmbreit.
+- Geprüft: 390x844, 844x390, 1050, 1280 (Desktop gleich), tsc, eslint, build.
+
+OPEN (next): Auf echtem iPhone prüfen: Statusleiste oben, Überziehen oben/unten, Intro bis unten,
+  Menü auf/zu. Übrige Seiten (Atelier, Räume, Firmen, Gutscheine, Werk) auf dem Handy feinschleifen.
+
+--------------------------------------------------------------------------------
 [2026-12-21] KONTAKT JE PERSON · Elena und Marianne überall mit Nummer und E-Mail
 --------------------------------------------------------------------------------
 - contact = { addr, insta, personen: { elena: {tel, mail}, marianne: {tel, mail} } }. lib/kontakt.ts

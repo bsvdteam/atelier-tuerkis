@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { cookiesLaden } from "@/lib/client/cookies";
 import { introVerbraucht } from "@/lib/client/intro";
+import { kanteBeobachten } from "@/lib/client/kante";
 import { klangLaden, snd, type Klang } from "@/lib/client/klang";
 
 const ZEIGER = "a, button, label, input, textarea, [data-cursor]";
@@ -25,6 +26,9 @@ export function Effekte() {
     document.addEventListener("pointerdown", down, true);
     return () => document.removeEventListener("pointerdown", down, true);
   }, []);
+
+  // Handy und Tablet: Statusleiste und Überziehen in der Farbe des Aquarells am oberen Rand (lib/client/kante.ts).
+  useEffect(() => kanteBeobachten(), []);
 
   // Das Aquarell wandert über die ganze Seitenlänge einmal von oben nach unten.
   useEffect(() => {

@@ -34,7 +34,9 @@ const ANGEBOT: { href: string; ico: IcoName; key: string }[] = [
   { href: "/firmen", ico: "koffer", key: "firmen" },
   { href: "/gutscheine", ico: "geschenk", key: "gutscheine" },
 ];
-const MOBIL = ["kurse", "kreativwerkstatt", "techniken", "shop", "atelier", "auszeit", "raeume", "firmen", "gutscheine", "anfrage"];
+// Handy-Menü: die vier Hauptwege gross, der Rest klein darunter
+const HAUPT = ["kurse", "kreativwerkstatt", "shop", "atelier"];
+const NEBEN = ["techniken", "auszeit", "raeume", "firmen", "gutscheine", "anfrage"];
 const gehoertZu = (pfad: string, basen: string[]) => basen.some((b) => pfad === b || pfad.startsWith(`${b}/`));
 
 /** Kopfleiste mit drei Zuständen: offen (oben), kompakt (runterscrollen), Pille (hochscrollen). */
@@ -138,7 +140,7 @@ export function Header({ techniken, naechster, waHallo }: HeaderDaten) {
   };
 
   return (
-    <header className={clsx("nav-wrap", menu ? "is-open is-pill" : `is-${modus}`)}>
+    <header className={clsx("nav-wrap", menu ? "is-open is-pill" : mobil ? "is-mm is-pill" : `is-${modus}`)}>
       <div className="nav-bar">
         <nav
           className="nav"
@@ -220,8 +222,18 @@ export function Header({ techniken, naechster, waHallo }: HeaderDaten) {
               <span>{t("kursFinden")}</span>
               <Ico n="pfeil" s={13} />
             </Link>
-            <button type="button" className="menu-btn" aria-label={t("menueOeffnen")} aria-expanded={mobil} onClick={() => setMobilAuf(pfad)}>
-              <Ico n="menue" s={18} />
+            <button
+              type="button"
+              className="menu-btn"
+              aria-label={t(mobil ? "menueSchliessen" : "menueOeffnen")}
+              aria-expanded={mobil}
+              aria-controls="handy-menue"
+              onClick={() => setMobilAuf(mobil ? null : pfad)}
+            >
+              <span className="burger" aria-hidden="true">
+                <i />
+                <i />
+              </span>
             </button>
           </div>
           <div className="mega" onMouseEnter={() => clearTimeout(timer.current)} onMouseLeave={() => spaeter(null, 260)} onClick={gleicheSeite}>
@@ -325,42 +337,59 @@ export function Header({ techniken, naechster, waHallo }: HeaderDaten) {
         </nav>
       </div>
       <div className="scrim" onMouseEnter={zuSanft} onClick={() => oeffnen(null)} aria-hidden="true" />
-      {mobil && (
-        <div className="sheet" role="dialog" aria-modal="true" aria-label={t("hauptnavigation")} onClick={gleicheSeite}>
-          <div className="sheet-top">
-            <Link className="brand" href="/">
-              <Marke />
-              <span className="brand-text">
-                <span className="brand-a">{t("nav.atelier")}</span>
-                <span className="brand-b serif">{t("tuerkis")}</span>
-              </span>
-            </Link>
-            <button type="button" className="sheet-x" aria-label={t("menueSchliessen")} onClick={() => setMobilAuf(null)} autoFocus>
-              <Ico n="schliessen" s={18} />
-            </button>
-          </div>
-          <div>
-            {MOBIL.map((x, i) => (
-              <Link className="sheet-l" href={`/${x}`} style={{ "--i": i }} aria-current={gehoertZu(pfad, [`/${x}`]) ? "page" : undefined} key={x}>
-                <span className="label">{String(i + 1).padStart(2, "0")}</span>
+      {/* Handy und Tablet: Die Karte klappt unter der Kapsel auf. Sie bleibt im DOM, damit auch das Schliessen gleitet. */}
+      <div className="mm-scrim" onClick={() => setMobilAuf(null)} aria-hidden="true" />
+      <nav id="handy-menue" className="mm" aria-label={t("hauptnavigation")} inert={!mobil} onClick={gleicheSeite}>
+        <ul className="mm-haupt">
+          {HAUPT.map((x, i) => (
+            <li style={{ "--i": i }} key={x}>
+              <Link href={`/${x}`} aria-current={gehoertZu(pfad, [`/${x}`]) ? "page" : undefined}>
                 <span className="serif">{t(`nav.${x}`)}</span>
               </Link>
-            ))}
-          </div>
-          <div className="sheet-foot">
-            <a className="btn btn-tq btn-block" href={waHallo} target="_blank" rel="noopener">
-              <Ico n="whatsapp" s={15} />
-              <span>{t("whatsappSchreiben")}</span>
-            </a>
-            <button type="button" className="btn btn-ghost btn-block" onClick={klangUmschalten} data-snd="none">
-              <span>{t(klang ? "klangAn" : "klangAus")}</span>
-            </button>
-            <button type="button" className="btn btn-ghost btn-block" onClick={(e) => lookUmschalten(e.currentTarget)} data-snd="none">
-              <span>{t(tuerkis ? "papierAnsicht" : "tuerkisAnsicht")}</span>
-            </button>
-          </div>
+            </li>
+          ))}
+        </ul>
+        <ul className="mm-neben">
+          {NEBEN.map((x, i) => (
+            <li style={{ "--i": i + HAUPT.length }} key={x}>
+              <Link href={`/${x}`} aria-current={gehoertZu(pfad, [`/${x}`]) ? "page" : undefined}>
+                {t(`nav.${x}`)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mm-fuss" style={{ "--i": HAUPT.length + NEBEN.length }}>
+          <a className="btn btn-tq" href={waHallo} target="_blank" rel="noopener">
+            <Ico n="whatsapp" s={15} />
+            <span>{t("whatsappSchreiben")}</span>
+          </a>
+          <button
+            type="button"
+            className={clsx("mm-rund", klang && "is-on")}
+            onClick={klangUmschalten}
+            aria-label={t(klang ? "klangAusschalten" : "klangEinschalten")}
+            aria-pressed={klang}
+            data-snd="none"
+          >
+            <span className="snd-bars">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          </button>
+          <button
+            type="button"
+            className={clsx("mm-rund thm", tuerkis && "is-tq")}
+            onClick={(e) => lookUmschalten(e.currentTarget)}
+            aria-label={t(tuerkis ? "zurPapierAnsicht" : "zurTuerkisAnsicht")}
+            aria-pressed={tuerkis}
+            data-snd="none"
+          >
+            <Blume />
+          </button>
         </div>
-      )}
+      </nav>
     </header>
   );
 }

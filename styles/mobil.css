@@ -13,6 +13,39 @@
  *  - Jede Bewegung hier respektiert prefers-reduced-motion.
  */
 
+/* ------------------------------------------------------------------ Hintergrund ohne Kanten */
+/* Beim Überziehen (Gummiband in Safari) zog die Seite samt fixiertem Aquarell nach, oben und unten
+   erschien eine flache Farbfläche mit harter Kante. Jetzt setzt sich das Aquarell gespiegelt fort,
+   unter der Fusszeile deren Farbe. In Ruhe ist nichts davon sichtbar, auch nicht auf Desktop.
+   Die Farbe der Statusleiste folgt dem Aquarell (lib/client/kante.ts). */
+html[data-theme="tuerkis"] .tq-bg {
+  overflow: visible;
+  clip-path: inset(-100vh 0);
+}
+html[data-theme="tuerkis"] .tq-bg i::before,
+html[data-theme="tuerkis"] .tq-bg i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  transform: scaleY(-1);
+}
+html[data-theme="tuerkis"] .tq-bg i::before {
+  bottom: 100%;
+}
+html[data-theme="tuerkis"] .tq-bg i::after {
+  top: 100%;
+}
+html[data-theme="tuerkis"] .tq-bg b {
+  inset: -100vh 0;
+}
+/* Schatten zählt nicht zur Scrollhöhe. Er beginnt unter den runden Ecken. */
+.foot {
+  box-shadow: 0 calc(100vh + 40px) 0 100vh var(--deep);
+}
+
 /* Nur auf dem Handy vorhanden: Filterknopf und Filterblatt der Kursliste */
 .f-fab,
 .f-sheet-h,
@@ -22,25 +55,108 @@
 }
 
 /* ------------------------------------------------------------------ Kopfleiste */
-@media (max-width: 1000px) {
-  /* Der Schriftzug wurde abgeschnitten ("Türk"), weil Logo- und Knopfbereich je die halbe Breite bekamen */
-  .brand-w {
-    flex: 1 1 auto;
+/* Handy und Tablet (bis 1100 px, wo das Design zum Menüknopf wechselt): eine Kapsel in der Mitte,
+   in jedem Zustand gleich gebaut. Ihre Breite folgt dem Inhalt, so gleitet sie beim Runterscrollen
+   auf Zeichen und Menüknopf zusammen und beim Hochscrollen wieder auf. */
+.mm,
+.mm-scrim {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .nav-bar {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
   }
+  .nav-wrap .nav-bar .nav,
+  .nav-wrap.is-mini .nav:not(:hover):not(:focus-within) {
+    width: auto;
+    max-width: none;
+    height: 56px;
+    margin: 12px auto 0;
+    padding: 0 6px 0 8px;
+    gap: 4px;
+    border-radius: 999px;
+    background: rgba(246, 244, 239, 0.82);
+    border-color: rgba(21, 32, 31, 0.08);
+    box-shadow:
+      0 22px 50px -28px rgba(14, 53, 55, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+  html[data-theme="tuerkis"] .nav-wrap .nav-bar .nav {
+    background: rgba(255, 253, 247, 0.74);
+    box-shadow:
+      0 22px 50px -28px rgba(11, 51, 52, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+  }
+  .brand-w,
   .nav-end {
-    flex: 0 0 auto;
+    flex: none;
+  }
+  .brand {
+    padding: 6px 12px 6px 0;
+  }
+  .nav-wrap .nav-cta {
+    display: none;
+  }
+  .mark-ring {
+    opacity: 1;
   }
   .menu-btn {
     width: 44px;
     height: 44px;
+    border: 0;
+    background: var(--tq);
+    color: var(--paper);
+    transition:
+      background-color 0.4s,
+      transform 0.5s var(--ease);
+  }
+  .menu-btn:active {
+    transform: scale(0.94);
+  }
+  /* Zwei Striche, die sich beim Öffnen zum Kreuz drehen */
+  .burger {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 9px;
+  }
+  .burger i {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      top 0.5s var(--ease),
+      transform 0.5s var(--ease);
+  }
+  .burger i:first-child {
+    top: 0;
+  }
+  .burger i:last-child {
+    top: calc(100% - 1.5px);
+  }
+  .is-mm .burger i {
+    top: calc(50% - 0.75px);
+  }
+  .is-mm .burger i:first-child {
+    transform: rotate(45deg);
+  }
+  .is-mm .burger i:last-child {
+    transform: rotate(-45deg);
   }
 }
 
 /* Querformat mit Kamera-Aussparung: Inhalte nicht unter die Aussparung legen (viewport-fit=cover) */
 @media (max-width: 1000px) and (orientation: landscape) {
   .wrap,
-  .wrap-wide,
-  .nav-bar {
+  .wrap-wide {
     padding-left: max(20px, env(safe-area-inset-left));
     padding-right: max(20px, env(safe-area-inset-right));
   }
@@ -55,65 +171,219 @@
 }
 
 /* ------------------------------------------------------------------ Handy-Menü */
-@media (max-width: 1000px) {
-  .sheet {
-    padding: max(16px, env(safe-area-inset-top))
-      max(20px, env(safe-area-inset-right))
-      max(20px, env(safe-area-inset-bottom))
-      max(20px, env(safe-area-inset-left));
+/* Eine Karte unter der Kapsel statt eines bildschirmfüllenden Blatts mit zehn gleich lauten Zeilen.
+   Sie klappt auf wie das Megamenü auf Desktop (Clip von oben, Inhalt steigt nach), aus der Mitte heraus.
+   Vier Hauptwege gross, der Rest klein, unten WhatsApp, Klang und Look. */
+@media (max-width: 1100px) {
+  .nav-wrap .nav-bar {
+    z-index: 3;
+  }
+  .mm-scrim {
+    display: block;
+    position: fixed;
+    inset: -20vh 0;
+    z-index: 1;
+    background: rgba(14, 53, 55, 0.2);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.5s var(--ease),
+      visibility 0s linear 0.5s;
+  }
+  .is-mm .mm-scrim {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.5s var(--ease),
+      visibility 0s;
+  }
+  .mm {
+    position: fixed;
+    z-index: 2;
+    top: 78px;
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    display: flex;
+    flex-direction: column;
+    max-width: 440px;
+    max-height: calc(100vh - 90px);
+    max-height: calc(100dvh - 90px);
+    margin-inline: auto;
+    padding: 22px 22px 18px;
+    overflow-y: auto;
     overscroll-behavior: contain;
+    border-radius: 30px;
+    background: rgba(250, 248, 243, 0.94);
+    border: 1px solid rgba(21, 32, 31, 0.08);
+    box-shadow:
+      0 50px 90px -50px rgba(14, 53, 55, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    -webkit-backdrop-filter: blur(24px) saturate(1.3);
+    backdrop-filter: blur(24px) saturate(1.3);
+    clip-path: inset(0 calc(50% - 60px) 100% calc(50% - 60px) round 30px);
+    transform: translateY(-10px);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.3s,
+      visibility 0s linear 0.45s;
   }
-  .sheet-top {
-    margin-bottom: 18px;
+  .is-mm .mm {
+    clip-path: inset(0 0 0 0 round 30px);
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      clip-path 0.75s var(--ease),
+      transform 0.75s var(--ease),
+      opacity 0.25s,
+      visibility 0s;
   }
-  .sheet-l {
+  html[data-theme="tuerkis"] .mm {
+    background: rgba(255, 253, 247, 0.86);
+    box-shadow:
+      0 50px 90px -50px rgba(11, 51, 52, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  .mm ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .is-mm .mm :is(li, .mm-fuss) {
+    animation: mIn 0.7s var(--ease) both;
+    animation-delay: calc(var(--i) * 35ms + 120ms);
+  }
+  .mm a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Hauptwege: gross, mittig, mit Luft */
+  .mm-haupt a {
+    display: flex;
     align-items: center;
-    min-height: 48px;
-    padding: 6px 0;
+    justify-content: center;
+    min-height: 60px;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    transition:
+      color 0.3s,
+      opacity 0.3s;
   }
-  .sheet-l .serif {
-    font-size: clamp(26px, 7.6vw, 32px);
+  .mm-haupt a:active {
+    opacity: 0.55;
   }
-  /* Die aktuelle Seite ist erkennbar */
-  .sheet-l[aria-current="page"] .serif {
+  .mm :is(.mm-haupt, .mm-neben) a[aria-current="page"] {
+    color: var(--tq);
+  }
+  .mm-haupt a[aria-current="page"] .serif {
     font-style: italic;
-    color: var(--tq);
   }
-  .sheet-l[aria-current="page"] .label {
-    color: var(--tq);
-  }
-  /* WhatsApp breit, Klang und Look nebeneinander: alles passt ohne Scrollen auf einen Bildschirm */
-  .sheet-foot {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 10px;
-    padding-top: 20px;
-  }
-  .sheet-foot > :first-child {
-    grid-column: 1 / -1;
-  }
-  .sheet-foot .btn {
-    height: 48px;
-  }
-}
-/* Handy quer: Menü zweispaltig, die Knöpfe in einer Reihe */
-@media (max-width: 1000px) and (orientation: landscape) and (max-height: 520px) {
-  .sheet-top {
-    margin-bottom: 8px;
-  }
-  .sheet-top + div {
+  /* Der Rest: klein, zweispaltig, unter einem feinen Strich */
+  .mm-neben {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 40px;
+    margin-top: 14px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid var(--line);
   }
-  .sheet-l .serif {
-    font-size: 24px;
+  .mm-neben a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font-size: 14px;
+    color: var(--mute);
+    text-align: center;
+    transition: color 0.3s;
   }
-  .sheet-foot {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .mm-neben a:active {
+    color: var(--ink);
   }
-  .sheet-foot > :first-child {
-    grid-column: auto;
+  .mm-fuss {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .mm-fuss .btn {
+    flex: 1 1 auto;
+    height: 50px;
+  }
+  .mm-rund {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--mute);
+    cursor: pointer;
+    transition:
+      border-color 0.4s,
+      color 0.4s;
+  }
+  .mm-rund.is-on {
+    color: var(--tq);
+  }
+  .mm-rund.is-on .snd-bars i {
+    animation: eq 1.2s ease-in-out infinite;
+  }
+  .mm-rund.is-on .snd-bars i:nth-child(2) {
+    animation-delay: -0.4s;
+  }
+  .mm-rund.is-on .snd-bars i:nth-child(3) {
+    animation-delay: -0.8s;
+  }
+  .mm-rund.is-on .snd-bars i:nth-child(4) {
+    animation-delay: -0.2s;
+  }
+}
+/* Kleine Handys (iPhone SE): etwas enger, damit alles ohne Scrollen passt */
+@media (max-width: 1100px) and (max-height: 700px) {
+  .mm-haupt a {
+    min-height: 52px;
+    font-size: 28px;
+  }
+}
+/* Handy quer: Hauptwege links, der Rest rechts */
+@media (max-width: 1100px) and (orientation: landscape) and (max-height: 520px) {
+  .nav-wrap .nav-bar .nav,
+  .nav-wrap.is-mini .nav:not(:hover):not(:focus-within) {
+    height: 50px;
+    margin-top: 8px;
+  }
+  .mm {
+    top: 66px;
+    max-width: 620px;
+    max-height: calc(100dvh - 74px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 28px;
+    padding: 14px 20px;
+  }
+  .mm-haupt {
+    grid-row: 1 / 3;
+  }
+  .mm-haupt a {
+    min-height: 48px;
+    font-size: 26px;
+  }
+  .mm-neben {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: 0;
+  }
+  .mm-fuss {
+    align-self: end;
   }
 }
 
@@ -182,35 +452,152 @@
 }
 
 /* ------------------------------------------------------------------ Fusszeile */
+/* Handy: Vorher drei Bildschirme lang, Adresse doppelt, rechtliche Links ungeordnet.
+   Jetzt: Gruss mit zwei gleich breiten Knöpfen, kleinere Skulptur, Kontakt als Knopf-Raster,
+   die Jetzt-Karte, die Links zweispaltig, unten alles mittig. */
 @media (max-width: 720px) {
+  .foot {
+    border-radius: 24px 24px 0 0;
+  }
   .foot-head {
-    padding: 72px 0 48px;
+    gap: 18px;
+    padding: 64px 0 36px;
+  }
+  .foot-q {
+    font-size: 46px;
+  }
+  .foot-head p {
+    font-size: 15px;
+    margin-bottom: 22px;
+  }
+  .foot-head .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .foot-head .actions .btn {
+    justify-content: center;
+    height: 50px;
+    padding-inline: 12px;
+  }
+  .foot .sculpt {
+    height: 400px;
+    margin: 0 0 44px;
+    border-radius: 22px;
   }
   .foot-cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 36px 16px;
-    padding: 40px 0 36px;
+    gap: 0 16px;
+    padding: 0 0 36px;
   }
-  .foot-cols > :nth-child(n + 3) {
+  /* Kontakt zuerst: Name und Adresse, WhatsApp und Instagram als Knöpfe, darunter die beiden Personen */
+  .foot-cols > .fcol:nth-child(3) {
+    order: -2;
     grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .foot-cols > .fcol:nth-child(3) > span {
+    grid-column: 1 / -1;
+  }
+  .foot-cols > .fcol:nth-child(3) > span:not(.label, .m) {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .foot-cols > .fcol:nth-child(3) > .m {
+    margin: -6px 0 8px;
+    padding: 0;
+    font-size: 14px;
+  }
+  .foot-cols > .fcol:nth-child(3) > a {
+    order: 1;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 10px;
+    border: 1px solid rgba(232, 241, 239, 0.16);
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 1;
+    white-space: nowrap;
+    transition:
+      background-color 0.3s,
+      border-color 0.3s;
+  }
+  .foot-cols > .fcol:nth-child(3) > a:only-of-type {
+    grid-column: 1 / -1;
+  }
+  .foot-cols > .fcol:nth-child(3) > a:active {
+    background: rgba(232, 241, 239, 0.08);
+    opacity: 1;
+  }
+  .foot-cols > .fcol:nth-child(3) > .kp {
+    order: 2;
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(232, 241, 239, 0.1);
+  }
+  .foot-cols > .fcol:nth-child(3) > .kp:first-of-type {
+    margin-top: 12px;
+  }
+  .foot-cols > .fcol:nth-child(3) .kp > .m {
+    flex-basis: 100%;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .foot-cols > .fcol:nth-child(3) .kp a {
+    min-height: 40px;
+    font-size: 14px;
+  }
+  .foot-cols > .now {
+    order: -1;
+    grid-column: 1 / -1;
+    margin: 28px 0 40px;
+  }
+  /* Die Adresse steht schon beim Kontakt */
+  .foot .now > .now-s:not(.now-o, .now-l) {
+    display: none;
   }
   .fcol {
     gap: 0;
   }
   .fcol .label {
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
-  .fcol a {
+  .foot-cols > nav.fcol a {
     width: 100%;
-    min-height: 44px;
+    min-height: 42px;
+    font-size: 15px;
   }
-  .fcol .m {
-    padding: 11px 0;
+  .foot .foot-bot {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 24px;
+    text-align: center;
+  }
+  .foot-bot > span {
+    order: 1;
+  }
+  .foot-bot .top-btn {
+    order: 2;
+    margin-top: 18px;
   }
   /* Abstand als Innenrand statt Lücke: gleiche Optik, aber auch "AGB" ist 44 px breit */
   .foot-legal {
+    justify-content: center;
     gap: 0;
-    margin-inline: -10px;
+    max-width: 330px;
+    margin-inline: auto;
+  }
+  .foot .foot-legal :is(a, button) {
+    color: var(--on-deep-mute);
   }
   .foot-legal :is(a, button) {
     display: inline-flex;
@@ -244,6 +631,25 @@
     );
     overflow-y: auto;
     overscroll-behavior: contain;
+  }
+}
+
+/* ------------------------------------------------------------------ Intro (Startseite) */
+/* iOS-Safari zeichnet fixierte Ebenen nicht unter der schwebenden Adressleiste: Das Intro endete über
+   der Leiste, darunter schaute die Seite hervor. Als Teil der Seite (absolut, ganz oben) reicht es bis
+   an den unteren Rand. Wer scrollt, überspringt es (components/start/StartHero.tsx). */
+@media (max-width: 1000px) {
+  .s-start .intro {
+    position: absolute;
+    height: 100vh;
+    height: 100lvh;
+    max-height: none;
+  }
+  .s-start .intro-skip {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: auto;
+    top: calc(100vh - 76px);
+    top: calc(100svh - 76px);
   }
 }
 
@@ -571,6 +977,43 @@
   }
 }
 
+/* Kursleitung: Das Porträt stand bildschirmbreit im Hochformat über dem Namen (fast ein ganzer Bildschirm).
+   Jetzt klein neben Name und Rolle, der Text darunter über die ganze Breite. */
+@media (max-width: 720px) {
+  .s-kurs .lead-c {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 6px;
+    align-items: center;
+    padding: 18px;
+  }
+  .s-kurs .lead-b {
+    display: contents;
+  }
+  .s-kurs .lead-ph {
+    grid-row: 1 / 3;
+    width: 88px;
+    height: 108px;
+    aspect-ratio: auto;
+  }
+  .s-kurs .lead-b > .serif {
+    grid-column: 2;
+    align-self: end;
+    font-size: 24px;
+  }
+  .s-kurs .lead-b > .label {
+    grid-column: 2;
+    align-self: start;
+  }
+  .s-kurs .lead-b > :not(.serif, .label) {
+    grid-column: 1 / -1;
+  }
+  .s-kurs .lead-b > p {
+    margin-top: 10px;
+  }
+}
+
 /* ------------------------------------------------------------------ Räume */
 @media (max-width: 720px) {
   /* Tarif-Umschalter ragte rechts aus der Karte (3 × 112 px fest) */
@@ -588,23 +1031,161 @@
 }
 
 /* ------------------------------------------------------------------ Anfrage */
+/* Handy: Die Techniken standen als 150 px hohe Kacheln untereinander (fünf Bildschirmhöhen für eine Wahl),
+   die Schrittanzeige zeigte nur Ziffern, die Übersicht wiederholte unter dem Formular, was der letzte
+   Schritt als Vorschau ohnehin zeigt. Jetzt: Umschalter nebeneinander, Schritt mit Namen, Techniken
+   zweispaltig, "Weiter" klebt unten im Daumenbereich. */
 @media (max-width: 720px) {
-  /* "Weiter" bleibt unten im Daumenbereich, auch bei langen Kurslisten.
-     overflow: clip statt hidden, damit position: sticky greift. */
+  .s-anfrage .mode {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-bottom: 14px;
+    border-radius: 999px;
+    --sw: 100% !important;
+  }
+  .s-anfrage .mode .seg-ind {
+    display: block;
+    width: calc(50% - 3px);
+  }
+  .s-anfrage .mode button,
+  html[data-theme="tuerkis"] .s-anfrage .mode button.is-on {
+    height: 52px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+  }
+  /* overflow: clip statt hidden, damit die Leiste unten (sticky) greift */
   .s-anfrage .wz-card {
     overflow: clip;
+    border-radius: 22px;
+  }
+  .s-anfrage .wz-prog {
+    padding-top: 20px;
+  }
+  .s-anfrage .wz-steps {
+    gap: 10px;
+    align-items: center;
+  }
+  /* Ziffern für alle Schritte, der Name nur beim aktuellen */
+  .s-anfrage .wz-st.is-on {
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .s-anfrage .wz-body {
+    min-height: 0;
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .s-anfrage .wz-h {
+    font-size: 27px;
+  }
+  .s-anfrage .wz-sub {
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+  /* Techniken: zwei Spalten, flache Kacheln */
+  .s-anfrage .tgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .s-anfrage .topt {
+    height: 92px;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 14px;
+  }
+  /* Ungerade Zahl: die letzte Kachel nimmt die ganze Breite */
+  .s-anfrage .topt:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .s-anfrage .wz-sec {
+    padding-bottom: 72px;
+  }
+  .s-anfrage .t-blob {
+    width: 28px;
+    height: 28px;
+  }
+  .s-anfrage .topt.is-on .t-blob {
+    transform: scale(9);
+  }
+  .s-anfrage .topt-c {
+    right: 12px;
+    top: 12px;
+  }
+  .s-anfrage .opt {
+    padding: 14px;
+    border-radius: 14px;
+  }
+  .s-anfrage .who {
+    margin-bottom: 24px;
+  }
+  .s-anfrage :is(.stp, .mon, .field input, .field textarea) {
+    border-radius: 14px;
   }
   .s-anfrage .wz-bar {
     position: sticky;
     bottom: 0;
     z-index: 5;
-    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
     background: rgba(246, 244, 239, 0.96);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .s-anfrage .mode button {
-    height: 44px;
+  .s-anfrage .wz-bar .btn {
+    height: 48px;
+  }
+  /* Der Schritt steht oben. Unten nur Zurück und Weiter, im ersten Schritt Weiter über die ganze Breite. */
+  .s-anfrage .wz-bar {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+  }
+  .s-anfrage .wz-count {
+    display: none;
+  }
+  .s-anfrage .wz-next {
+    grid-column: 2;
+    width: 100%;
+    min-width: 0;
+  }
+  .s-anfrage .wz-back.is-hidden {
+    display: none;
+  }
+  .s-anfrage .wz-back.is-hidden ~ .wz-next {
+    grid-column: 1 / -1;
+  }
+  /* Die Übersicht wiederholt nur, was der letzte Schritt als Vorschau zeigt. Es bleiben der direkte Weg und der Hinweis. */
+  .s-anfrage .side {
+    border: 0;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .s-anfrage .side-in {
+    gap: 12px;
+    padding: 4px 0 0;
+  }
+  .s-anfrage .side-in > .label,
+  .s-anfrage .sum {
+    display: none;
+  }
+  .s-anfrage .side-note {
+    justify-content: center;
+    min-height: 52px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .s-anfrage .side-fine {
+    text-align: center;
   }
 }
 

@@ -281,3 +281,16 @@ Fix:      Header x-website-stand = VERCEL_DEPLOYMENT_ID/Commit im öffentlichen 
           gehören zum Cache-Schlüssel, jeder Deploy hat seinen eigenen Cache.
 Takeaway: Datenform ändern: erst Datenbank so umstellen, dass alter und neuer Code sie lesen können,
           dann deployen, dann Übergangsfelder entfernen.
+
+### [2026-12-21] — iOS SAFARI 26 — Fixierte Ebenen enden an der Adressleiste, Statusleiste nimmt Hintergrundfarbe
+- **Problem:** Auf dem iPhone endete das fixierte Intro über der schwebenden Adressleiste (darunter schaute die
+  Seite hervor), oben stand eine flache mintgrüne Statusleiste über dem cremefarbenen Aquarell, und beim
+  Überziehen erschien oben und unten eine flache Fläche.
+- **Ursache:** iOS 26 Safari ignoriert theme-color und färbt die Statusleiste mit der Hintergrundfarbe der Seite
+  bzw. eines fixierten Elements am Rand. Fixierte Inhalte werden (mindestens in 26.0) nicht unter der Leiste
+  gezeichnet. Beim Gummiband-Scrollen wandern fixierte Ebenen mit.
+- **Lösung:** Ganzseitige Überlagerungen auf dem Handy absolut oben in der Seite statt fixiert. Hintergrund über
+  den Bildschirm hinaus fortsetzen (gespiegelt, clip-path: inset(-100vh 0) statt overflow: hidden), unter der
+  Fusszeile per box-shadow (zählt nicht zur Scrollhöhe). Randfarbe per Skript passend setzen (lib/client/kante.ts).
+- **Regel:** Auf echtem iPhone prüfen, Browser-Emulation zeigt Statusleiste und Gummiband nicht.
+

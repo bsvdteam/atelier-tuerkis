@@ -53,12 +53,23 @@ export function StartHero({ bild, naechster }: { bild: Season; naechster: { href
     return stopp;
   }, [ablauf]);
 
-  const ueberspringen = () => {
+  const ueberspringen = useCallback(() => {
     stopp();
     setIntro(false);
     setDa(true);
     introBeendet();
-  };
+  }, []);
+
+  // Handy: Das Intro liegt oben auf der Seite (styles/mobil.css). Wer scrollt, will zum Inhalt.
+  useEffect(() => {
+    if (!intro) return;
+    const schmal = matchMedia("(max-width: 1000px)");
+    const weg = () => {
+      if (schmal.matches && window.scrollY > 24) ueberspringen();
+    };
+    window.addEventListener("scroll", weg, { passive: true });
+    return () => window.removeEventListener("scroll", weg);
+  }, [intro, ueberspringen]);
   const nochmal = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
     document.documentElement.dataset.intro = "ja";
