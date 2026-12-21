@@ -18,8 +18,10 @@ html[data-theme="tuerkis"] .ck-paper::after{background:linear-gradient(225deg,va
 .is-mini .nav:not(:hover):not(:focus-within) .brand{padding-right:0}
 }
 /* Tablet und Handy: Im kleinen Zustand blieb ein bildschirmbreiter, leerer Glasbalken (nur Logo-Ring und Menüknopf).
-   Jetzt wie auf Desktop eine kompakte Pille in der Mitte. Breite = Rand 1 + 8 + Ring 40 + 6 + Inhalt + 6 + Rand 1. */
+   Jetzt eine kompakte Pille. Breite = Rand 1 + 8 + Ring 40 + 6 + Inhalt + 6 + Rand 1. */
 @media (max-width:1100px){
+/* Die Pille sitzt rechts: Der Menüknopf bleibt beim Ein- und Ausklappen genau unter dem Daumen. */
+.nav{margin-left:auto;margin-right:0}
 .brand-w{transition:flex-grow 1.05s var(--ease)}
 .brand{transition:gap 1s var(--ease),padding 1s var(--ease)}
 .is-mini .nav:not(:hover):not(:focus-within){max-width:234px}
