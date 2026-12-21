@@ -12,6 +12,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "start:lokal"],
       "port": 3010
+    },
+    {
+      "name": "mobil",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["next", "dev", "-p", "3020"],
+      "port": 3020
     }
   ]
 }

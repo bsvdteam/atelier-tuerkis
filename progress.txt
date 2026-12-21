@@ -5,6 +5,23 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-21] NEUE WEBSITE · Handy und Tablet (Branch claude/mobil-c96303)
+--------------------------------------------------------------------------------
+- Alle 22 öffentlichen Seiten und 8 Verwaltungsseiten auf 360–1024 px gemessen (Überlauf,
+  Tippflächen, Schriftgrössen, fixe Leisten, Bildgrössen). Kein waagrechter Überlauf.
+- Neue Datei styles/mobil.css (in globals.css als letzte geladen). Desktop ab 1001 px mit Maus
+  unverändert; Touch-Regeln (pointer: coarse) gelten auch auf dem iPad.
+- Kurse: Filter auf dem Handy nicht mehr klebend, unten ein Knopf "Filter · N Angebote", der die
+  Filter als Blatt öffnet. Terminliste zeigt auf dem Handy den Tag.
+- Kartenreihen als Wischschiene, Startseite "Wege" als kompakte Liste, Fusszeile zweispaltig,
+  Tippflächen 44 px (auch Plätze +/- in der Verwaltung), Safe Areas, Menü im Querformat zweispaltig.
+- Behoben: abgeschnittenes Logo, Tarif-Umschalter /raeume, Werkkarten auf /shop/[slug] (Handy),
+  "Weiter" im Anfrage-Assistenten klebt unten, Kursleitungsfoto zu klein geladen.
+
+OPEN (next): Werkkarten-Stil auf /shop/[slug] auch für Desktop; Zoom-Bild Werkseite lädt 3840 px;
+  Kurs-Leiste (mbar) ausblenden, wenn die Buchungskarte sichtbar ist. Details im Bericht der Session.
+
+--------------------------------------------------------------------------------
 [2026-12-19] NEUE WEBSITE · Detailabgleich mit dem Design (Branch neue-website)
 --------------------------------------------------------------------------------
 - Original und neue Seite nebeneinander verglichen: alle 21 Seiten als Bild (1440 in Türkis und

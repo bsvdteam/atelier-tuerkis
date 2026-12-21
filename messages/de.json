@@ -122,7 +122,8 @@
       "auszeit": "Auszeit",
       "raeume": "Räume mieten",
       "firmen": "Für Firmen",
-      "gutscheine": "Gutscheine"
+      "gutscheine": "Gutscheine",
+      "anfrage": "Kurs anfragen"
     },
     "angebotText": {
       "auszeit": "Zeit für dich, in deinem Tempo.",
@@ -305,6 +306,9 @@
     "mitPerson": "mit {name}",
     "nurMitFreienPlaetzen": "Nur mit freien Plätzen",
     "filterZuruecksetzen": "Filter zurücksetzen",
+    "filter": "Filter",
+    "filterSchliessen": "Filter schliessen",
+    "zeigen": "{n, plural, =0 {Keine Angebote} =1 {1 Angebot zeigen} other {# Angebote zeigen}}",
     "leerTitel": "Dafür gibt es gerade keinen Kurs.",
     "leerText": "Probier eine andere Auswahl oder frag uns. Für kleine Gruppen finden wir oft einen eigenen Termin.",
     "kursAnfragen": "Kurs anfragen",

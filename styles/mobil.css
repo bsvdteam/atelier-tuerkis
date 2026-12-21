@@ -1,0 +1,719 @@
+/*
+ * Handy und Tablet. Wird in app/globals.css als letzte Design-Datei geladen.
+ * Desktop (ab 1001 px, Maus) bleibt unverändert: Jede Regel hier steht in einer Media Query
+ * für schmale Bildschirme oder für Touch (pointer: coarse), oder sie betrifft Elemente,
+ * die es nur auf dem Handy gibt.
+ *
+ * Grundsätze:
+ *  - Tippflächen mindestens 44 px (Apple HIG, WCAG 2.5.5). Wo die Optik bleiben soll,
+ *    vergrössert ein unsichtbarer Rand die Fläche.
+ *  - Fixierte Leisten sitzen über der Home-Leiste (env(safe-area-inset-bottom)) und im
+ *    Querformat neben der Kamera-Aussparung (safe-area-inset-left/right).
+ *  - Lange Kartenreihen werden auf dem Handy zur wischbaren Schiene statt zur Turmreihe.
+ *  - Jede Bewegung hier respektiert prefers-reduced-motion.
+ */
+
+/* Nur auf dem Handy vorhanden: Filterknopf und Filterblatt der Kursliste */
+.f-fab,
+.f-sheet-h,
+.f-sheet-f,
+.f-scrim {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ Kopfleiste */
+@media (max-width: 1000px) {
+  /* Der Schriftzug wurde abgeschnitten ("Türk"), weil Logo- und Knopfbereich je die halbe Breite bekamen */
+  .brand-w {
+    flex: 1 1 auto;
+  }
+  .nav-end {
+    flex: 0 0 auto;
+  }
+  .menu-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Querformat mit Kamera-Aussparung: Inhalte nicht unter die Aussparung legen (viewport-fit=cover) */
+@media (max-width: 1000px) and (orientation: landscape) {
+  .wrap,
+  .wrap-wide,
+  .nav-bar {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+}
+
+/* ------------------------------------------------------------------ Handy-Menü */
+@media (max-width: 1000px) {
+  .sheet {
+    padding: max(16px, env(safe-area-inset-top))
+      max(20px, env(safe-area-inset-right))
+      max(20px, env(safe-area-inset-bottom))
+      max(20px, env(safe-area-inset-left));
+    overscroll-behavior: contain;
+  }
+  .sheet-top {
+    margin-bottom: 18px;
+  }
+  .sheet-l {
+    align-items: center;
+    min-height: 48px;
+    padding: 6px 0;
+  }
+  .sheet-l .serif {
+    font-size: clamp(26px, 7.6vw, 32px);
+  }
+  /* Die aktuelle Seite ist erkennbar */
+  .sheet-l[aria-current="page"] .serif {
+    font-style: italic;
+    color: var(--tq);
+  }
+  .sheet-l[aria-current="page"] .label {
+    color: var(--tq);
+  }
+  /* WhatsApp breit, Klang und Look nebeneinander: alles passt ohne Scrollen auf einen Bildschirm */
+  .sheet-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    padding-top: 20px;
+  }
+  .sheet-foot > :first-child {
+    grid-column: 1 / -1;
+  }
+  .sheet-foot .btn {
+    height: 48px;
+  }
+}
+/* Handy quer: Menü zweispaltig, die Knöpfe in einer Reihe */
+@media (max-width: 1000px) and (orientation: landscape) and (max-height: 520px) {
+  .sheet-top {
+    margin-bottom: 8px;
+  }
+  .sheet-top + div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+  .sheet-l .serif {
+    font-size: 24px;
+  }
+  .sheet-foot {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sheet-foot > :first-child {
+    grid-column: auto;
+  }
+}
+
+/* ------------------------------------------------------------------ Tippflächen (Touch) */
+@media (pointer: coarse) {
+  .chip,
+  .dd-btn,
+  .seg button,
+  .btn-sm,
+  .wd-tab,
+  .lg-tab,
+  .sc-shapes button,
+  .m-btn,
+  .st-c {
+    height: 44px;
+  }
+  .tog,
+  .tl {
+    min-height: 44px;
+  }
+  /* Kleine Bedienelemente behalten ihre Optik, die Tippfläche wird unsichtbar grösser */
+  .crumb a {
+    padding-block: 13px;
+    margin-block: -13px;
+  }
+  .hero-replay,
+  .vk-copy,
+  .zdot {
+    position: relative;
+  }
+  .hero-replay::after,
+  .vk-copy::after {
+    content: "";
+    position: absolute;
+    inset: -8px -4px;
+  }
+  .zdot::after {
+    content: "";
+    position: absolute;
+    inset: -17px -6px;
+  }
+  .addr-c a,
+  .s-anfrage .side-note a,
+  .vk-row a {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+  .s-werk .wd-by {
+    min-height: 44px;
+  }
+  /* Kein Doppeltipp-Zoom und kein grauer Blitz beim Antippen; das Design hat eigene :active-Zustände */
+  a,
+  button,
+  label,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Rückmeldung beim Antippen, wo es sonst nur :hover gibt */
+  .tl:active,
+  .crumb a:active,
+  .fcol a:active,
+  .foot-legal :is(a, button):active {
+    opacity: 0.6;
+  }
+}
+
+/* ------------------------------------------------------------------ Fusszeile */
+@media (max-width: 720px) {
+  .foot-head {
+    padding: 72px 0 48px;
+  }
+  .foot-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 16px;
+    padding: 40px 0 36px;
+  }
+  .foot-cols > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+  .fcol {
+    gap: 0;
+  }
+  .fcol .label {
+    margin-bottom: 4px;
+  }
+  .fcol a {
+    width: 100%;
+    min-height: 44px;
+  }
+  .fcol .m {
+    padding: 11px 0;
+  }
+  /* Abstand als Innenrand statt Lücke: gleiche Optik, aber auch "AGB" ist 44 px breit */
+  .foot-legal {
+    gap: 0;
+    margin-inline: -10px;
+  }
+  .foot-legal :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 1000px) {
+  /* Platz über der Home-Leiste und unter fixierten Knöpfen (ergänzt die Regel in globals.css) */
+  .foot .foot-bot {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ------------------------------------------------------------------ Cookies */
+@media (max-width: 720px) {
+  /* Der runde Keks-Knopf lag dauerhaft über dem Text und im Daumenbereich.
+     Die Einstellungen bleiben in jeder Fusszeile erreichbar ("Cookie-Einstellungen"). */
+  .ck-fab {
+    display: none;
+  }
+  .ck {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+    max-height: calc(
+      100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+    );
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ------------------------------------------------------------------ Startseite */
+@media (max-width: 720px) {
+  /* "Was möchtest du tun?": vier Wege als kompakte Liste (Zeichen · Titel/Text · Pfeil)
+     statt vier fast leerer Karten über anderthalb Bildschirme */
+  .s-start .ways {
+    gap: 10px;
+  }
+  .s-start .way {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    column-gap: 16px;
+    row-gap: 2px;
+    align-items: center;
+    padding: 16px 16px 16px 18px;
+  }
+  .s-start .way-i {
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+  .s-start .way-t {
+    grid-column: 2;
+    font-size: 21px;
+  }
+  .s-start .way-d {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .s-start .way-f {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    margin: 0;
+    padding: 0;
+  }
+  .s-start .way-f .label {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ Kartenschienen */
+/* Kurs- und Werkkarten: auf dem Handy eine wischbare Reihe mit angeschnittener nächster Karte
+   statt vier bildschirmhoher Karten untereinander. */
+@media (max-width: 720px) {
+  :is(.cards3, .cards4):has(> :is(.ccard, .wcard)) {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82%, 320px);
+    gap: 12px;
+    margin-inline: -20px;
+    padding: 4px 20px 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  :is(.cards3, .cards4):has(> :is(.ccard, .wcard))::-webkit-scrollbar {
+    display: none;
+  }
+  :is(.cards3, .cards4):has(> :is(.ccard, .wcard)) > * {
+    scroll-snap-align: start;
+  }
+  /* Die Einblend-Animation hängt am senkrechten Scrollen und stünde in der Schiene still */
+  :is(.cards3, .cards4):has(> :is(.ccard, .wcard))
+    :is(.rv, .rv-img, .rv-img img) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  /* Eine einzelne Karte braucht keine Schiene */
+  :is(.cards3, .cards4):has(> :is(.ccard, .wcard):only-child) {
+    grid-auto-columns: 100%;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ Kurse: Filter */
+@media (max-width: 720px) {
+  /* Die klebende Filterkarte deckte beim Scrollen ein Drittel des Bildschirms ab */
+  .s-kurse .fbar-wrap {
+    position: relative;
+    top: auto;
+  }
+  .s-kurse .f-row {
+    gap: 10px;
+  }
+  .s-kurse .chips {
+    flex: 1 1 100%;
+    margin-inline: -16px;
+    padding: 2px 16px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .s-kurse .chips::-webkit-scrollbar {
+    display: none;
+  }
+  /* Auswahlmenüs öffnen über die ganze Breite statt aus dem Bildschirm hinaus */
+  .s-kurse .f-end {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+  }
+  .s-kurse .f-end .dd {
+    position: static;
+  }
+  .s-kurse .f-end .dd-menu {
+    left: 0;
+    right: 0;
+    min-width: 0;
+    transform-origin: top center;
+  }
+  .s-kurse .klist {
+    scroll-margin-top: 76px;
+  }
+  /* In der Terminliste fehlte auf dem Handy der Tag (nur der Monat stand darüber).
+     Das Datum ist hier wichtiger als das kleine Vorschaubild. */
+  .s-kurse .row {
+    gap: 14px;
+    padding-inline: 4px;
+  }
+  .s-kurse .row .r-th {
+    display: none;
+  }
+  .s-kurse .row .date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    text-align: center;
+  }
+  .s-kurse .row .date b {
+    font-size: 30px;
+  }
+  .s-kurse .row .date-s {
+    font-size: 10px;
+    line-height: 1.3;
+  }
+  /* Zeit nicht mitten im Wort umbrechen ("14:00 bis / 16:30") */
+  .s-kurse .r-meta {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    white-space: nowrap;
+  }
+
+  /* Knopf unten in Daumennähe, sobald die Filterkarte weggescrollt ist */
+  .s-kurse .f-fab {
+    position: fixed;
+    left: 50%;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 210;
+    display: inline-flex;
+    gap: 8px;
+    padding: 0 18px 0 16px;
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+    box-shadow: 0 18px 36px -16px rgba(14, 53, 55, 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 24px);
+    transition:
+      opacity 0.35s,
+      transform 0.6s var(--ease),
+      visibility 0s linear 0.6s;
+  }
+  .s-kurse .f-fab.is-on {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition:
+      opacity 0.35s,
+      transform 0.6s var(--ease),
+      visibility 0s;
+  }
+  .f-fab-n {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--tq);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .f-fab-m {
+    padding-left: 10px;
+    border-left: 1px solid rgba(246, 244, 239, 0.25);
+    font-weight: 400;
+    opacity: 0.75;
+  }
+
+  /* Dieselbe Filterkarte als Blatt von unten */
+  /* Über der Kopfleiste (z-index 300), damit der Schleier alles abdeckt */
+  .s-kurse .fbar-wrap.is-blatt {
+    z-index: 430;
+    min-height: var(--fh);
+  }
+  .s-kurse .f-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 425;
+    display: block;
+    border: 0;
+    background: rgba(14, 53, 55, 0.34);
+    animation: fadeIn 0.35s both;
+  }
+  .s-kurse .is-blatt .fbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 430;
+    gap: 18px;
+    max-height: min(88dvh, 760px);
+    padding: 0 20px calc(16px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 24px 24px 0 0;
+    border-width: 1px 0 0;
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 -24px 60px -30px rgba(14, 53, 55, 0.55);
+    animation: fBlatt 0.5s var(--ease) both;
+  }
+  .s-kurse .is-blatt .f-sheet-h {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-inline: -20px;
+    padding: 18px 20px 10px;
+    background: var(--paper);
+  }
+  /* Griff als Zeichen, dass es ein Blatt ist */
+  .s-kurse .is-blatt .f-sheet-h::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 999px;
+    background: var(--line-2);
+  }
+  .s-kurse .is-blatt .f-sheet-h .serif {
+    font-size: 26px;
+  }
+  .s-kurse .is-blatt .f-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .s-kurse .is-blatt .chips {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+  .s-kurse .is-blatt .f-end .dd {
+    flex: 1 1 140px;
+  }
+  .s-kurse .is-blatt .dd-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+  /* Im Blatt klappt die Auswahl auf, statt als zweite Ebene über dem "Zeigen"-Knopf zu schweben */
+  .s-kurse .is-blatt .dd.is-open {
+    flex-basis: 100%;
+  }
+  .s-kurse .is-blatt .dd-menu {
+    position: static;
+    display: none;
+    margin-top: 8px;
+    box-shadow: none;
+    transform: none;
+  }
+  .s-kurse .is-blatt .dd.is-open .dd-menu {
+    display: block;
+  }
+  .s-kurse .is-blatt .f-sheet-f {
+    position: sticky;
+    bottom: calc(-16px - env(safe-area-inset-bottom));
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 4px -20px calc(-16px - env(safe-area-inset-bottom));
+    padding: 14px 20px calc(16px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .s-kurse .is-blatt .f-sheet-f .btn {
+    flex: 1 0 auto;
+    margin-left: auto;
+    max-width: 260px;
+  }
+}
+@keyframes fBlatt {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* ------------------------------------------------------------------ Kursseite */
+@media (max-width: 1000px) {
+  .s-kurs .mbar {
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .s-kurs .mbar .btn {
+    flex: none;
+  }
+}
+
+/* ------------------------------------------------------------------ Werk */
+@media (max-width: 1000px) {
+  /* "Weitere Werke": Die Karten hatten hier keine Stile (nur auf der Startseite definiert), der Text lief zusammen */
+  .s-werk .wcard {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .s-werk .wcard .crop {
+    border-radius: 10px;
+  }
+  .s-werk .wc-b {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+  .s-werk .wc-t {
+    font-size: 22px;
+    line-height: 1.15;
+  }
+  .s-werk .wc-m {
+    font-size: 12px;
+    color: var(--mute);
+  }
+  .s-werk .wc-f {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+  }
+  .s-werk .wc-av {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--mute);
+  }
+}
+
+/* ------------------------------------------------------------------ Räume */
+@media (max-width: 720px) {
+  /* Tarif-Umschalter ragte rechts aus der Karte (3 × 112 px fest) */
+  .s-raeume .tiers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .s-raeume .tier-ind {
+    width: calc((100% - 8px) / 3);
+    transform: translateX(calc(var(--i) * 100%));
+  }
+  .s-raeume .tiers button {
+    min-height: 44px;
+  }
+}
+
+/* ------------------------------------------------------------------ Anfrage */
+@media (max-width: 720px) {
+  /* "Weiter" bleibt unten im Daumenbereich, auch bei langen Kurslisten.
+     overflow: clip statt hidden, damit position: sticky greift. */
+  .s-anfrage .wz-card {
+    overflow: clip;
+  }
+  .s-anfrage .wz-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    background: rgba(246, 244, 239, 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .s-anfrage .mode button {
+    height: 44px;
+  }
+}
+
+/* ------------------------------------------------------------------ Atelier */
+@media (max-width: 1000px) {
+  /* Geschichte im Dialog: 100vh ist auf iOS höher als der sichtbare Bereich, der Schluss war abgeschnitten */
+  .s-atelier .od-p {
+    height: calc(100dvh - 32px);
+  }
+}
+
+/* ------------------------------------------------------------------ Verwaltung (Touch) */
+/* Plätze und Status werden unterwegs am Handy geändert: Plus/Minus waren 26 px, Symbolknöpfe 32 px.
+   Die Verwaltungs-CSS lädt nach dieser Datei, daher der Vorsatz .ad für mehr Gewicht. */
+@media (pointer: coarse) {
+  .ad .stp2 {
+    height: auto;
+    gap: 0;
+  }
+  .ad .stp2 button {
+    width: 44px;
+    height: 44px;
+  }
+  .ad .stp2 output {
+    min-width: 36px;
+    font-size: 14px;
+  }
+  .ad .td-act .ibtn,
+  .ad .ibtn {
+    width: 44px;
+    height: 44px;
+  }
+  .ad .st {
+    height: 40px;
+    padding-inline: 14px;
+    font-size: 12px;
+  }
+  .ad :is(.etab, .seg2, .in, .addl, .lnk, .search, .tb-site) {
+    height: 44px;
+  }
+  .ad .tb-site {
+    width: 44px;
+  }
+  .ad .crumbs a {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+}
+/* Handy: Die grösseren Knöpfe teilen sich die zweite Zeile, damit die Titelspalte breit bleibt */
+@media (max-width: 820px) and (pointer: coarse) {
+  .ad .stp2 button,
+  .ad .td-act .ibtn {
+    width: 40px;
+  }
+  .ad .tr .td-pl {
+    grid-row: 2;
+    justify-self: start;
+  }
+  .ad .tr .td-act {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    justify-self: end;
+  }
+}
+
+/* ------------------------------------------------------------------ Ruhige Bewegung */
+@media (prefers-reduced-motion: reduce) {
+  .s-kurse .is-blatt .fbar,
+  .s-kurse .f-scrim {
+    animation: none;
+  }
+  .s-kurse .f-fab {
+    transition: none;
+  }
+  :is(.cards3, .cards4):has(> :is(.ccard, .wcard)) {
+    scroll-behavior: auto;
+  }
+}

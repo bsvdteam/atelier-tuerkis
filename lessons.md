@@ -161,3 +161,31 @@ Context:  Logo auf Gutschein und Briefmarke hatte die dunkle statt der hellen Va
           Grundriss waren <span> statt <i> und dadurch unsichtbar.
 Fix:      <Marke farbe="hell" />, <i /> im Grundriss.
 Takeaway: Neben CSS auch jede SVG-Form (d, fill, stroke) und ein Bild in 40-px-Kacheln vergleichen.
+
+### [2026-12-21] — CSS — position: sticky greift nicht in einer Karte mit overflow: hidden
+Context:  "Weiter"-Leiste im Anfrage-Assistenten sollte auf dem Handy unten kleben.
+Finding:  `.wz-card{overflow:hidden}` macht die Karte zum Scroll-Container, sticky bezieht sich
+          dann auf die Karte statt auf das Fenster und bleibt wirkungslos.
+Fix:      `overflow: clip` (schneidet gleich ab, ist aber kein Scroll-Container).
+Takeaway: Für "abschneiden, aber sticky erlauben" immer clip statt hidden.
+
+### [2026-12-21] — CSS — Seitenstile aus dem Design gelten nur in ihrem :where()-Bereich
+Context:  "Weitere Werke" auf /shop/[slug] zeigte die Werkkarten ohne Stil (auch auf Desktop).
+Finding:  `.wcard`, `.wc-b` usw. stehen nur in start.css als `:where(.s-start) .wcard`. Auf der
+          Werkseite (.s-werk) greift keine Regel.
+Fix:      Auf Handy/Tablet in styles/mobil.css für .s-werk nachgezogen. Desktop noch offen.
+Takeaway: Wer eine Kachel auf einer neuen Seite einsetzt, prüft, ob ihr CSS dort überhaupt gilt.
+
+### [2026-12-21] — CSS — Reihenfolge der Ebenen: mobil.css verliert gegen spätere Blöcke
+Context:  Regeln in styles/mobil.css mit gleicher Spezifität wirkten nicht.
+Finding:  globals.css hat nach den @imports weitere `@layer components {}`-Blöcke, die später kommen.
+          Die Verwaltung lädt ihre CSS sogar erst im Layout, also nach globals.css.
+Fix:      Seitenklasse voranstellen (`.s-kurse .chips`, `.ad .stp2 button`).
+Takeaway: In mobil.css immer mit Seiten- bzw. `.ad`-Vorsatz schreiben.
+
+### [2026-12-21] — CSS — Einblend-Animation (view()) steht in waagrechten Schienen still
+Context:  Kartenreihen auf dem Handy als wischbare Schiene.
+Finding:  `.rv` nutzt `animation-timeline: view()` (senkrecht). Karten rechts ausserhalb blieben
+          halb durchsichtig.
+Fix:      In der Schiene `.rv`-Animation aus, opacity 1.
+Takeaway: Scroll-getriebene Animationen nur dort, wo in derselben Richtung gescrollt wird.

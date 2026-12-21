@@ -61,7 +61,8 @@ export function TechnikBuehne({ techniken }: { techniken: TechnikEintrag[] }) {
         </div>
         <div className="stage-foot">
           <span>{a.datum ? t("naechsterKurs", { next: a.datum }) : t("terminFolgt")}</span>
-          <span>{t("fahrUeberEineTechnik")}</span>
+          {/* Auf Touch-Geräten führt ein Tipp direkt zur Technik, die Anleitung zum Überfahren passt dort nicht */}
+          <span className="pointer-coarse:hidden">{t("fahrUeberEineTechnik")}</span>
         </div>
       </div>
     </div>
