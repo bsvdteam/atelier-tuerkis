@@ -38,7 +38,11 @@ OPEN (next): Auf echtem iPhone prüfen: Statusleiste oben, Überziehen oben/unte
 - Daten-Cache: Supabase-Antworten lagen im Next-Fetch-Cache (revalidate 3600) und überlebten Builds.
   Header x-website-stand (Deployment-ID) trennt ihn je Deployment (lib/supabase/server.ts).
 
-OPEN (next): Elenas E-Mail und Mariannes Nummer in der Verwaltung eintragen.
+Kontakt vollständig: Elena +41 79 656 11 26 / elena.borlini@bluewin.ch, Marianne +41 79 713 09 17 / m.holenstein64@gmail.com.
+
+Handy-Neugestaltung (c4a660a) zusammengeführt und mit diesem Stand live.
+
+OPEN (next): siehe Handy-Block oben (echtes iPhone, übrige Seiten auf dem Handy).
 
 --------------------------------------------------------------------------------
 [2026-12-21] ABSCHLUSS · Altlasten raus, Übernahme streng nach neuem Schema
