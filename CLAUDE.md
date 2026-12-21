@@ -39,12 +39,13 @@ Neue Pakete nur nach Rückfrage. Nicht genutzte Pakete entfernen.
 3. Farben und Abstände aus den Tokens und CSS-Variablen, keine rohen Hex-Werte im JSX, keine Inline-Styles ausser berechneten Werten.
 4. Detailseiten (`/kurse/[slug]`, `/shop/[slug]`, `/techniken/[slug]`) sind datengetrieben, nie kopiert.
 5. WhatsApp-Links nur über `buildWhatsAppUrl` (`lib/whatsapp.ts`).
-6. Jede Bewegung respektiert `prefers-reduced-motion`. Semantisches HTML, Alt-Texte, sichtbarer Fokus.
-7. **Secrets nie committen.** Nur `.env.example` ist im Repo, echte Werte in `.env.local`.
+6. Standard-Look ist Weiss (Papier). Türkis nur, wenn man ihn umschaltet (gespeichert in `at-look`), die Verwaltung immer Weiss.
+7. Jede Bewegung respektiert `prefers-reduced-motion`. Semantisches HTML, Alt-Texte, sichtbarer Fokus.
+8. **Secrets nie committen.** Nur `.env.example` ist im Repo, echte Werte in `.env.local`.
    `SUPABASE_SERVICE_ROLE_KEY` nur lokal (Verwaltung ohne Login beim Entwickeln, `scripts/`), nie auf Vercel, nie im Client.
-8. Daten lesen nur über `lib/data/repo.ts`, speichern nur über `lib/verwaltung/aktionen.ts` → `lib/data/store.ts`.
+9. Daten lesen nur über `lib/data/repo.ts`, speichern nur über `lib/verwaltung/aktionen.ts` → `lib/data/store.ts`.
    Neue Felder zuerst in `lib/data/types.ts` und im zod-Schema (`lib/verwaltung/schema.ts`), dann in Verwaltung und Seite.
-9. Die Website passt sich nicht an Altdaten an: Daten müssen dem Schema entsprechen, Fehlendes bleibt leer und wird in der Verwaltung ergänzt.
+10. Die Website passt sich nicht an Altdaten an: Daten müssen dem Schema entsprechen, Fehlendes bleibt leer und wird in der Verwaltung ergänzt.
 
 ## 4. Ordner
 

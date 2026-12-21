@@ -3,6 +3,7 @@
 import { NextIntlClientProvider, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { dmSans, fraunces } from "@/app/fonts";
+import { LookAbgleich } from "@/components/shell/LookAbgleich";
 import { rich } from "@/components/ui/rich";
 import { Ausstellung } from "@/components/zustand/Ausstellung";
 import "@/app/globals.css";
@@ -21,7 +22,7 @@ export default function GlobalerFehler({ error, retry }: { error: unknown; retry
     import("@/messages/de.json").then((m) => setTexte(m.default.huelle.fehler)).catch(() => undefined);
   }, []);
   return (
-    <html lang="de-CH" data-theme="tuerkis" className={`${dmSans.variable} ${fraunces.variable}`}>
+    <html lang="de-CH" className={`${dmSans.variable} ${fraunces.variable}`}>
       <body>
         {texte && (
           <NextIntlClientProvider locale="de" timeZone="Europe/Zurich" messages={{ huelle: { fehler: texte } }}>
@@ -38,6 +39,7 @@ function Inhalt({ error, retry }: { error: unknown; retry: () => void }) {
   const code = error instanceof Error && "digest" in error && typeof error.digest === "string" ? error.digest : "";
   return (
     <div className="page">
+      <LookAbgleich />
       <main id="inhalt">
         <title>{t("seitentitel")}</title>
         <Ausstellung

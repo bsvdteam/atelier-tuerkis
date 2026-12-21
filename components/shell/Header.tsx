@@ -7,7 +7,7 @@ import { Bild } from "@/components/ui/Bild";
 import { Ico, type IcoName } from "@/components/ui/Ico";
 import { Link, usePathname } from "@/i18n/navigation";
 import { klangUmschalten, snd, useKlang } from "@/lib/client/klang";
-import { lookUmschalten, useLook } from "@/lib/client/look";
+import { browserfarbeSetzen, lookUmschalten, useLook } from "@/lib/client/look";
 import type { KursKarte } from "@/lib/kurse";
 import { Blume } from "./Blume";
 import { Marke } from "./Marke";
@@ -51,6 +51,7 @@ export function Header({ techniken, naechster, waHallo }: HeaderDaten) {
   const perKlick = useRef(false);
   const klang = useKlang();
   const look = useLook();
+  useEffect(() => browserfarbeSetzen(look), [look]);
 
   useEffect(() => {
     // Richtung erst nach ein paar Pixeln am Stück: kein Flackern bei kleinem Ruckeln, langsames Scrollen zählt trotzdem.

@@ -6,7 +6,7 @@ import { dmSans, fraunces } from "@/app/fonts";
 import { InlineSkript } from "@/components/ui/InlineSkript";
 import { routing } from "@/i18n/routing";
 import { INTRO_SKRIPT } from "@/lib/client/intro";
-import { LOOK_SKRIPT } from "@/lib/kopfskripte";
+import { BROWSERFARBE, LOOK_SKRIPT } from "@/lib/kopfskripte";
 import { SITE_URL } from "@/lib/site";
 import "@/app/globals.css";
 
@@ -14,7 +14,7 @@ type Props = LayoutProps<"/[locale]">;
 
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
 
-export const viewport: Viewport = { themeColor: "#C4EEE6", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: BROWSERFARBE.papier, viewportFit: "cover" };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -35,7 +35,6 @@ export default async function WurzelLayout({ children, params }: Props) {
   return (
     <html
       lang="de-CH"
-      data-theme="tuerkis"
       data-scroll-behavior="smooth"
       className={`${dmSans.variable} ${fraunces.variable}`}
       suppressHydrationWarning

@@ -1,9 +1,10 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { BROWSERFARBE } from "@/lib/kopfskripte";
 import { snd } from "./klang";
 
-/** Zwei Looks: "tuerkis" (Standard) und "papier". Gilt über data-theme am <html>. */
+/** Zwei Looks: "papier" (weiss, Standard) und "tuerkis" (nur wenn gewählt). Gilt über data-theme am <html>. */
 export type Look = "tuerkis" | "papier";
 export const LOOK_KEY = "at-look";
 
@@ -17,7 +18,7 @@ export const useLook = () =>
       return () => hoerer.delete(f);
     },
     lesen,
-    () => "tuerkis" as Look,
+    () => "papier" as Look,
   );
 
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -51,16 +52,22 @@ export function lookUmschalten(knopf: HTMLElement) {
 }
 
 /**
- * Look aus dem Speicher übernehmen. Für Seiten, die Next im Browser neu aufbaut (404): Dort läuft das
- * Kopf-Skript nicht, ohne Abgleich stünde auch bei gewähltem Papier-Look Türkis.
+ * Look aus dem Speicher übernehmen. Für Seiten, die Next im Browser neu aufbaut (404, Fehler): Dort läuft
+ * das Kopf-Skript nicht.
  */
 export function lookAbgleichen() {
-  // Gleiche Regel wie das Kopf-Skript (lib/kopfskripte.ts): Verwaltung immer Papier, sonst gespeicherte Wahl.
-  let papier = location.pathname.startsWith("/verwaltung");
+  // Gleiche Regel wie das Kopf-Skript (lib/kopfskripte.ts): Verwaltung immer Papier, Türkis nur wenn gewählt.
+  let tuerkis = false;
   try {
-    papier ||= localStorage.getItem(LOOK_KEY) === "papier";
+    tuerkis = !location.pathname.startsWith("/verwaltung") && localStorage.getItem(LOOK_KEY) === "tuerkis";
   } catch {}
-  if (!papier || lesen() === "papier") return;
-  delete document.documentElement.dataset.theme;
+  if ((lesen() === "tuerkis") === tuerkis) return;
+  if (tuerkis) document.documentElement.dataset.theme = "tuerkis";
+  else delete document.documentElement.dataset.theme;
   hoerer.forEach((f) => f());
+}
+
+/** Farbe der Browserleiste (Handy) passend zum Look. */
+export function browserfarbeSetzen(look: Look) {
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BROWSERFARBE[look]);
 }
