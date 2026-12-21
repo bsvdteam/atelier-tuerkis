@@ -5,6 +5,26 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-21] NEUE WEBSITE · Handy-Branch gemergt, Livegang vorbereitet (Branch neue-website)
+--------------------------------------------------------------------------------
+- claude/mobil-c96303 in neue-website gemergt (70256ff). Konflikte nur Ergänzungen (globals.css,
+  progress.txt, lessons.md), beide Seiten übernommen; launch.json der Handy-Session nicht übernommen.
+- Werkkarten "Weitere Werke" auf /shop/[slug] mit Stil auf allen Breiten (feinschliff.css, Block
+  aus mobil.css entfernt). Kopfleiste klein auf Tablet/Handy als kompakte Pille (234/106 px).
+  Kursseite Handy: Anmelde-Leiste (MobilLeiste.tsx) weicht, solange die Buchungskarte sichtbar ist.
+- Zoom-Bild Werkseite: kein Fehler. w=3840 steht nur in der Adresse, Next liefert höchstens die
+  Originalbreite (1672 px).
+- Geprüft (Produktionsversion): tsc, eslint, build ohne Fehler; 63 Adressen ohne Problem; 21 Seiten
+  ohne toten Knopf/Link.
+- Livegang NICHT gemacht: neue Seite hat Dummy-Daten, die Live-DB (Supabase ykephxhaxubhlavhoukx)
+  hat 12 Kurse, 6 Produkte, 3 Galeriebilder, 2 Team. Verwaltung ohne Login öffentlich abgeschaltet.
+  27 Platzhalter [bitte ergänzen] in messages/de.json, auch Impressum/AGB/Datenschutz.
+
+OPEN (next): (1) Datenbank-Session: lib/data/ auf Supabase, echte Daten übernehmen, Login für die
+  Verwaltung, Bilder in Storage, ohne die Live-Seite vor dem Umzug zu brechen. (2) Platzhalter füllen.
+  (3) Umzug: neue-website nach main pushen (Vercel deployt atelier-tuerkis.ch), Env-Variablen prüfen.
+
+--------------------------------------------------------------------------------
 [2026-12-21] NEUE WEBSITE · Feinschliff nach Pablos Kontrolle (Branch neue-website)
 --------------------------------------------------------------------------------
 - Stand vom 19.12. lokal committet (10d3d5e), damit die Handy-Session (eigener Branch und

@@ -209,3 +209,8 @@ Finding:  `.rv` nutzt `animation-timeline: view()` (senkrecht). Karten rechts au
           halb durchsichtig.
 Fix:      In der Schiene `.rv`-Animation aus, opacity 1.
 Takeaway: Scroll-getriebene Animationen nur dort, wo in derselben Richtung gescrollt wird.
+
+## [2026-12-21] next/image: w=3840 in der Bild-Adresse heisst nicht 3840 px geladen
+Der Optimierer vergrössert nie über die Originalbreite. Bei Ausschnitten mit zoom > 1 steht in
+der Adresse oft w=2048/3840, ausgeliefert wird aber höchstens das Original (hier 1672 px).
+Vor einem "zu gross geladen"-Fix die echte Bildbreite (naturalWidth) prüfen, nicht die Adresse.
