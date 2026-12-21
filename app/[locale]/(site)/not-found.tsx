@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { LookAbgleich } from "@/components/shell/LookAbgleich";
 import { Ico } from "@/components/ui/Ico";
 import { rich } from "@/components/ui/rich";
 import { Scrib } from "@/components/ui/Scrib";
@@ -8,6 +9,7 @@ export default async function NichtGefunden() {
   const t = await getTranslations("huelle.nichtGefunden");
   return (
     <main id="inhalt">
+      <LookAbgleich />
       <section className="ph">
         <div className="wrap">
           <div className="emp">

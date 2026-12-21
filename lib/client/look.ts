@@ -49,3 +49,17 @@ export function lookUmschalten(knopf: HTMLElement) {
     timer = setTimeout(() => root.classList.remove("thm-anim"), 1000);
   }
 }
+
+/**
+ * Look aus dem Speicher übernehmen. Für Seiten, die Next im Browser neu aufbaut (404): Dort läuft das
+ * Kopf-Skript nicht, ohne Abgleich stünde auch bei gewähltem Papier-Look Türkis.
+ */
+export function lookAbgleichen() {
+  try {
+    if (localStorage.getItem(LOOK_KEY) !== "papier" || lesen() === "papier") return;
+  } catch {
+    return;
+  }
+  delete document.documentElement.dataset.theme;
+  hoerer.forEach((f) => f());
+}

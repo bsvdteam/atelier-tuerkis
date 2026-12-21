@@ -29,6 +29,8 @@ OPEN (next): Test auf echtem iPhone (Safari 26) und Android (Chrome): Filterblat
 - Werkkarten "Weitere Werke" auf /shop/[slug] mit Stil auf allen Breiten (feinschliff.css, Block
   aus mobil.css entfernt). Kopfleiste klein auf Tablet/Handy als kompakte Pille (234/106 px).
   Kursseite Handy: Anmelde-Leiste (MobilLeiste.tsx) weicht, solange die Buchungskarte sichtbar ist.
+- Handy-Session Runde 2 (32e8b4a) vorgespult. Dazu: 404-Seite übernimmt den Papier-Look
+  (LookAbgleich.tsx; das Kopf-Skript läuft dort nicht, weil Next die Seite im Browser aufbaut).
 - Zoom-Bild Werkseite: kein Fehler. w=3840 steht nur in der Adresse, Next liefert höchstens die
   Originalbreite (1672 px).
 - Geprüft (Produktionsversion): tsc, eslint, build ohne Fehler; 63 Adressen ohne Problem; 21 Seiten
