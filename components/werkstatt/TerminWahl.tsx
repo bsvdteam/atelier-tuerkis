@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Punkte } from "@/components/kurse/Plaetze";
 import { Ico } from "@/components/ui/Ico";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -13,8 +13,32 @@ export type WerkstattTermin = { id: string; day: string; wd: string; mon: string
 export function TerminWahl({ termine, zeit, preis, wa }: { termine: WerkstattTermin[]; zeit: string; preis: string; wa: string }) {
   const t = useTranslations("kreativwerkstatt");
   const [wahl, setWahl] = useState<string[]>([]);
+  const [neu, setNeu] = useState<string | null>(null);
+  const [rand, setRand] = useState({ oben: false, unten: false });
+  const liste = useRef<HTMLDivElement>(null);
   const gewaehlt = termine.filter((d) => wahl.includes(d.id));
-  const text = gewaehlt.map((d) => `${d.wd} ${d.day}. ${d.mon} (${d.title})`).join(", ");
+  const text = gewaehlt.map((d) => `• ${d.wd} ${d.day}. ${d.mon}: ${d.title}`).join("\n");
+
+  const umschalten = (id: string) => {
+    const an = wahl.includes(id);
+    setWahl(an ? wahl.filter((x) => x !== id) : [...wahl, id]);
+    setNeu(an ? null : id);
+  };
+  // Feste Kartenhöhe: Die Liste scrollt in sich, ein neu gewählter Termin rückt ins Bild, der Knopf bleibt am Platz.
+  const raender = () => {
+    const el = liste.current;
+    if (!el) return;
+    setRand({ oben: el.scrollTop > 2, unten: el.scrollTop + el.clientHeight < el.scrollHeight - 2 });
+  };
+  useEffect(() => {
+    const el = liste.current;
+    const li = neu ? el?.querySelector<HTMLElement>(`[data-id="${neu}"]`) : null;
+    if (el && li && (li.offsetTop < el.scrollTop || li.offsetTop + li.offsetHeight > el.scrollTop + el.clientHeight)) {
+      const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollTo({ top: li.offsetTop + li.offsetHeight - el.clientHeight, behavior: ruhig ? "auto" : "smooth" });
+    }
+    raender();
+  }, [neu, wahl]);
   return (
     <div className="kw-book">
       <div className="kd-list">
@@ -25,7 +49,7 @@ export function TerminWahl({ termine, zeit, preis, wa }: { termine: WerkstattTer
             <button
               className={clsx("kd-row", an && "is-on")}
               type="button"
-              onClick={() => setWahl(an ? wahl.filter((x) => x !== d.id) : [...wahl, d.id])}
+              onClick={() => umschalten(d.id)}
               aria-pressed={an}
               disabled={d.frei === 0}
               data-snd="pop"
@@ -64,15 +88,23 @@ export function TerminWahl({ termine, zeit, preis, wa }: { termine: WerkstattTer
           </span>
           <span>{t("gewaehlt", { n: gewaehlt.length })}</span>
         </div>
-        <ul className="kw-sel">
-          {gewaehlt.map((d) => (
-            <li key={d.id}>
-              <span>{`${d.wd} ${d.day}. ${d.mon}`}</span>
-              <span className="mute">{d.title}</span>
-            </li>
-          ))}
-        </ul>
-        {gewaehlt.length === 0 && <p className="kw-empty">{t("nochKeinTerminGewaehlt")}</p>}
+        <div className={clsx("kw-sel-w", rand.oben && "is-oben", rand.unten && "is-unten")} ref={liste} onScroll={raender} onAnimationEnd={raender}>
+          {gewaehlt.length === 0 ? (
+            <p className="kw-empty">{t("nochKeinTerminGewaehlt")}</p>
+          ) : (
+            <ul className="kw-sel">
+              {gewaehlt.map((d) => (
+                <li key={d.id} data-id={d.id}>
+                  <span>{`${d.wd} ${d.day}. ${d.mon}`}</span>
+                  <span className="mute">{d.title}</span>
+                  <button className="kw-x" type="button" onClick={() => umschalten(d.id)} aria-label={t("entfernen", { termin: `${d.wd} ${d.day}. ${d.mon}` })} data-snd="soft">
+                    <Ico n="schliessen" s={12} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
         <div className="kw-price">
           <span>{t("proNachmittag")}</span>
           <span>{preis}</span>

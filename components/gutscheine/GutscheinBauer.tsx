@@ -39,7 +39,16 @@ export function GutscheinBauer({ wa }: { wa: string }) {
   const name = (o: string) => (art === "kurs" ? o : art === "auszeit" ? t(`auszeitWahl.${o}`) : o === "anderer" ? t("andererBetrag") : `CHF ${o}`);
   const href = buildWhatsAppUrl(
     wa,
-    t("waGutschein", { titel, unter, farbe: t(`farbe.${farbe.id}`), an: an || "…", von: von || "…", weg: t(`wegText.${weg}`), nachricht: text || "…" }),
+    t("waGutschein", {
+      titel,
+      unter,
+      farbe: t(`farbe.${farbe.id}`),
+      an,
+      von,
+      nachricht: text,
+      weg: t(`wegText.${weg}`),
+      wegFrage: weg === "abholen" ? "" : `\n${t(`wegFrage.${weg}`)}`,
+    }),
   );
   const umschalter = <X extends string>(liste: readonly X[], wert: X, label: (x: X) => string, setzen: (x: X) => void) => (
     <div className="seg [--sw:min(124px,calc((100vw_-_48px)/3))]" role="group">

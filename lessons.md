@@ -161,3 +161,24 @@ Context:  Logo auf Gutschein und Briefmarke hatte die dunkle statt der hellen Va
           Grundriss waren <span> statt <i> und dadurch unsichtbar.
 Fix:      <Marke farbe="hell" />, <i /> im Grundriss.
 Takeaway: Neben CSS auch jede SVG-Form (d, fill, stroke) und ein Bild in 40-px-Kacheln vergleichen.
+
+### [2026-12-21] — CSS — Kopfleiste blieb nach Mausklick offen
+Context:  Header bleibt bei Seitenwechseln stehen. Chrome fokussiert Links und Knöpfe beim Klick.
+Finding:  `.is-mini .nav:focus-within` hielt die Leiste nach Klick auf «Shop» oder die Blume als breite
+          Pille offen, erst ein Klick irgendwo sonst liess sie plötzlich zuklappen.
+Fix:      Klick per Maus (`e.detail > 0`) in der <nav> gibt den Fokus wieder ab. Tastatur behält ihn.
+Takeaway: In dauerhaften Leisten nie auf `:focus-within` allein verlassen, wenn Klicks den Fokus setzen.
+
+### [2026-12-21] — CSS — `backdrop-filter` gehört in die Transition-Liste
+Context:  Kopfleiste wechselt zwischen durchsichtig (oben) und Glas (Pille).
+Finding:  Ohne Eintrag in `transition` springt die Unschärfe sofort an/aus, während Farbe und Form
+          weich blenden. `none` ↔ `blur()` lässt sich überblenden.
+Fix:      `backdrop-filter .6s` (und -webkit-) in styles/feinschliff.css.
+Takeaway: Übergänge Bild für Bild prüfen (Animationen anhalten, currentTime setzen, messen).
+
+### [2026-12-21] — CSS — Animation mit `fill-mode: both` vergrössert die Scrollhöhe dauerhaft
+Context:  Liste in der Auswahl-Karte der Kreativwerkstatt scrollt in sich (`overflow-y:auto`).
+Finding:  Die beendete Einblend-Animation (translateY(18px) → none, `both`) bleibt wirksam, Chrome
+          rechnet ihre Startlage weiter zur Scrollhöhe: 18 px Überlauf, Verlauf unten ohne Grund.
+Fix:      In Scroll-Containern `animation-fill-mode: backwards`.
+Takeaway: In scrollbaren Bereichen keine nachwirkenden Transform-Animationen.

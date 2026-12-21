@@ -176,7 +176,7 @@
     "geschenkText": "Für einen Kurs oder einen Betrag nach Wahl.",
     "gutscheinGestalten": "Gutschein gestalten",
     "whatsappSchreiben": "WhatsApp schreiben",
-    "waHallo": "Hallo Atelier Türkis, ich habe eine Frage: ",
+    "waHallo": "Hallo Atelier Türkis, ich habe eine Frage:\n\n",
     "bisBald": "Bis bald<br></br>im <em>Atelier.</em>",
     "bisBaldText": "Für einen Kurs, eine Auszeit oder einfach auf einen Kaffee. Wir freuen uns auf dich.",
     "skulptur": {
@@ -363,15 +363,15 @@
     "freiVon": "{frei} von {total}",
     "plaetzenFrei": "Plätzen frei",
     "wirFindenTermin": "Wir finden zusammen einen Termin",
-    "waAnmelden": "Hallo Atelier Türkis, ich möchte mich für «{kurs}» am {wann} anmelden. Anzahl Personen: 1. Mein Name: ",
-    "waWarteliste": "Hallo Atelier Türkis, bitte setzt mich für «{kurs}» am {wann} auf die Warteliste. Anzahl Personen: 1. Mein Name: ",
-    "waEvent": "Hallo Atelier Türkis, ich komme gerne an «{kurs}» am {wann}. Anzahl Personen: 1. Mein Name: ",
-    "waFrage": "Hallo Atelier Türkis, ich habe eine Frage zu «{kurs}»: ",
+    "waAnmelden": "Hallo Atelier Türkis, ich möchte mich gerne anmelden:\n\n{kurs}\n{wann}\n\nAnzahl Personen: \nName: ",
+    "waWarteliste": "Hallo Atelier Türkis, bitte setzt mich auf die Warteliste:\n\n{kurs}\n{wann}\n\nAnzahl Personen: \nName: ",
+    "waEvent": "Hallo Atelier Türkis, ich komme gerne vorbei:\n\n{kurs}\n{wann}\n\nAnzahl Personen: \nName: ",
+    "waFrage": "Hallo Atelier Türkis, ich habe eine Frage zum Kurs «{kurs}»:\n\n",
     "linkKopiert": "Link kopiert",
     "linkKopieren": "Link kopieren",
     "terminVorbei": "Dieser Termin ist vorbei.",
     "anfragen": "Anfragen",
-    "waVorbei": "Hallo Atelier Türkis, ich interessiere mich für «{kurs}». Wann findet der Kurs das nächste Mal statt? "
+    "waVorbei": "Hallo Atelier Türkis, ich interessiere mich für den Kurs «{kurs}». Wann findet er das nächste Mal statt?"
   },
   "start": {
     "atelier": "Atelier",
@@ -741,8 +741,9 @@
     "zeit": "{von} bis {bis}",
     "hoechstens": "Höchstens {n} Kinder",
     "weniger": "CHF {n} weniger",
-    "waAnmelden": "Hallo Atelier Türkis, ich möchte mein Kind für die Kreativwerkstatt anmelden: {termine}. Name und Alter des Kindes: ",
-    "waFrage": "Hallo Atelier Türkis, ich habe eine Frage zur Kreativwerkstatt: "
+    "waAnmelden": "Hallo Atelier Türkis, ich möchte mein Kind für die Kreativwerkstatt anmelden:\n\n{termine}\n\nName des Kindes: \nAlter: ",
+    "waFrage": "Hallo Atelier Türkis, ich habe eine Frage zur Kreativwerkstatt:\n\n",
+    "entfernen": "{termin} entfernen"
   },
   "anfrage": {
     "anfrage": "Anfrage",
@@ -770,14 +771,11 @@
     "mehrereAntwortenMoeglichDen": "Mehrere Antworten möglich. Den genauen Termin finden wir zusammen.",
     "tage": "Tage",
     "monat": "Monat",
-    "wieErreichenWirDich": "Wie erreichen wir dich?",
-    "wirAntwortenPersoenlichPer": "Wir antworten persönlich, per E-Mail oder WhatsApp.",
+    "wieErreichenWirDich": "Deine Nachricht",
+    "wirAntwortenPersoenlichPer": "Alles ist vorbereitet. Ein Klick öffnet WhatsApp mit diesem Text, du musst ihn nur noch abschicken.",
     "text": " ",
-    "name": "Name",
-    "eMail": "E-Mail",
-    "telefonOptional": "Telefon (optional)",
-    "nachrichtOptional": "Nachricht (optional)",
-    "antwortLieberPerWhatsapp": "Antwort lieber per WhatsApp",
+    "name": "Dein Name",
+    "nachrichtOptional": "Möchtest du noch etwas ergänzen? (optional)",
     "zurueck": "Zurück",
     "schrittVon": "Schritt <b>{stepNo}</b> von {stepTotal}",
     "fastGeschafft": "Fast geschafft.",
@@ -798,7 +796,7 @@
       "technik": "Technik",
       "wer": "Personen",
       "wann": "Termin",
-      "kontakt": "Kontakt"
+      "kontakt": "Nachricht"
     },
     "wer": {
       "allein": "Für mich",
@@ -830,15 +828,12 @@
     "perWhatsappSenden": "Per WhatsApp senden",
     "uebersichtZu": "Übersicht einklappen",
     "uebersichtAuf": "Übersicht ausklappen",
-    "nameFehlt": "Bitte schreib uns deinen Namen.",
-    "mailFalsch": "Diese E-Mail-Adresse stimmt noch nicht ganz.",
     "keineKurse": "Gerade ist kein Termin ausgeschrieben. Frag gerne einen eigenen Kurs an.",
-    "waText": "Hallo Atelier Türkis, meine Anfrage: {angaben}. Mein Name: {name}",
-    "waMail": "E-Mail: {mail}",
-    "waTel": "Telefon: {tel}",
-    "waNachricht": "Nachricht: {text}",
-    "waAntwort": "Antwort gerne per WhatsApp",
-    "waDirekt": "Hallo Atelier Türkis, ich habe eine Frage: "
+    "waDirekt": "Hallo Atelier Türkis, ich habe eine Frage:\n\n",
+    "vorschau": "So kommt deine Nachricht an",
+    "waKurs": "Hallo Atelier Türkis, ich möchte mich für einen Kurs anmelden:\n\n{angaben}",
+    "waEigen": "Hallo Atelier Türkis, ich möchte einen eigenen Kurs anfragen:\n\n{angaben}",
+    "waGruss": "Liebe Grüsse"
   },
   "shop": {
     "shop": "Shop",
@@ -927,10 +922,10 @@
       "salbei": "Salbei",
       "nacht": "Nacht"
     },
-    "waAnfrage": "Hallo Atelier Türkis, ich interessiere mich für «{titel}»{angaben}. Ist es noch verfügbar? ",
-    "waReservieren": "Hallo Atelier Türkis, könnt ihr mir «{titel}» für 7 Tage reservieren? Mein Name: ",
-    "waAnsehen": "Hallo Atelier Türkis, ich würde «{titel}» gerne im Atelier ansehen. Wann passt es euch? ",
-    "waAehnlich": "Hallo Atelier Türkis, mir gefällt «{titel}». Macht ihr etwas Ähnliches? ",
+    "waAnfrage": "Hallo Atelier Türkis, ich interessiere mich für «{titel}»{angaben}. Ist das Stück noch verfügbar?",
+    "waReservieren": "Hallo Atelier Türkis, könnt ihr mir «{titel}» für 7 Tage reservieren?\n\nName: ",
+    "waAnsehen": "Hallo Atelier Türkis, ich würde «{titel}» gerne im Atelier ansehen. Wann passt es euch?",
+    "waAehnlich": "Hallo Atelier Türkis, mir gefällt «{titel}». Macht ihr etwas Ähnliches?",
     "etwasAehnliches": "Nach etwas Ähnlichem fragen",
     "selbst": {
       "buchbinden": "Dein eigenes <em>Notizbuch</em>",
@@ -1093,7 +1088,7 @@
       "titel": "Auszeit im Atelier",
       "beschreibung": "Ein ruhiger Platz zum Malen, Ausprobieren oder Teetrinken. Für alle, die nach einer Krankheit oder im Alltag eine Pause brauchen."
     },
-    "waCalm": "Hallo, ich interessiere mich für eine Auszeit im Atelier. ",
+    "waCalm": "Hallo Atelier Türkis, ich interessiere mich für eine Auszeit im Atelier.\n\nWunschtermin: \nAnzahl Personen: ",
     "hinweisAn": "Atme mit dem Kreis. Nochmals tippen zum Beenden.",
     "hinweisAus": "Tippe auf den Kreis, wenn du kurz durchatmen möchtest."
   },
@@ -1216,7 +1211,7 @@
     "stunden": "{n, plural, =1 {1 Stunde} other {# Stunden}}",
     "nPersonen": "{n, plural, =1 {1 Person} other {# Personen}}",
     "vonBis": "{von} bis {bis}",
-    "waRaum": "Hallo Atelier Türkis, ich möchte den Raum mieten: {angaben}, {preis}. Anlass: "
+    "waRaum": "Hallo Atelier Türkis, ich möchte den Raum mieten:\n\n{angaben}\n{preis}\n\nAnlass: "
   },
   "firmen": {
     "firmen": "Firmen",
@@ -1292,7 +1287,7 @@
       "titel": "Für Firmen und Teams",
       "beschreibung": "Teamevents im Atelier und handgemachte Geschenke auf Bestellung: Notizbücher, Karten, Schachteln und Cyanotypien aus Degersheim."
     },
-    "waTeam": "Hallo Atelier Türkis, wir interessieren uns für ein Teamevent / eine Auftragsarbeit. Firma: , Anzahl Personen: , Wunschtermin: "
+    "waTeam": "Hallo Atelier Türkis, wir interessieren uns für ein Teamevent oder eine Auftragsarbeit.\n\nFirma: \nAnzahl Personen: \nWunschtermin: "
   },
   "gutscheine": {
     "gutscheine": "Gutscheine",
@@ -1368,7 +1363,11 @@
     "dich": "dich",
     "deinName": "[dein Name]",
     "vielFreude": "Viel Freude im Atelier!",
-    "waGutschein": "Hallo Atelier Türkis, ich möchte einen Gutschein bestellen: {titel} ({unter}), Farbe {farbe}, für {an}, von {von}. {weg}. Nachricht: {nachricht}"
+    "waGutschein": "Hallo Atelier Türkis, ich möchte einen Gutschein bestellen:\n\n{titel} ({unter})\nFarbe: {farbe}\nFür: {an}\nVon: {von}\nText auf dem Gutschein: {nachricht}\n\n{weg}{wegFrage}",
+    "wegFrage": {
+      "mail": "E-Mail-Adresse: ",
+      "post": "Postadresse: "
+    }
   },
   "impressum": {
     "seo": {

@@ -5,7 +5,7 @@ import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { Ico } from "@/components/ui/Ico";
 import { rich } from "@/components/ui/rich";
@@ -25,12 +25,10 @@ const TAGE = ["abend", "sa", "so", "flex"] as const;
 const SCHRITTE = { kurs: ["kurs", "wer", "kontakt"], eigen: ["technik", "wer", "wann", "kontakt"] } as const;
 const ANGEZEIGT = 5;
 
+// Die Anfrage geht per WhatsApp raus: keine E-Mail, kein Telefon. Name und Zusatz sind freiwillig.
 const kontaktSchema = z.object({
-  name: z.string().trim().min(1, "nameFehlt"),
-  mail: z.union([z.literal(""), z.email("mailFalsch")]),
-  tel: z.string(),
+  name: z.string(),
   nachricht: z.string(),
-  perWhatsapp: z.boolean(),
 });
 type Kontakt = z.infer<typeof kontaktSchema>;
 
@@ -48,7 +46,8 @@ const umschalten = <X,>(liste: X[], x: X) => (liste.includes(x) ? liste.filter((
 
 export function AnfrageAssistent({ kurse, monate, wa, start = {} }: Props & { start?: Start }) {
   const t = useTranslations("anfrage");
-  const [art, setArt] = useState<"kurs" | "eigen">(start.thema || start.technik || kurse.length === 0 ? "eigen" : "kurs");
+  // Ohne gewählten Kurs passt die Seite zu ihrem Titel «Eigenen Kurs anfragen».
+  const [art, setArt] = useState<"kurs" | "eigen">(start.kurs && !start.thema && !start.technik ? "kurs" : "eigen");
   const [schritt, setSchritt] = useState(0);
   const [kurs, setKurs] = useState(start.kurs ?? kurse[0]?.slug);
   const [technik, setTechnik] = useState<TechId | undefined>(start.technik);
@@ -59,10 +58,11 @@ export function AnfrageAssistent({ kurse, monate, wa, start = {} }: Props & { st
   const [mon, setMon] = useState<string[]>([]);
   const [offen, setOffen] = useState(true);
   const [gesendet, setGesendet] = useState("");
-  const { register, handleSubmit, formState, reset } = useForm<Kontakt>({
+  const { register, handleSubmit, reset, control } = useForm<Kontakt>({
     resolver: zodResolver(kontaktSchema),
-    defaultValues: { name: "", mail: "", tel: "", nachricht: "", perWhatsapp: false },
+    defaultValues: { name: "", nachricht: "" },
   });
+  const eingabe = useWatch({ control });
 
   const schritte: readonly (keyof typeof inhalt)[] = SCHRITTE[art];
   const aktuell = schritte[schritt];
@@ -76,29 +76,34 @@ export function AnfrageAssistent({ kurse, monate, wa, start = {} }: Props & { st
     art === "kurs"
       ? gewaehlt && `${gewaehlt.wd} ${gewaehlt.day}. ${gewaehlt.mon}, ${gewaehlt.time}`
       : [...TAGE.filter((x) => tage.includes(x)).map((x) => t(`tag.${x}`)), ...monate.filter((m) => mon.includes(m.id)).map((m) => `${m.name} ${m.jahr}`)].join(", ");
-  const zeilen: { k: string; v?: string; fertig: boolean }[] = [
+  const zeilen: { k: string; v?: string; wa?: string; fertig: boolean }[] = [
     { k: t("zeile.art"), v: t(art === "kurs" ? "kursanmeldung" : "eigenerKurs"), fertig: true },
     ...(art === "eigen" && start.thema ? [{ k: t("zeile.thema"), v: start.thema, fertig: true }] : []),
     art === "kurs"
       ? { k: t("zeile.kurs"), v: gewaehlt?.title, fertig: !!gewaehlt }
       : { k: t("zeile.technik"), v: TECHNIKEN.find((x) => x.id === technik)?.name, fertig: !!technik },
     { k: t("zeile.fuer"), v: t(`wer.${wer}`), fertig: werFertig },
-    { k: t("zeile.personen"), v: [t("nPersonen", { n }), k > 0 && t("davonNKinder", { n: k })].filter(Boolean).join(", "), fertig: werFertig },
+    {
+      k: t("zeile.personen"),
+      v: [t("nPersonen", { n }), k > 0 && t("davonNKinder", { n: k })].filter(Boolean).join(", "),
+      wa: [n, k > 0 && t("davonNKinder", { n: k })].filter(Boolean).join(", "),
+      fertig: werFertig,
+    },
     { k: t("zeile.wann"), v: wann, fertig: !!wann },
   ];
   const gesperrt = aktuell === "kurs" ? !gewaehlt : aktuell === "technik" && !technik && !start.thema;
 
-  const senden = handleSubmit((d) => {
-    const text = [
-      t("waText", { angaben: zeilen.map((z) => `${z.k}: ${z.v || t("nochOffen")}`).join(", "), name: d.name }),
-      d.mail && t("waMail", { mail: d.mail }),
-      d.tel && t("waTel", { tel: d.tel }),
-      d.nachricht.trim() && t("waNachricht", { text: d.nachricht.trim() }),
-      d.perWhatsapp && t("waAntwort"),
+  // Die fertige WhatsApp-Nachricht: dieselbe, die im letzten Schritt als Vorschau steht.
+  const nachrichtFuer = (d: Kontakt) =>
+    [
+      t(art === "kurs" ? "waKurs" : "waEigen", { angaben: zeilen.slice(1).map((z) => `${z.k}: ${z.wa ?? (z.v || t("nochOffen"))}`).join("\n") }),
+      d.nachricht.trim(),
+      [t("waGruss"), d.name.trim()].filter(Boolean).join("\n"),
     ]
       .filter(Boolean)
-      .join("\n");
-    const url = buildWhatsAppUrl(wa, text);
+      .join("\n\n");
+  const senden = handleSubmit((d) => {
+    const url = buildWhatsAppUrl(wa, nachrichtFuer(d));
     window.open(url, "_blank", "noopener");
     setGesendet(url);
   });
@@ -225,39 +230,18 @@ export function AnfrageAssistent({ kurse, monate, wa, start = {} }: Props & { st
         <h2 className="serif wz-h">{t("wieErreichenWirDich")}</h2>
         <p className="wz-sub">{t("wirAntwortenPersoenlichPer")}</p>
         <div className="fields">
-          <div className="field">
-            <input id="f-name" type="text" placeholder=" " autoComplete="name" aria-invalid={!!formState.errors.name} {...register("name")} />
+          <div className="field field-full">
+            <input id="f-name" type="text" placeholder=" " autoComplete="name" {...register("name")} />
             <label htmlFor="f-name">{t("name")}</label>
-            {formState.errors.name && (
-              <span className="field-err" role="alert">
-                {t("nameFehlt")}
-              </span>
-            )}
-          </div>
-          <div className="field">
-            <input id="f-mail" type="email" placeholder=" " autoComplete="email" aria-invalid={!!formState.errors.mail} {...register("mail")} />
-            <label htmlFor="f-mail">{t("eMail")}</label>
-            {formState.errors.mail && (
-              <span className="field-err" role="alert">
-                {t("mailFalsch")}
-              </span>
-            )}
-          </div>
-          <div className="field">
-            <input id="f-tel" type="tel" placeholder=" " autoComplete="tel" {...register("tel")} />
-            <label htmlFor="f-tel">{t("telefonOptional")}</label>
           </div>
           <div className="field field-full">
-            <textarea id="f-msg" rows={3} placeholder=" " {...register("nachricht")} />
+            <textarea id="f-msg" rows={2} placeholder=" " {...register("nachricht")} />
             <label htmlFor="f-msg">{t("nachrichtOptional")}</label>
           </div>
-          <label className="check field-full">
-            <input type="checkbox" {...register("perWhatsapp")} />
-            <span className="cbox">
-              <Ico n="haken" s={12} />
-            </span>
-            <span>{t("antwortLieberPerWhatsapp")}</span>
-          </label>
+          <figure className="wa-vorschau field-full">
+            <figcaption className="label">{t("vorschau")}</figcaption>
+            <p>{nachrichtFuer({ name: eingabe.name ?? "", nachricht: eingabe.nachricht ?? "" })}</p>
+          </figure>
         </div>
       </>
     ),
@@ -340,8 +324,9 @@ export function AnfrageAssistent({ kurse, monate, wa, start = {} }: Props & { st
                 </button>
                 <span className="wz-count">{t.rich("schrittVon", { ...rich, stepNo: schritt + 1, stepTotal: schritte.length })}</span>
                 <button className="btn btn-tq wz-next" type="submit" disabled={gesperrt}>
+                  {letzter && <Ico n="whatsapp" s={15} />}
                   <span>{t(letzter ? "perWhatsappSenden" : "weiter")}</span>
-                  <Ico n="pfeil" s={14} />
+                  {!letzter && <Ico n="pfeil" s={14} />}
                 </button>
               </div>
             </form>

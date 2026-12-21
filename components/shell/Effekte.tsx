@@ -42,17 +42,21 @@ export function Effekte() {
         h = vh;
         w = vh / VERHAELTNIS;
       }
-      const max = Math.max(1, document.documentElement.scrollHeight - vh);
-      const p = Math.min(1, Math.max(0, window.scrollY / max));
       el.style.setProperty("--tqw", `${w}px`);
       el.style.setProperty("--tqh", `${h}px`);
-      el.style.setProperty("--tqy", `${(-(h - vh) * p).toFixed(1)}px`);
+      el.style.setProperty("--tqend", `${(vh - h).toFixed(1)}px`);
+      if (perCss) return;
+      const max = Math.max(1, document.documentElement.scrollHeight - vh);
+      const p = Math.min(1, Math.max(0, window.scrollY / max));
+      el.style.setProperty("--tqy", `${((vh - h) * p).toFixed(1)}px`);
     };
     const anstossen = () => {
       if (!raf) raf = requestAnimationFrame(setzen);
     };
+    // Mit Scroll-Zeitachse bewegt der Browser das Bild selbst (styles/feinschliff.css), das Skript misst nur noch die Grösse.
+    const perCss = CSS.supports("animation-timeline: scroll()");
     setzen();
-    window.addEventListener("scroll", anstossen, { passive: true });
+    if (!perCss) window.addEventListener("scroll", anstossen, { passive: true });
     window.addEventListener("resize", anstossen);
     const ro = new ResizeObserver(anstossen);
     ro.observe(document.body);

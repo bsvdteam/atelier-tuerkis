@@ -5,6 +5,26 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-21] NEUE WEBSITE · Feinschliff nach Pablos Kontrolle (Branch neue-website)
+--------------------------------------------------------------------------------
+- Stand vom 19.12. lokal committet (10d3d5e), damit die Handy-Session (eigener Branch und
+  Worktree) darauf aufbauen kann. Nichts gepusht.
+- Neue Datei styles/feinschliff.css: alles, was über das Design hinaus verbessert ist.
+- Cookie-Karte voll deckend. Kopfleiste: Unschärfe blendet mit, kein Hängenbleiben nach Klick,
+  kleine Leiste kompakt mit ganzem «Kurs finden», Richtungswechsel erst nach 6 px, Nachfedern
+  am Seitenende zählt nicht. Türkis-Hintergrund läuft per Scroll-Zeitachse (wo der Browser kann).
+- Kreativwerkstatt: Auswahl-Karte gleich hoch, Liste scrollt in sich, Termine per × entfernbar.
+- Werk-Detail: Bild bleibt stehen, solange rechts Inhalt kommt.
+- Formulare: keine E-Mail/Telefon mehr. Anfrage zeigt die fertige WhatsApp-Nachricht als Vorschau.
+  Alle WhatsApp-Vorlagen mehrzeilig mit Platzhaltern (Name, Anzahl, Adresse je nach Fall).
+  /anfrage ohne Kurs öffnet «Eigenen Kurs anfragen» (passend zum Titel).
+- Geprüft: 24 Seiten, alle Links/Knöpfe (keiner tot, alle internen Ziele 200), Übergänge der Leiste
+  Bild für Bild ohne Sprung, die drei Zustände pixelgleich mit dem Design.
+
+OPEN (next): (1) Pablo prüft. (2) Branch der Handy-Session prüfen und nach Pablos OK
+  in neue-website mergen. (3) Danach weiter wie im Block darunter (Datenbank, Login, Umzug).
+
+--------------------------------------------------------------------------------
 [2026-12-19] NEUE WEBSITE · Detailabgleich mit dem Design (Branch neue-website)
 --------------------------------------------------------------------------------
 - Original und neue Seite nebeneinander verglichen: alle 21 Seiten als Bild (1440 in Türkis und

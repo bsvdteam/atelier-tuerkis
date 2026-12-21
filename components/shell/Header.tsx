@@ -53,15 +53,28 @@ export function Header({ techniken, naechster, waHallo }: HeaderDaten) {
   const look = useLook();
 
   useEffect(() => {
-    let letzte = window.scrollY;
+    // Richtung erst nach ein paar Pixeln am Stück: kein Flackern bei kleinem Ruckeln, langsames Scrollen zählt trotzdem.
+    // Das Nachfedern am Seitenende (Safari) zählt nicht als Bewegung.
+    const SCHWELLE = 6;
+    const lesen = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      return Math.min(Math.max(window.scrollY, 0), Math.max(max, 0));
+    };
+    let letzte = lesen();
+    let anker = letzte;
+    let runter = true;
     const scroll = () => {
-      const y = window.scrollY;
-      const vorher = letzte; // React ruft die Funktion unten evtl. erst später auf
+      const y = lesen();
+      if (y !== letzte && y > letzte !== runter) {
+        runter = y > letzte;
+        anker = letzte;
+      }
       letzte = y;
+      const weg = y - anker;
       setModus((m) => {
         if (y < 24) return "top";
-        if (y > vorher + 3) return "mini";
-        if (y < vorher - 3) return "pill";
+        if (weg > SCHWELLE) return "mini";
+        if (weg < -SCHWELLE) return "pill";
         return m === "top" ? "pill" : m;
       });
     };
@@ -126,7 +139,13 @@ export function Header({ techniken, naechster, waHallo }: HeaderDaten) {
   return (
     <header className={clsx("nav-wrap", menu ? "is-open is-pill" : `is-${modus}`)}>
       <div className="nav-bar">
-        <nav className="nav" aria-label={t("hauptnavigation")} onMouseLeave={() => spaeter(null, 260)}>
+        <nav
+          className="nav"
+          aria-label={t("hauptnavigation")}
+          onMouseLeave={() => spaeter(null, 260)}
+          // Nach einem Mausklick behält die Leiste den Fokus nicht, sonst klappt sie beim Runterscrollen nicht zu.
+          onClick={(e) => e.detail > 0 && (e.target as HTMLElement).closest<HTMLElement>("a, button")?.blur()}
+        >
           <div className="brand-w">
             <Link className="brand" href="/" aria-label={t("zurStartseite")} onMouseEnter={zuSanft}>
               <span className="mark-w">
