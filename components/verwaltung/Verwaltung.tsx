@@ -12,6 +12,8 @@ import { Rueckfrage, type Frage } from "./Rueckfrage";
 
 type Kontext = {
   store: Store;
+  /** Angemeldete Person, leer ohne Anmeldung (lokal). */
+  email: string;
   heute: string;
   /** Ändert sofort sichtbar und speichert im Hintergrund. false = konnte nicht gespeichert werden. */
   tun: (b: Befehl) => Promise<boolean>;
@@ -35,7 +37,7 @@ export function useVerwaltung() {
   return k;
 }
 
-export function Verwaltung({ stand, heute, children }: { stand: Store; heute: string; children: ReactNode }) {
+export function Verwaltung({ stand, heute, email, children }: { stand: Store; heute: string; email: string; children: ReactNode }) {
   const t = useTranslations("verwaltung");
   const router = useRouter();
   const pfad = usePathname();
@@ -128,8 +130,8 @@ export function Verwaltung({ stand, heute, children }: { stand: Store; heute: st
   );
 
   const wert = useMemo<Kontext>(
-    () => ({ store, heute, tun, laeuft, melden, fragen: setFrage, q, setQ, krume, setKrume, setUngespeichert, verlassen }),
-    [store, heute, tun, laeuft, melden, q, krume, setUngespeichert, verlassen],
+    () => ({ store, email, heute, tun, laeuft, melden, fragen: setFrage, q, setQ, krume, setKrume, setUngespeichert, verlassen }),
+    [store, email, heute, tun, laeuft, melden, q, krume, setUngespeichert, verlassen],
   );
 
   return (

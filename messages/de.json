@@ -2375,6 +2375,20 @@
       "text": "Was schon gespeichert ist, bleibt gespeichert. Versuch es nochmals. Wenn es bleibt, gib den Fehlercode weiter.",
       "nochmal": "Nochmals versuchen",
       "code": "Fehlercode {code}"
+    },
+    "anmeldung": {
+      "seitentitel": "Anmelden",
+      "titel": "Willkommen im Atelier.",
+      "text": "Melde dich mit deiner E-Mail und deinem Passwort an, wie bisher.",
+      "email": "E-Mail",
+      "passwort": "Passwort",
+      "knopf": "Anmelden",
+      "pruefe": "Wird geprüft …",
+      "falsch": "E-Mail oder Passwort stimmt nicht.",
+      "aus": "Die Anmeldung ist gerade nicht erreichbar. Bitte später nochmals versuchen.",
+      "keinRecht": "Mit diesem Zugang kannst du die Website nicht bearbeiten. Melde dich mit einem anderen an.",
+      "abmelden": "Abmelden",
+      "zurWebsite": "Zur Website"
     }
   }
 }

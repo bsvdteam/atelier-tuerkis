@@ -9,6 +9,7 @@ import { useState, type ReactNode } from "react";
 import { Marke } from "@/components/shell/Marke";
 import { Ico, type IcoName } from "@/components/ui/Ico";
 import { PERSONEN } from "@/lib/techniken";
+import { abmelden } from "@/lib/verwaltung/aktionen";
 import { useVerwaltung } from "./Verwaltung";
 
 type Punkt = { href: string; key: string; ico: IcoName; kurz?: true; zahl?: number };
@@ -16,10 +17,11 @@ type Punkt = { href: string; key: string; ico: IcoName; kurz?: true; zahl?: numb
 /** Seitenleiste, Kopfzeile und Inhaltsfläche der Verwaltung. */
 export function Rahmen({ suchen, children }: { suchen: (q: string) => void; children: ReactNode }) {
   const t = useTranslations("verwaltung");
-  const { store, heute, q, krume, laeuft } = useVerwaltung();
+  const { store, email, heute, q, krume, laeuft } = useVerwaltung();
   const pfad = usePathname();
   const [schmal, setSchmal] = useState(false);
-  const ich = PERSONEN[0];
+  // Die Zugänge heissen wie die Personen (elena@…, marianne@…).
+  const ich = PERSONEN.find((p) => email.toLowerCase().startsWith(`${p.key}@`)) ?? PERSONEN[0];
 
   const gruppen: { titel?: string; punkte: Punkt[] }[] = [
     { punkte: [{ href: "/verwaltung", key: "uebersicht", ico: "haus" }] },
@@ -80,6 +82,14 @@ export function Rahmen({ suchen, children }: { suchen: (q: string) => void; chil
             <Ico n="chevronLinks" s={18} />
             <span className="sb-l">{t("nav.einklappen")}</span>
           </button>
+          {email && (
+            <form action={abmelden}>
+              <button type="submit" className="sb-i">
+                <Ico n="tuer" s={18} />
+                <span className="sb-l">{t("anmeldung.abmelden")}</span>
+              </button>
+            </form>
+          )}
           <div className="sb-user">
             <span className="av">
               <Image src={ich.photo} alt="" width={64} height={64} />
@@ -115,6 +125,14 @@ export function Rahmen({ suchen, children }: { suchen: (q: string) => void; chil
             <Ico n="extern" s={14} />
             <span>{t("nav.website")}</span>
           </a>
+          {email && (
+            <form action={abmelden} className="tb-aus">
+              <button type="submit" className="tb-site" aria-label={t("anmeldung.abmelden")}>
+                <Ico n="tuer" s={14} />
+                <span>{t("anmeldung.abmelden")}</span>
+              </button>
+            </form>
+          )}
         </header>
         {children}
       </div>
