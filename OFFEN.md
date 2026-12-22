@@ -29,8 +29,8 @@ Alle anderen Texte stammen aus dem Design und können jederzeit ersetzt werden.
 
 | Bereich | Was |
 |---|---|
-| Produkte | Beschreibung fehlt bei «Schachtel mit Fächli», «Notizbüchlein» und «Büchlein mit Japanischer Bindung». Masse fehlen bei 4, Versand bei allen 6 Produkten. |
-| Kurse | Beim «Gratisschnupperkurs Kreativwerkstatt» (7. April) sind 8 Plätze eingetragen, die bisherige Website hatte keine Angabe. «Ablauf» und «Mitbringen» sind freiwillig und bei allen Kursen leer. |
+| Produkte | Beschreibung fehlt bei «Schachtel mit Fächli», «Notizbüchlein» und «Büchlein mit Japanischer Bindung». Masse fehlen bei 4, Material bei 4, Pflege und Versand bei allen 6. «Von wem» fehlt bei den 4 Schachteln. Leere Angaben zeigt die Website einfach nicht an. |
+| Kurse | **Technik** fehlt bei 11 von 12 Kursen (nur «Buchbinden» hat eine). Ohne Technik erscheint ein Kurs nicht unter «Techniken» und nicht im Technik-Filter. Beim «Gratisschnupperkurs Kreativwerkstatt» (7. April) sind 8 Plätze eingetragen, die bisherige Website hatte keine Angabe. «Ablauf» und «Mitbringen» sind freiwillig und fast überall leer. Vergangene Kurse (7 Stück) zeigt die Website nicht mehr. Wer einen davon wiederholen will, setzt in der Verwaltung ein neues Datum. Dabei fehlen bei «Handyhülle filzen» Beschreibung und Bilder, bei «Ferienkurs für Kinder» und «Kinderkurs Lebkuchen» die Bilder. |
 | Kindergeburtstage | Preis CHF 25 pro Kind. Die bisherige Regel «ab 6 Kindern CHF 20» gehört in die Beschreibung, falls sie weiter gilt. |
 | Kreativwerkstatt | 5 Mittwoche bis 10. März sind eingetragen, die Themen sind leer (freiwillig). Geschwisterrabatt CHF 5 bestätigen. |
 
