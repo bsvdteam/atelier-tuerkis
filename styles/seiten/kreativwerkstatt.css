@@ -56,3 +56,13 @@
 :where(.s-kreativwerkstatt) .kd-row{grid-template-columns:24px 70px minmax(0,1fr)}
 :where(.s-kreativwerkstatt) .kd-seat{display:none}
 }
+:where(.s-kreativwerkstatt) .kw-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+:where(.s-kreativwerkstatt) .kw-gal .crop{height:340px;border-radius:16px}
+@media (max-width:1000px){
+:where(.s-kreativwerkstatt) .kw-gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+:where(.s-kreativwerkstatt) .kw-gal .crop{height:300px}
+}
+@media (max-width:720px){
+:where(.s-kreativwerkstatt) .kw-gal{gap:10px}
+:where(.s-kreativwerkstatt) .kw-gal .crop{height:220px}
+}

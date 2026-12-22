@@ -9,7 +9,7 @@ import { CookieLink, KlangLink, NachOben } from "./FussKnoepfe";
 import { JetztInDegersheim } from "./JetztInDegersheim";
 import { Skulptur } from "./Skulptur";
 
-const ANGEBOT = ["kurse", "kreativwerkstatt", "techniken", "auszeit", "raeume", "firmen", "gutscheine"];
+const ANGEBOT = ["kurse", "kreativwerkstatt", "techniken", "auszeit", "raeume", "teams", "gutscheine"];
 
 export async function Footer() {
   const t = await getTranslations("huelle");

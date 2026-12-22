@@ -15,6 +15,14 @@ import { seo } from "@/lib/seo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { datumsteile, plusMinuten } from "@/lib/zeit";
 
+/** Fotos aus der Kreativwerkstatt unter dem Ablauf. */
+const GALERIE = [
+  ["kw_rollen", "rollen"],
+  ["kw_eier", "eier"],
+  ["kw_natur", "natur"],
+  ["cy_kind1", "blau"],
+] as const;
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("kreativwerkstatt.seo");
   return seo({ titel: t("titel"), beschreibung: t("beschreibung"), pfad: "/kreativwerkstatt", bild: "/bilder/kreativwerkstatt.jpg" });
@@ -73,8 +81,8 @@ export default async function KreativwerkstattPage() {
           </div>
           <div className="kw-r enter">
             <figure className="crop h-[600px]">
-              <Bild k="cy_kind1" sofort sizes="(max-width: 1080px) 92vw, 600px" />
-              <span className="cap">{t("einBlauesBildFrisch")}</span>
+              <Bild k="kw_farben" sofort sizes="(max-width: 1080px) 92vw, 600px" />
+              <span className="cap">{t("farbenMischen")}</span>
             </figure>
           </div>
         </div>
@@ -91,6 +99,14 @@ export default async function KreativwerkstattPage() {
               </li>
             ))}
           </ol>
+          <div className="kw-gal">
+            {GALERIE.map(([k, text]) => (
+              <figure className="crop rv-img" key={k}>
+                <Bild k={k} sizes="(max-width: 1000px) 46vw, 300px" />
+                <span className="cap">{t(`bilder.${text}`)}</span>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
       <section className="sec-s pt-0 scroll-mt-20" id="termine">

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Ico } from "@/components/ui/Ico";
 import type { Workshop, WorkshopSettings } from "@/lib/data/types";
 import { neueId } from "@/lib/verwaltung/vorlagen";
-import { datumsteile, naechsterMittwoch } from "@/lib/zeit";
+import { datumsteile, inZweiWochen, naechsterMittwoch } from "@/lib/zeit";
 import { Flaeche, Hinweis, Leer, useSelbstSichern, Zaehler, ZahlFeld } from "./bausteine";
 import { useLoeschen } from "./useLoeschen";
 import { useVerwaltung } from "./Verwaltung";
@@ -26,7 +26,7 @@ export function Werkstatt() {
 
   const hinzu = async () => {
     const letzter = kommende.at(-1)?.date;
-    const termin: Workshop = { id: neueId("w"), date: naechsterMittwoch(letzter ?? heute), theme: "", booked: 0, total: parseInt(store.workshopSettings.max, 10) || 8, on: true };
+    const termin: Workshop = { id: neueId("w"), date: letzter ? inZweiWochen(letzter) : naechsterMittwoch(heute), theme: "", booked: 0, total: parseInt(store.workshopSettings.max, 10) || 8, on: true };
     if (!(await tun({ art: "mittwoch.speichern", termin }))) return;
     melden(t("hinzu"));
     document.getElementById(`thema-${termin.id}`)?.focus();

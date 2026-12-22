@@ -5,6 +5,28 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-22] RÜCKMELDUNGEN ATELIER · Kategorien, Teams, Texte, Fotos, «Noch ergänzen»
+--------------------------------------------------------------------------------
+- Shop-Kategorien neu: Kartonage, Buchbinden, Genähtes (types, schema, werke.ts, vorlagen.ts, seed, Übernahme-
+  Skript). Datenbank: schachteln → kartonage, buecher → buchbinden (beim Livegang umgestellt). Leere Kategorien
+  erscheinen im Shop nicht als Filter. Genähtes hat keine Technik-Seite: Kasten «Selbst ausprobieren» entfällt.
+  Ansicht «An der Wand» hängt neu an der Vorlage «Bild» statt an der Kategorie.
+- «Für Firmen» heisst «Für Teams» (/teams, /firmen leitet weiter). Texte auf Schulteams, Vereine und Firmen
+  ausgerichtet, Zeitaufbau (Teamabend, Workshop, Auf Mass) gleich. Auftragsarbeiten: «in kleinen Stückzahlen».
+- Texte: «Es sind keine Vorkenntnisse nötig» (Geschichte, Was uns wichtig ist, Startbild), Elena ohne Kartonage,
+  Gutscheine drei Jahre gültig (Seite und AGB), Kreativwerkstatt «jeden zweiten Mittwoch» überall.
+  Startseite: Kreativwerkstatt-Zeit aus den Angaben der Verwaltung statt fest «14:00 bis 16:30».
+- Verwaltung: Karte «Noch ergänzen» in der Übersicht (lib/verwaltung/luecken.ts): je Kurs und Produkt, was
+  fehlt (Beschreibung, Bilder, Preis, Zeit, leere Blöcke), mit Link. «Kurse ohne Preis» ist darin aufgegangen.
+  «Termin in zwei Wochen hinzufügen» setzt den Mittwoch zwei Wochen nach dem letzten (lib/zeit.ts inZweiWochen).
+- Fotos (public/bilder): Kreativwerkstatt (Startbild der Seite + 4 Fotos unter dem Ablauf), Stempeln (erstes
+  Foto, Technik-Seite und Übersicht), Gruppe am Tisch (Teams, Startseite). Startbild: die drei Einblicke
+  wechseln reihum alle 4,2 s aus zehn Fotos (nicht bei reduzierter Bewegung, nicht unter der Maus).
+- Geprüft: tsc, eslint, build; lokal mit Kopie der echten Daten (DATEN=datei), Desktop und 390 px.
+
+OPEN (next): Texte und Angaben laut OFFEN.md von Elena und Marianne. Genähtes-Produkte erfassen.
+
+--------------------------------------------------------------------------------
 [2026-12-21] HANDY-NEUGESTALTUNG · Menü, Hintergrund, Footer, Anfrage (Branch claude/mobil-c96303)
 --------------------------------------------------------------------------------
 - Kopfleiste bis 1100 px: eine Kapsel in der Mitte (Zeichen, Schriftzug, dunkler Menüknopf), beim

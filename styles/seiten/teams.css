@@ -1,0 +1,90 @@
+:where(.s-teams) .fstrip{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:stretch;height:460px}
+:where(.s-teams) .fstrip>*{height:100%}
+:where(.s-teams) .fcard{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.55);overflow:hidden;transition:transform .8s var(--ease),border-color .5s,box-shadow .8s var(--ease)}
+:where(.s-teams) .fcard:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:0 30px 50px -36px rgba(14,53,55,.45)}
+:where(.s-teams) .fc-blob{position:absolute;right:-60px;top:-60px;width:200px;height:200px;pointer-events:none}
+:where(.s-teams) .fc-blob path{fill:var(--c);opacity:.18;transform-origin:center;transform-box:fill-box;transition:transform 1.4s var(--ease),opacity .8s}
+:where(.s-teams) .fcard:hover .fc-blob path{transform:scale(1.5) rotate(30deg);opacity:.26}
+:where(.s-teams) .fcard h3{font-size:30px;line-height:1.1;margin-top:28px}
+:where(.s-teams) .fc-meta{display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--mute)}
+:where(.s-teams) .fc-meta li{display:flex;align-items:center;gap:10px}
+:where(.s-teams) .fc-meta .ico{color:var(--tq)}
+:where(.s-teams) .fcard p{font-size:13px;color:var(--mute);flex:1}
+:where(.s-teams) .fc-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);font-size:12px}
+:where(.s-teams) .exs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px;align-items:stretch}
+:where(.s-teams) .ex{display:flex;flex-direction:column;gap:16px}
+:where(.s-teams) .ex .crop,:where(.s-teams) .ex .tart{border-radius:14px}
+:where(.s-teams) .ex-b{display:flex;flex-direction:column;gap:8px;flex:1;align-items:flex-start}
+:where(.s-teams) .ex-b b{font-size:24px;font-weight:300;line-height:1.15}
+:where(.s-teams) .ex-b>span:nth-child(3){font-size:13px;color:var(--mute)}
+:where(.s-teams) .ex-f{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);width:100%;font-size:12px}
+:where(.s-teams) .ex-f .ico{color:var(--tq)}
+:where(.s-teams) .fband{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;padding:64px 72px;border-radius:22px;background:var(--deep);color:var(--on-deep);overflow:hidden}
+:where(.s-teams) .fband h2{position:relative;font-size:40px;line-height:1.1}
+:where(.s-teams) .fband h2 em{color:#8FD6D0}
+:where(.s-teams) .fband p{position:relative;color:var(--on-deep-mute);font-size:14px;margin-top:8px}
+:where(.s-teams) .fband .actions{position:relative}
+:where(.s-teams) .fband-blob{position:absolute;right:-120px;top:-160px;width:420px;height:420px;opacity:.25;pointer-events:none}
+@media (max-width:1000px){
+:where(.s-teams) .fstrip{grid-template-columns:minmax(0,1fr);height:auto}
+:where(.s-teams) .fstrip>*{height:300px}
+:where(.s-teams) .exs{grid-template-columns:repeat(2,minmax(0,1fr))}
+:where(.s-teams) .fband{padding:40px 28px}
+}
+@media (max-width:720px){
+:where(.s-teams) .exs{grid-template-columns:minmax(0,1fr)}
+}
+:where(.s-teams) .flow{position:relative}
+:where(.s-teams) .fl-track{position:relative;height:1px;margin:0 0 28px;background:var(--line)}
+:where(.s-teams) .fl-track i{position:absolute;left:0;top:0;height:1px;width:100%;background:var(--tq-2);transform-origin:left;transform:scaleX(0);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+:where(.s-teams) .flow:hover .fl-track i,:where(.s-teams) .fl-c.in~.x,:where(.s-teams) .flow.is-in .fl-track i{transform:scaleX(1)}
+@supports (animation-timeline: view()){
+:where(.s-teams) .fl-track i{transition:none;animation:flTrack linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
+}
+@keyframes flTrack{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+:where(.s-teams) .fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+:where(.s-teams) .fl-c{position:relative;display:flex;flex-direction:column;gap:22px;padding:14px 14px 22px;border-radius:24px;background:rgba(255,255,255,.55);border:1px solid var(--line);transition:transform .9s var(--ease),border-color .5s,box-shadow .9s var(--ease),background-color .5s}
+:where(.s-teams) .fl-c:hover{transform:translateY(-6px);border-color:var(--line-2);background:#fff;box-shadow:0 30px 60px -40px rgba(14,53,55,.35)}
+:where(.s-teams) .fl-c::before{content:'';position:absolute;left:28px;top:-34px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--tq-2);transition:background-color .5s,transform .6s var(--ease)}
+:where(.s-teams) .fl-c:hover::before{background:var(--tq-2);transform:scale(1.25)}
+:where(.s-teams) .fl-art{position:relative;height:200px;border-radius:16px;background:radial-gradient(80% 90% at 30% 20%,#fff,var(--tq-mist));overflow:hidden}
+:where(.s-teams) .fl-art svg{position:absolute;inset:0;width:100%;height:100%;padding:14px 24px 22px}
+:where(.s-teams) .fl-art .fa{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+:where(.s-teams) .fl-art .fa-l{stroke:var(--mute);stroke-dasharray:.04 .05}
+:where(.s-teams) .fl-art .fa-s{stroke:var(--tq);stroke-dasharray:.012 .012}
+:where(.s-teams) .fl-art .fa-r{stroke:#9B4F4A}
+:where(.s-teams) .fl-art .fd{fill:var(--tq-2)}
+:where(.s-teams) .fl-art .fs{fill:var(--c);stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:center;transition:transform .7s var(--ease)}
+:where(.s-teams) .fl-c:hover .fs{transform:scale(1.12)}
+:where(.s-teams) .fl-c:hover .fs:nth-of-type(2){transition-delay:.08s}
+:where(.s-teams) .fl-c:hover .fs:nth-of-type(3){transition-delay:.16s}
+:where(.s-teams) .fd{animation:flType 1.4s ease-in-out infinite}
+:where(.s-teams) .fd2{animation-delay:.18s}
+:where(.s-teams) .fd3{animation-delay:.36s}
+@keyframes flType{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+:where(.s-teams) .fl-art .fd{transform-box:fill-box}
+:where(.s-teams) .ftag{transform-box:fill-box;transform-origin:0 50%;transition:transform 1s var(--ease)}
+:where(.s-teams) .fl-c:hover .ftag{transform:rotate(-6deg) translateX(-4px)}
+:where(.s-teams) .ftag2{transform-box:view-box;transform-origin:154px 60px;animation:flSwing 3.6s ease-in-out infinite alternate}
+@keyframes flSwing{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+:where(.s-teams) .fl-c:hover .fa:not(.fa-l):not(.fa-s){animation:flDraw 1.4s cubic-bezier(.65,0,.35,1) backwards}
+@keyframes flDraw{from{stroke-dasharray:1.01 1.01;stroke-dashoffset:1.01}to{stroke-dasharray:1.01 1.01;stroke-dashoffset:0}}
+:where(.s-teams) .fl-b{display:flex;flex-direction:column;gap:10px;padding:0 10px}
+:where(.s-teams) .fl-k{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+:where(.s-teams) .fl-k b{font-weight:500;color:var(--tq)}
+:where(.s-teams) .fl-k i{width:18px;height:1px;background:var(--line-2)}
+:where(.s-teams) .fl-b h3{font-size:28px;line-height:1.1;letter-spacing:-.01em}
+:where(.s-teams) .fl-b p{font-size:14px;line-height:1.6;color:var(--mute);max-width:340px}
+:where(.s-teams) .fl-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding:16px 10px 0;border-top:1px solid var(--line)}
+:where(.s-teams) .fl-chips span{font-size:11.5px;padding:6px 11px;border-radius:999px;background:var(--paper-2);color:var(--ink)}
+:where(.s-teams) .fl-arr{position:absolute;top:calc(29px + 100px);width:34px;height:34px;margin-left:-17px;display:grid;place-items:center;border-radius:50%;background:var(--paper);border:1px solid var(--line);color:var(--tq);z-index:2;pointer-events:none}
+:where(.s-teams) .fl-arr.a1{left:calc((100% - 48px) / 3 + 12px)}
+:where(.s-teams) .fl-arr.a2{left:calc((100% - 48px) / 3 * 2 + 36px)}
+@media (max-width:1000px){
+:where(.s-teams) .fl{grid-template-columns:minmax(0,1fr)}
+:where(.s-teams) .fl-arr,:where(.s-teams) .fl-track,:where(.s-teams) .fl-c::before{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+:where(.s-teams) .flow *{animation:none !important;transition:none !important}
+:where(.s-teams) .fl-track i{transform:none}
+}

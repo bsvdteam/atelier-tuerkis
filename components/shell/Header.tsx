@@ -31,12 +31,12 @@ const MEHR: { href: string; farbe: string; key: string }[] = [
 const ANGEBOT: { href: string; ico: IcoName; key: string }[] = [
   { href: "/auszeit", ico: "blatt", key: "auszeit" },
   { href: "/raeume", ico: "tuer", key: "raeume" },
-  { href: "/firmen", ico: "koffer", key: "firmen" },
+  { href: "/teams", ico: "koffer", key: "teams" },
   { href: "/gutscheine", ico: "geschenk", key: "gutscheine" },
 ];
 // Handy-Menü: die vier Hauptwege gross, der Rest klein darunter
 const HAUPT = ["kurse", "kreativwerkstatt", "shop", "atelier"];
-const NEBEN = ["techniken", "auszeit", "raeume", "firmen", "gutscheine", "anfrage"];
+const NEBEN = ["techniken", "auszeit", "raeume", "teams", "gutscheine", "anfrage"];
 const gehoertZu = (pfad: string, basen: string[]) => basen.some((b) => pfad === b || pfad.startsWith(`${b}/`));
 
 /** Kopfleiste mit drei Zuständen: offen (oben), kompakt (runterscrollen), Pille (hochscrollen). */
@@ -136,7 +136,7 @@ export function Header({ techniken, naechster, waHallo }: HeaderDaten) {
     kurse: gehoertZu(pfad, ["/kurse", "/techniken", "/kreativwerkstatt", "/anfrage"]),
     shop: gehoertZu(pfad, ["/shop"]),
     atelier: gehoertZu(pfad, ["/atelier"]),
-    angebot: gehoertZu(pfad, ["/auszeit", "/raeume", "/firmen", "/gutscheine"]),
+    angebot: gehoertZu(pfad, ["/auszeit", "/raeume", "/teams", "/gutscheine"]),
   };
 
   return (

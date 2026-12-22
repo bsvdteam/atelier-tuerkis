@@ -67,8 +67,8 @@ export const VORLAGE: Record<Vorlage, BlockTyp[]> = {
   karte: ["desc", "material", "versand"],
 };
 export const VORLAGEN = Object.keys(VORLAGE) as Vorlage[];
-export const VORLAGE_ZU: Record<ProduktKategorie, Vorlage> = { buecher: "buch", schachteln: "objekt", bilder: "bild", karten: "karte", kleines: "karte" };
-export const WIRKUNG_ZU: Record<ProduktKategorie, Darstellung> = { buecher: "paper", schachteln: "obj", bilder: "plain", karten: "paper", kleines: "obj" };
+export const VORLAGE_ZU: Record<ProduktKategorie, Vorlage> = { kartonage: "objekt", buchbinden: "buch", genaehtes: "objekt" };
+export const WIRKUNG_ZU: Record<ProduktKategorie, Darstellung> = { kartonage: "obj", buchbinden: "paper", genaehtes: "obj" };
 
 export const neuerBlock = (t: BlockTyp): ProduktBlock => ({ id: neueId("b"), t, text: "", b: "", h: "", tt: "", who: 1 });
 export const blockVoll = (b: ProduktBlock) => b.t === "artist" || !!(b.text.trim() || b.b || b.h || b.tt);
@@ -85,16 +85,16 @@ export const leeresProdukt = (): Product => ({
   slug: "",
   oldSlugs: [],
   title: "",
-  cat: "bilder",
+  cat: "kartonage",
   price: "",
   avail: "frei",
   unikat: true,
   status: "on",
   ar: "auto",
-  look: "plain",
+  look: "obj",
   imgs: [],
-  tpl: "bild",
-  blocks: VORLAGE.bild.map(neuerBlock),
+  tpl: "objekt",
+  blocks: VORLAGE.objekt.map(neuerBlock),
 });
 
 /** Eintrag i um d Plätze verschieben. */

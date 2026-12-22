@@ -13,7 +13,7 @@ type Sort = (typeof SORTIERUNG)[number];
 type Filter = { kat: string; frei: boolean; sort: Sort };
 const ALLES: Filter = { kat: "", frei: false, sort: "neu" };
 
-/** Filter steht in der Adresse: /shop?kategorie=karten&verfuegbar=1&sortierung=az */
+/** Filter steht in der Adresse: /shop?kategorie=kartonage&verfuegbar=1&sortierung=az */
 function lesen(q: URLSearchParams): Filter {
   const kat = q.get("kategorie") ?? "";
   const sort = q.get("sortierung") as Sort;
@@ -41,6 +41,8 @@ export function Sortiment({ werke, filter: f = ALLES }: { werke: WerkKarte[]; fi
   const setzen = (neu: Partial<Filter>) => schreiben({ ...f, ...neu });
   const passt = (w: WerkKarte, kat: string) => (!kat || w.cat === kat) && (!f.frei || w.avail === "frei");
   const liste = werke.filter((w) => passt(w, f.kat));
+  // Kategorien ohne Stücke (z.B. noch nichts Genähtes) erscheinen nicht als Filter
+  const kategorien = KATEGORIEN.filter((k) => k === f.kat || werke.some((w) => w.cat === k));
   if (f.sort === "unikat") liste.sort((a, b) => Number(b.unikat) - Number(a.unikat));
   if (f.sort === "az") liste.sort((a, b) => a.title.localeCompare(b.title, "de"));
 
@@ -49,7 +51,7 @@ export function Sortiment({ werke, filter: f = ALLES }: { werke: WerkKarte[]; fi
       <div className="wrap">
         <div className="tbar">
           <div className="chips">
-            {["", ...KATEGORIEN].map((k) => (
+            {["", ...kategorien].map((k) => (
               <button type="button" className={clsx("chip", f.kat === k && "is-on")} onClick={() => setzen({ kat: k })} aria-pressed={f.kat === k} key={k}>
                 {t(`kat.${k || "alle"}`)}
                 <sup>{werke.filter((w) => passt(w, k)).length}</sup>

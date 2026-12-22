@@ -294,3 +294,21 @@ Takeaway: Datenform ändern: erst Datenbank so umstellen, dass alter und neuer C
   Fusszeile per box-shadow (zählt nicht zur Scrollhöhe). Randfarbe per Skript passend setzen (lib/client/kante.ts).
 - **Regel:** Auf echtem iPhone prüfen, Browser-Emulation zeigt Statusleiste und Gummiband nicht.
 
+
+### [2026-12-22] — CODE-STIL — Prettier formatiert ganze Dateien um
+Context:  Nach Änderungen an StartHero, Uebersicht, werke.ts u.a. `npx prettier --write` laufen lassen.
+Finding:  Es gibt keine .prettierrc. Prettier nimmt Breite 80 und bricht hunderte unveränderte Zeilen um
+          (Code ist mit langen Zeilen geschrieben, auch mit --print-width 250 nicht deckungsgleich).
+Fix:      Dateien aus HEAD wiederhergestellt und nur die eigenen Änderungen neu angewendet.
+Takeaway: Prettier hier nicht auf bestehende Dateien loslassen. Von Hand im vorhandenen Stil schreiben,
+          prüfen mit tsc und eslint.
+
+### [2026-12-22] — DATEN — Schema-Änderung lokal mit echten Daten testen, ohne die Datenbank anzufassen
+Context:  Shop-Kategorien neu (kartonage, buchbinden, genaehtes). Live-Code und Build lesen website.products.
+Finding:  Mit .env.local liest auch der lokale Build die Live-Datenbank: alte Kategorien lassen den Build
+          scheitern, umgestellte Daten lassen die laufende Live-Seite scheitern.
+Fix:      Kopie der Live-Daten mit neuen Kategorien als data/store.json (gitignored), dann
+          `DATEN=datei npm run build` und mit DATEN=datei starten. Speichern in der Verwaltung geht dann nur in
+          die Datei. Erst beim Livegang: Datenbank umstellen (mit updated_at-Schutz), sofort danach pushen.
+Takeaway: Werte, die der alte Code nicht kennt, erst direkt vor dem Deploy in die Datenbank schreiben.
+          Lokal mit einer Datei-Kopie prüfen. Danach data/store.json löschen.

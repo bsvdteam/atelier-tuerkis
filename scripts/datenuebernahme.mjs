@@ -188,16 +188,15 @@ async function kurs(c, belegt) {
 // ---------- Produkte -----------------------------------------------------------------------------
 
 const VORLAGE = { buch: ["desc", "masse", "material", "artist", "versand"], bild: ["desc", "masse", "material", "artist", "rahmen", "versand"], objekt: ["desc", "masse", "material", "pflege", "versand"], karte: ["desc", "material", "versand"] };
-const VORLAGE_ZU = { buecher: "buch", schachteln: "objekt", bilder: "bild", karten: "karte", kleines: "karte" };
-const WIRKUNG_ZU = { buecher: "paper", schachteln: "obj", bilder: "plain", karten: "paper", kleines: "obj" };
+const VORLAGE_ZU = { kartonage: "objekt", buchbinden: "buch", genaehtes: "objekt" };
+const WIRKUNG_ZU = { kartonage: "obj", buchbinden: "paper", genaehtes: "obj" };
 
 function kategorie(p) {
   const t = `${p.title} ${p.category ?? ""}`;
-  if (/schachtel|box|kartonage/i.test(t)) return "schachteln";
-  if (/buch|büch|notiz/i.test(t)) return "buecher";
-  if (/karte/i.test(t)) return "karten";
-  if (/bild|druck|aquarell/i.test(t)) return "bilder";
-  return "kleines";
+  if (/schachtel|box|kartonage/i.test(t)) return "kartonage";
+  if (/buch|büch|notiz/i.test(t)) return "buchbinden";
+  if (/näh|tasche|filz|stoff/i.test(t)) return "genaehtes";
+  throw new Error(`Kategorie unklar: ${p.title}`);
 }
 
 async function produkt(p) {

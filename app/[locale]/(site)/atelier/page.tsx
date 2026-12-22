@@ -14,7 +14,7 @@ import { seo } from "@/lib/seo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const HALTUNG = [
-  ["leicht", "niemandMussEtwasKoennen"],
+  ["leicht", "keineVorkenntnisse"],
   ["lebendig", "papierLeimUndWasser"],
   ["praezise", "gutesMaterialKlareAnleitung"],
 ] as const;

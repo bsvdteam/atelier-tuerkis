@@ -265,3 +265,8 @@
 :where(.s-start) .owners{grid-template-columns:minmax(0,1fr)}
 :where(.s-start) .iw-b{font-size:44px}
 }
+/* Einblicke im Startbild: neues Foto blendet über dem alten ein */
+:where(.s-start) .ht-bild{position:absolute;inset:0}
+:where(.s-start) .ht-bild.is-neu{animation:ht-ein 1.4s var(--ease) both}
+@keyframes ht-ein{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){:where(.s-start) .ht-bild.is-neu{animation:none}}

@@ -2,7 +2,7 @@ import "server-only";
 import { getTranslations } from "next-intl/server";
 import { kontaktAnsicht } from "@/lib/kontakt";
 import { hatDetailseite, kurseSortieren, kursKarte, type KursKarte } from "@/lib/kurse";
-import { werkDetail, werkKarte, type WerkKarte } from "@/lib/werke";
+import { KATEGORIEN, werkDetail, werkKarte, type WerkKarte } from "@/lib/werke";
 import { heute, istVorbei } from "@/lib/zeit";
 import { readStore } from "./store";
 import type { Course, Product, Season } from "./types";
@@ -69,7 +69,7 @@ export async function startKurse(): Promise<KursKarte[]> {
 /** Startseite: vier verfügbare Stücke, abwechselnd aus den Kategorien. */
 export async function startWerke(): Promise<WerkKarte[]> {
   const frei = await werkKarten((p) => p.avail === "frei" && p.imgs.length > 0);
-  const reihen = (["buecher", "schachteln", "bilder", "karten", "kleines"] as const).map((k) => frei.filter((w) => w.cat === k));
+  const reihen = KATEGORIEN.map((k) => frei.filter((w) => w.cat === k));
   const papier = reihen.slice(0, 2);
   const abwechselnd = [0, 1].flatMap((i) => papier.map((r) => r[i])).filter((w) => !!w);
   return [...abwechselnd, ...frei.filter((w) => !abwechselnd.includes(w))].slice(0, 4);

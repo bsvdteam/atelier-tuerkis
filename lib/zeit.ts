@@ -55,6 +55,13 @@ export function naechsterMittwoch(nach: string): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** Kreativwerkstatt alle zwei Wochen: der Mittwoch zwei Wochen nach dem letzten Termin. */
+export function inZweiWochen(letzter: string): string {
+  const d = new Date(`${letzter}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 7);
+  return naechsterMittwoch(d.toISOString().slice(0, 10));
+}
+
 /** Aktuelle Stunde in der Schweiz (0 bis 23). */
 export const stundeJetzt = () => Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Zurich", hour: "2-digit", hour12: false }).format(new Date())) % 24;
 

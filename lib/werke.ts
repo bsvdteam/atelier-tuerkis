@@ -1,17 +1,17 @@
 import { bildAus, type Bildausschnitt } from "./bilder";
-import type { BlockTyp, Darstellung, Product, ProduktKategorie, Verfuegbarkeit } from "./data/types";
+import type { BlockTyp, Darstellung, Product, ProduktKategorie, TechId, Verfuegbarkeit } from "./data/types";
 import { chf, type T } from "./kurse";
 import { personVonId } from "./techniken";
 
-export const KATEGORIEN: ProduktKategorie[] = ["buecher", "schachteln", "bilder", "karten", "kleines"];
+export const KATEGORIEN: ProduktKategorie[] = ["kartonage", "buchbinden", "genaehtes"];
 
 const FORM: Record<ProduktKategorie, [string, string]> = {
-  buecher: ["3 / 4", "is-paper"],
-  schachteln: ["4 / 3", "is-obj"],
-  bilder: ["3 / 4", ""],
-  karten: ["5 / 7", "is-paper"],
-  kleines: ["1 / 1", "is-obj"],
+  kartonage: ["4 / 3", "is-obj"],
+  buchbinden: ["3 / 4", "is-paper"],
+  genaehtes: ["1 / 1", "is-obj"],
 };
+/** Passende Technik für "Selbst ausprobieren". Fürs Nähen gibt es keine Technik-Seite. */
+const TECHNIK: Record<ProduktKategorie, TechId | null> = { kartonage: "kartonage", buchbinden: "buchbinden", genaehtes: null };
 const LOOK: Record<Darstellung, string> = { paper: "is-paper", obj: "is-obj", plain: "" };
 export const STAND_FARBE: Record<Verfuegbarkeit, string> = {
   frei: "var(--color-werkstatt)",
@@ -58,7 +58,8 @@ export type WerkKarte = {
 export function werkKarte(p: Product, t: T): WerkKarte {
   const m = masse(p);
   const [arStandard, form] = FORM[p.cat];
-  const auto = m.w && m.h && (p.cat === "bilder" || p.cat === "buecher") ? `${m.w} / ${m.h}` : arStandard;
+  const flach = p.tpl === "bild" || p.cat === "buchbinden";
+  const auto = m.w && m.h && flach ? `${m.w} / ${m.h}` : arStandard;
   const ar = p.ar && p.ar !== "auto" ? p.ar : auto;
   const [a, b] = ar.split("/").map(parseFloat);
   const r = a / b;
@@ -78,7 +79,7 @@ export function werkKarte(p: Product, t: T): WerkKarte {
     shape: p.look ? LOOK[p.look] : form,
     ar,
     bw: Math.round((r > 1.05 ? 74 : r > 0.95 ? 62 : 74 * r) * 10) / 10,
-    blob: p.cat === "schachteln" ? "var(--wc-b2)" : p.cat === "bilder" || p.cat === "buecher" ? "var(--wc-b1)" : "var(--wc-b3)",
+    blob: p.cat === "kartonage" ? "var(--wc-b2)" : flach ? "var(--wc-b1)" : "var(--wc-b3)",
     preis: parseFloat(p.price) > 0 ? chf(parseFloat(p.price)) : t("preis.folgt"),
   };
 }
@@ -87,12 +88,13 @@ export function werkKarte(p: Product, t: T): WerkKarte {
 export function werkDetail(p: Product, t: T) {
   const karte = werkKarte(p, t);
   const m = masse(p);
-  const bild = p.cat === "bilder";
+  // Vorlage "Bild" (Drucke, Cyanotypien): mit Ansicht "An der Wand"
+  const bild = p.tpl === "bild";
   const bilder = p.imgs.map((x) => bildAus(x, p.title)).filter((x): x is Bildausschnitt => !!x);
-  const form = p.cat === "karten" ? "is-paper" : bild ? "" : "is-obj";
+  const form = p.tpl === "karte" ? "is-paper" : bild ? "" : "is-obj";
   const r = m.w && m.h ? m.w / m.h : 0;
   const buehne =
-    r && p.cat !== "schachteln"
+    r && p.cat !== "kartonage"
       ? { ar: `${m.w} / ${m.h}`, w: r > 1.05 ? 72 : r > 0.95 ? 60 : Math.round(72 * r), form }
       : { ar: "1 / 1", w: 58, form };
   const artist = p.blocks.find((b) => b.t === "artist");
@@ -131,8 +133,7 @@ export function werkDetail(p: Product, t: T) {
       { q: t("pflege"), a: blockText(p, "pflege") },
       { q: t("versand"), a: blockText(p, "versand") },
     ].filter((x) => x.a),
-    /** Passende Technik für "Selbst ausprobieren" */
-    technik: p.cat === "buecher" ? "buchbinden" : p.cat === "schachteln" ? "kartonage" : p.cat === "bilder" ? "cyanotypie" : p.cat === "karten" ? "stempeln" : "papier",
+    technik: TECHNIK[p.cat],
   };
 }
 export type WerkDetail = ReturnType<typeof werkDetail>;

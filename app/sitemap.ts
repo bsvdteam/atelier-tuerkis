@@ -6,7 +6,7 @@ import { TECHNIKEN } from "@/lib/techniken";
 
 export const revalidate = 3600;
 
-const SEITEN = ["", "/kurse", "/techniken", "/kreativwerkstatt", "/anfrage", "/shop", "/atelier", "/auszeit", "/raeume", "/firmen", "/gutscheine", "/impressum", "/datenschutz", "/agb"];
+const SEITEN = ["", "/kurse", "/techniken", "/kreativwerkstatt", "/anfrage", "/shop", "/atelier", "/auszeit", "/raeume", "/teams", "/gutscheine", "/impressum", "/datenschutz", "/agb"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [k, p] = await Promise.all([kurse(), produkte()]);

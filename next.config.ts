@@ -27,6 +27,8 @@ const ALTE_ADRESSEN: [string, string][] = [
   ["/kontakt", "/atelier"],
   ["/faq", "/atelier"],
   ["/admin/:rest*", "/verwaltung"],
+  // Neu «Für Teams» statt «Für Firmen» (22.12.2026)
+  ["/firmen", "/teams"],
   // Kalender-Download der bisherigen Kursseiten: neu steht der Kalender-Knopf auf der Kursseite
   ["/api/kalender/:slug", "/kurse/:slug"],
 ];

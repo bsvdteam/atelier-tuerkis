@@ -33,7 +33,7 @@ export default async function ShopPage() {
               <h1 className="serif h1 enter">{t.rich("schoenesAusDemAtelier", rich)}</h1>
             </div>
             <div className="enter">
-              <p className="intro">{t("notizbuecherSchachtelnCyanotypienUnd")}</p>
+              <p className="intro">{t("schachtelnBuecherGenaehtes")}</p>
               <div className="trust">
                 <span>
                   <Ico n="herz" s={13} />
@@ -148,7 +148,7 @@ export default async function ShopPage() {
       <section className="sec-tight">
         <div className="wrap">
           <div className="cross">
-            <Link className="cr-c rv" href="/firmen">
+            <Link className="cr-c rv" href="/teams">
               <span className="label">{t("aufBestellung")}</span>
               <span className="serif">{t("etwasNurFuerEuch")}</span>
               <span className="cr-p">{t("wirBindenUndGestalten")}</span>

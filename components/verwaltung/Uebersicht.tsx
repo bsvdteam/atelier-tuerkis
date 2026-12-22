@@ -3,19 +3,25 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { Ico, type IcoName } from "@/components/ui/Ico";
 import { PERSONEN } from "@/lib/techniken";
 import { datumsteile } from "@/lib/zeit";
-import { BRAUCHT_DATUM } from "@/lib/verwaltung/vorlagen";
+import { kursLuecken, produktLuecken } from "@/lib/verwaltung/luecken";
 import { Flaeche, Leer, Zaehler } from "./bausteine";
 import { startbildStand } from "./startbildStand";
 import { useVerwaltung } from "./Verwaltung";
+
+/** So viele Einträge zeigt «Noch ergänzen», bevor man aufklappt. */
+const ZEIGEN = 6;
 
 export function Uebersicht({ stunde }: { stunde: number }) {
   const t = useTranslations("verwaltung");
   const u = useTranslations("verwaltung.uebersicht");
   const d = useTranslations("daten");
+  const pr = useTranslations("verwaltung.produkt.block");
   const { store, heute, tun } = useVerwaltung();
+  const [alleOffenen, setAlleOffenen] = useState(false);
 
   const online = store.courses.filter((c) => c.status === "on" && (!c.date || c.date >= heute));
   const datiert = online.filter((c) => c.date).sort((a, b) => `${a.date}${a.t0}`.localeCompare(`${b.date}${b.t0}`));
@@ -26,14 +32,21 @@ export function Uebersicht({ stunde }: { stunde: number }) {
   const entwuerfe = store.courses.filter((c) => c.status !== "on");
   const fastVoll = datiert.filter((c) => c.total > 0 && c.total - c.booked <= 1);
   const ohneThema = store.workshops.filter((w) => w.on && w.date >= heute && !w.theme.trim()).length;
-  const ohnePreis = datiert.filter((c) => c.kind !== "event" && BRAUCHT_DATUM.includes(c.kind) && !(parseFloat(c.pK) > 0));
   const namen = (l: { title: string }[]) => l.slice(0, 3).map((x) => x.title).join(", ") + (l.length > 3 ? " …" : "");
   const aufgaben = [
     entwuerfe.length > 0 && { titel: u("entwuerfe", { n: entwuerfe.length }), text: namen(entwuerfe), knopf: u("ansehen"), href: "/verwaltung/kurse?auswahl=entwurf" },
     fastVoll.length > 0 && { titel: u("fastVoll"), text: namen(fastVoll), knopf: u("pruefen"), href: "/verwaltung/kurse" },
     ohneThema > 0 && { titel: u("ohneThema"), text: u("ohneThemaText", { n: ohneThema }), knopf: u("planenKurz"), href: "/verwaltung/kreativwerkstatt" },
-    ohnePreis.length > 0 && { titel: u("ohnePreis"), text: namen(ohnePreis), knopf: u("ergaenzen"), href: `/verwaltung/kurse/${ohnePreis[0].id}` },
   ].filter((x) => x !== false);
+
+  // Noch ergänzen: alles, was online ist und Lücken hat
+  const offen = [
+    ...online.map((c) => ({ id: c.id, href: `/verwaltung/kurse/${c.id}`, kurs: true, titel: c.title, fehlt: kursLuecken(c).map((x) => u(`luecke.${x}`)) })),
+    ...store.products
+      .filter((p) => p.status === "on")
+      .map((p) => ({ id: p.id, href: `/verwaltung/produkte/${p.id}`, kurs: false, titel: p.title, fehlt: produktLuecken(p).map((x) => (x === "imgs" || x === "preis" ? u(`luecke.${x}`) : pr(`${x}.name`))) })),
+  ].filter((x) => x.fehlt.length > 0);
+  const zeigen = alleOffenen ? offen : offen.slice(0, ZEIGEN);
 
   const schnell: [IcoName, string, string][] = [
     ["kalender", "neuerKurs", "/verwaltung/kurse/neu"],
@@ -163,6 +176,38 @@ export function Uebersicht({ stunde }: { stunde: number }) {
             </Link>
           </div>
         </div>
+      </div>
+      <div className="card mt-[18px]" id="ergaenzen">
+        <div className="card-h">
+          <h3>{u("ergaenzenTitel")}</h3>
+          {offen.length > 0 && <span className="card-zahl">{offen.length}</span>}
+        </div>
+        {offen.length > 0 ? (
+          <>
+            <p className="att-intro">{u("ergaenzenText")}</p>
+            {zeigen.map((x) => (
+              <div className="att" key={x.id}>
+                <Ico n={x.kurs ? "kalender" : "etikett"} s={16} />
+                <span>
+                  <b>{x.titel}</b>
+                  <span>{u("fehlt", { liste: x.fehlt.join(", ") })}</span>
+                </span>
+                <Link className="btn btn-ghost btn-a btn-att ml-auto" href={x.href}>
+                  <span>{u("ergaenzen")}</span>
+                </Link>
+              </div>
+            ))}
+            {offen.length > ZEIGEN && (
+              <div className="att-mehr">
+                <button type="button" className="lnk" onClick={() => setAlleOffenen(!alleOffenen)} aria-expanded={alleOffenen}>
+                  <span>{alleOffenen ? u("weniger") : u("mehr", { n: offen.length - ZEIGEN })}</span>
+                </button>
+              </div>
+            )}
+          </>
+        ) : (
+          <Leer bild="erledigt" titel={u("vollstaendig")} text={u("vollstaendigText")} klein />
+        )}
       </div>
     </Flaeche>
   );

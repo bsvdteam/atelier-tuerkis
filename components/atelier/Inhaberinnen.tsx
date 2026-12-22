@@ -22,7 +22,6 @@ const KOENNEN = {
   elena: [
     ["stempeln", "bg-stempeln"],
     ["papier", "bg-minze"],
-    ["kartonage", "bg-kartonage"],
   ],
 } as const;
 

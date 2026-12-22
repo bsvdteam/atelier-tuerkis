@@ -17,7 +17,7 @@ import { Texte } from "@/components/ui/Texte";
 import { Leer } from "@/components/zustand/Leer";
 import { Link } from "@/i18n/navigation";
 import { BILDER } from "@/lib/bilder";
-import { kontakt, kursKarten, startbild, startKurse, startWerke } from "@/lib/data/repo";
+import { kontakt, kursKarten, startbild, startKurse, startWerke, werkstattTermine } from "@/lib/data/repo";
 import { SITE_URL } from "@/lib/site";
 import { TECHNIKEN } from "@/lib/techniken";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -25,7 +25,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function StartPage() {
-  const [t, tt, th, saison, kurse, werke, alle, k] = await Promise.all([
+  const [t, tt, th, saison, kurse, werke, alle, k, { einstellungen: kw }] = await Promise.all([
     getTranslations("start"),
     getTranslations("techniken.kurz"),
     getTranslations("huelle"),
@@ -34,6 +34,7 @@ export default async function StartPage() {
     startWerke(),
     kursKarten(),
     kontakt(),
+    werkstattTermine(),
   ]);
   const naechster = alle.find((c) => c.dated);
   const waHallo = buildWhatsAppUrl(k.wa, th("waHallo"));
@@ -88,7 +89,7 @@ export default async function StartPage() {
                     <Ico n="rahmen" s={20} />
                   </span>
                   <span className="way-t serif">{t("handgemachtesKaufen")}</span>
-                  <span className="way-d">{t("notizbuecherSchachtelnUndKarten")}</span>
+                  <span className="way-d">{t("schachtelnBuecherGenaehtes")}</span>
                   <span className="way-f">
                     <span className="label">02</span>
                     <span className="go">
@@ -232,7 +233,7 @@ export default async function StartPage() {
             <div className="wrap">
               <Link className="kwb rv" href="/kreativwerkstatt">
                 <figure className="crop kwb-img">
-                  <Bild k="kreativ" sizes="(max-width: 900px) 92vw, 560px" />
+                  <Bild k="kw_farben" sizes="(max-width: 900px) 92vw, 560px" />
                 </figure>
                 <span className="kwb-t">
                   <span className="label">{t("fuerKinderJedenMittwoch")}</span>
@@ -241,7 +242,7 @@ export default async function StartPage() {
                   <span className="kwb-chips">
                     <span>
                       <Ico n="uhr" s={13} />
-                      {" "}{t("n1400Bis16")}
+                      {" "}{t("kwZeit", { von: kw.t0, bis: kw.t1 })}
                     </span>
                     <span>
                       <Ico n="palette" s={13} />
@@ -353,9 +354,9 @@ export default async function StartPage() {
           <section className="sec">
             <div className="wrap">
               <div className="duo">
-                <Link className="duo-c duo-d rv" href="/firmen">
+                <Link className="duo-c duo-d rv" href="/teams">
                   <span className="duo-t">
-                    <span className="label">{t("fuerFirmen")}</span>
+                    <span className="label">{t("fuerTeams")}</span>
                     <span className="serif">{t("teameventsUndGeschenkeVon")}</span>
                     <span className="duo-p">{t("einGemeinsamerAbendIm")}</span>
                   </span>
@@ -366,7 +367,7 @@ export default async function StartPage() {
                     </span>
                   </span>
                   <figure className="crop duo-img">
-                    <Bild k="canvas" sizes="(max-width: 900px) 92vw, 640px" />
+                    <Bild k="at_gruppe" sizes="(max-width: 900px) 92vw, 640px" />
                   </figure>
                 </Link>
                 <Link className="duo-c rv" href="/raeume">

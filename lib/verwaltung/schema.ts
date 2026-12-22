@@ -51,7 +51,7 @@ const produkt = z.strictObject({
   slug,
   oldSlugs: z.array(slug).max(50),
   title: text(80).refine((x) => x.trim() !== ""),
-  cat: z.enum(["buecher", "schachteln", "bilder", "karten", "kleines"]),
+  cat: z.enum(["kartonage", "buchbinden", "genaehtes"]),
   price: betrag,
   avail,
   unikat: z.boolean(),

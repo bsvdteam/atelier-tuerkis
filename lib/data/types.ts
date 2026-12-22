@@ -36,7 +36,7 @@ export type Course = {
   similar: boolean;
 };
 
-export type ProduktKategorie = "buecher" | "schachteln" | "bilder" | "karten" | "kleines";
+export type ProduktKategorie = "kartonage" | "buchbinden" | "genaehtes";
 export type Verfuegbarkeit = "frei" | "reserviert" | "verkauft";
 export type BlockTyp = "desc" | "masse" | "material" | "artist" | "rahmen" | "pflege" | "versand" | "zitat" | "jahr";
 export type Vorlage = "buch" | "objekt" | "bild" | "karte";

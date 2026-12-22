@@ -22,7 +22,7 @@
 @import "../styles/seiten/atelier.css" layer(components);
 @import "../styles/seiten/auszeit.css" layer(components);
 @import "../styles/seiten/raeume.css" layer(components);
-@import "../styles/seiten/firmen.css" layer(components);
+@import "../styles/seiten/teams.css" layer(components);
 @import "../styles/seiten/gutscheine.css" layer(components);
 @import "../styles/seiten/recht.css" layer(components);
 
@@ -40,7 +40,7 @@
 @import "../styles/seiten/atelier.tuerkis.css" layer(components);
 @import "../styles/seiten/auszeit.tuerkis.css" layer(components);
 @import "../styles/seiten/raeume.tuerkis.css" layer(components);
-@import "../styles/seiten/firmen.tuerkis.css" layer(components);
+@import "../styles/seiten/teams.tuerkis.css" layer(components);
 @import "../styles/seiten/gutscheine.tuerkis.css" layer(components);
 @import "../styles/seiten/recht.tuerkis.css" layer(components);
 @import "../styles/feinschliff.css" layer(components);

@@ -17,7 +17,7 @@ import { WerkKachel } from "./WerkKachel";
 /** Die Produktseite. Website und Verwaltungs-Vorschau zeigen genau diese Komponente. */
 export function WerkAnsicht({ p, weitere, kurs, wa }: { p: WerkDetail; weitere: WerkKarte[]; kurs: KursKarte | null; wa: string }) {
   const t = useTranslations("werk");
-  const technik = technikVonId(p.technik)!;
+  const technik = p.technik ? technikVonId(p.technik) : undefined;
   const verkauft = p.avail === "verkauft";
   const anfrage = buildWhatsAppUrl(
     wa,
@@ -104,29 +104,31 @@ export function WerkAnsicht({ p, weitere, kurs, wa }: { p: WerkDetail; weitere: 
           </div>
         </div>
       </section>
-      <section className="sec-s">
-        <div className="wrap">
-          <Link className="learn rv" href={kurs?.href ?? technikHref(p.technik)}>
-            <figure className="crop size-20 flex-none min-[1001px]:size-[120px]">
-              {p.technik === "buchbinden" ? (
-                <Bild k="bb_pressen" sizes="120px" />
-              ) : technik.bild ? (
-                <Bild k={technik.bild} sizes="120px" />
-              ) : (
-                <span className="absolute inset-0" style={{ background: technik.farbe }} />
-              )}
-            </figure>
-            <span className="learn-b">
-              <span className="label">{t("selbstAusprobieren")}</span>
-              <span className="serif">{t.rich(`selbst.${p.technik}`, rich)}</span>
-              <span className="mute">{kurs ? [kurs.title, kurs.datumKurz, kurs.freeKlein].join(" · ") : t("techniken", { technik: technik.name })}</span>
-            </span>
-            <span className="go">
-              <Ico n="pfeil" s={14} />
-            </span>
-          </Link>
-        </div>
-      </section>
+      {technik && (
+        <section className="sec-s">
+          <div className="wrap">
+            <Link className="learn rv" href={kurs?.href ?? technikHref(technik.id)}>
+              <figure className="crop size-20 flex-none min-[1001px]:size-[120px]">
+                {technik.id === "buchbinden" ? (
+                  <Bild k="bb_pressen" sizes="120px" />
+                ) : technik.bild ? (
+                  <Bild k={technik.bild} sizes="120px" />
+                ) : (
+                  <span className="absolute inset-0" style={{ background: technik.farbe }} />
+                )}
+              </figure>
+              <span className="learn-b">
+                <span className="label">{t("selbstAusprobieren")}</span>
+                <span className="serif">{t.rich(`selbst.${technik.id}`, rich)}</span>
+                <span className="mute">{kurs ? [kurs.title, kurs.datumKurz, kurs.freeKlein].join(" · ") : t("techniken", { technik: technik.name })}</span>
+              </span>
+              <span className="go">
+                <Ico n="pfeil" s={14} />
+              </span>
+            </Link>
+          </div>
+        </section>
+      )}
       {weitere.length > 0 && (
         <section className="sec-s pt-0">
           <div className="wrap">

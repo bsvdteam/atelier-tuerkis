@@ -8,12 +8,40 @@ import { Bild } from "@/components/ui/Bild";
 import { Ico } from "@/components/ui/Ico";
 import { Scrib } from "@/components/ui/Scrib";
 import { Link } from "@/i18n/navigation";
+import type { BildKey } from "@/lib/bilder";
 import { introBeendet, introFaellig } from "@/lib/client/intro";
 import { snd } from "@/lib/client/klang";
 import type { Season } from "@/lib/data/types";
 import { Intro } from "./Intro";
 
 const TITEL = ["hier", "wird", "gemalt", "gebastelt", "und", "ausprobiert"];
+
+/** Einblicke unten rechts im Startbild: drei Fotos, alle paar Sekunden wechselt eines. */
+const EINBLICKE: BildKey[] = ["raum", "kreativ", "herz", "kw_farben", "st_schnitzen", "kw_eier", "at_gruppe", "kw_natur", "kw_rollen", "kw_tablett"];
+const WECHSEL_MS = 4200;
+type Platz = { jetzt: number; vorher: number | null };
+
+/** Wechselt reihum einen der drei Plätze. Steht still bei reduzierter Bewegung, unter der Maus und wenn nicht sichtbar. */
+function useEinblicke() {
+  const [plaetze, setPlaetze] = useState<Platz[]>([0, 1, 2].map((jetzt) => ({ jetzt, vorher: null })));
+  const reihe = useRef<HTMLDivElement>(null);
+  const halt = useRef(false);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let platz = 0;
+    let naechstes = 3;
+    const id = setInterval(() => {
+      if (halt.current || document.hidden || !reihe.current?.offsetParent) return;
+      const i = platz;
+      const neu = naechstes;
+      platz = (platz + 1) % 3;
+      naechstes = (naechstes + 1) % EINBLICKE.length;
+      setPlaetze((alt) => alt.map((p, j) => (j === i ? { jetzt: neu, vorher: p.jetzt } : p)));
+    }, WECHSEL_MS);
+    return () => clearInterval(id);
+  }, []);
+  return { plaetze, reihe, halten: (an: boolean) => (halt.current = an) };
+}
 
 /**
  * Startbild mit Aquarell-Intro. Das Intro läuft einmal pro Besuch, wenn man auf der Startseite
@@ -25,6 +53,7 @@ export function StartHero({ bild, naechster }: { bild: Season; naechster: { href
   const [lauf, setLauf] = useState(0);
   const [da, setDa] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const { plaetze, reihe, halten } = useEinblicke();
 
   const stopp = () => {
     timer.current.forEach(clearTimeout);
@@ -134,11 +163,14 @@ export function StartHero({ bild, naechster }: { bild: Season; naechster: { href
                 <span>{t("einblickeInsAtelier")}</span>
                 <Ico n="pfeil" s={12} />
               </Link>
-              <div className="ht-row">
-                {(["raum", "kreativ", "herz"] as const).map((b) => (
-                  <Link className="ht" href="/atelier" aria-label={t("atelierAnsehen")} key={b}>
+              <div className="ht-row" ref={reihe} onMouseEnter={() => halten(true)} onMouseLeave={() => halten(false)}>
+                {plaetze.map((p, i) => (
+                  <Link className="ht" href="/atelier" aria-label={t("atelierAnsehen")} key={i}>
                     <figure className="crop">
-                      <Bild k={b} sizes="172px" />
+                      {p.vorher !== null && <Bild k={EINBLICKE[p.vorher]} sizes="172px" />}
+                      <span className={clsx("ht-bild", p.vorher !== null && "is-neu")} key={p.jetzt}>
+                        <Bild k={EINBLICKE[p.jetzt]} sizes="172px" />
+                      </span>
                     </figure>
                   </Link>
                 ))}

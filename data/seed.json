@@ -624,7 +624,7 @@
       "slug": "notizbuch-bluetenpapier",
       "oldSlugs": [],
       "title": "Notizbuch Blütenpapier",
-      "cat": "buecher",
+      "cat": "buchbinden",
       "price": "",
       "avail": "frei",
       "unikat": true,
@@ -720,7 +720,7 @@
       "slug": "notizbuch-graeser",
       "oldSlugs": [],
       "title": "Notizbuch Gräser",
-      "cat": "buecher",
+      "cat": "buchbinden",
       "price": "",
       "avail": "frei",
       "unikat": true,
@@ -786,7 +786,7 @@
       "slug": "notizbuch-bergsommer",
       "oldSlugs": [],
       "title": "Notizbuch Bergsommer",
-      "cat": "buecher",
+      "cat": "buchbinden",
       "price": "",
       "avail": "frei",
       "unikat": true,
@@ -852,7 +852,7 @@
       "slug": "notizbuch-botanik",
       "oldSlugs": [],
       "title": "Notizbuch Botanik",
-      "cat": "buecher",
+      "cat": "buchbinden",
       "price": "",
       "avail": "reserviert",
       "unikat": true,
@@ -918,7 +918,7 @@
       "slug": "notizbuch-kreise",
       "oldSlugs": [],
       "title": "Notizbuch Kreise",
-      "cat": "buecher",
+      "cat": "buchbinden",
       "price": "",
       "avail": "frei",
       "unikat": true,
@@ -984,7 +984,7 @@
       "slug": "notizbuch-stadtlicht",
       "oldSlugs": [],
       "title": "Notizbuch Stadtlicht",
-      "cat": "buecher",
+      "cat": "buchbinden",
       "price": "",
       "avail": "frei",
       "unikat": true,
@@ -1050,7 +1050,7 @@
       "slug": "teeschachtel",
       "oldSlugs": [],
       "title": "Teeschachtel",
-      "cat": "schachteln",
+      "cat": "kartonage",
       "price": "",
       "avail": "frei",
       "unikat": true,
@@ -1112,86 +1112,11 @@
       ]
     },
     {
-      "id": "p8",
-      "slug": "anemonen-in-blau",
-      "oldSlugs": [],
-      "title": "Anemonen in Blau",
-      "cat": "bilder",
-      "price": "",
-      "avail": "frei",
-      "unikat": true,
-      "status": "on",
-      "ar": "3 / 4",
-      "look": "plain",
-      "imgs": [
-        {
-          "k": "cy_blatt"
-        }
-      ],
-      "tpl": "bild",
-      "blocks": [
-        {
-          "id": "p8-0",
-          "t": "desc",
-          "text": "",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 1
-        },
-        {
-          "id": "p8-1",
-          "t": "masse",
-          "text": "",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 1
-        },
-        {
-          "id": "p8-2",
-          "t": "material",
-          "text": "Cyanotypie auf Aquarellpapier",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 1
-        },
-        {
-          "id": "p8-3",
-          "t": "artist",
-          "text": "",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 1
-        },
-        {
-          "id": "p8-4",
-          "t": "rahmen",
-          "text": "",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 1
-        },
-        {
-          "id": "p8-5",
-          "t": "versand",
-          "text": "",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 1
-        }
-      ]
-    },
-    {
       "id": "p13",
       "slug": "cyanotypie-hefte",
       "oldSlugs": [],
       "title": "Cyanotypie-Hefte",
-      "cat": "buecher",
+      "cat": "buchbinden",
       "price": "",
       "avail": "frei",
       "unikat": true,
@@ -1257,7 +1182,7 @@
       "slug": "schachtel-graublau",
       "oldSlugs": [],
       "title": "Schachtel Graublau",
-      "cat": "schachteln",
+      "cat": "kartonage",
       "price": "",
       "avail": "frei",
       "unikat": true,
@@ -1323,7 +1248,7 @@
       "slug": "schmuckschachtel",
       "oldSlugs": [],
       "title": "Schmuckschachtel",
-      "cat": "schachteln",
+      "cat": "kartonage",
       "price": "",
       "avail": "reserviert",
       "unikat": true,
@@ -1381,186 +1306,6 @@
           "h": "",
           "tt": "",
           "who": 1
-        }
-      ]
-    },
-    {
-      "id": "p9",
-      "slug": "stempelkarten",
-      "oldSlugs": [],
-      "title": "Stempelkarten",
-      "cat": "karten",
-      "price": "",
-      "avail": "frei",
-      "unikat": false,
-      "status": "on",
-      "ar": "5 / 7",
-      "look": "paper",
-      "imgs": [],
-      "tpl": "karte",
-      "blocks": [
-        {
-          "id": "p9-0",
-          "t": "desc",
-          "text": "",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 2
-        },
-        {
-          "id": "p9-1",
-          "t": "material",
-          "text": "5 Karten mit Couvert · A6",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 2
-        },
-        {
-          "id": "p9-2",
-          "t": "versand",
-          "text": "",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 2
-        }
-      ]
-    },
-    {
-      "id": "p10",
-      "slug": "weihnachtskarten",
-      "oldSlugs": [],
-      "title": "Weihnachtskarten",
-      "cat": "karten",
-      "price": "",
-      "avail": "frei",
-      "unikat": false,
-      "status": "on",
-      "ar": "5 / 7",
-      "look": "paper",
-      "imgs": [],
-      "tpl": "karte",
-      "blocks": [
-        {
-          "id": "p10-0",
-          "t": "desc",
-          "text": "",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 2
-        },
-        {
-          "id": "p10-1",
-          "t": "material",
-          "text": "3 Karten, gestempelt · A6",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 2
-        },
-        {
-          "id": "p10-2",
-          "t": "versand",
-          "text": "",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 2
-        }
-      ]
-    },
-    {
-      "id": "p11",
-      "slug": "handgeschoepftes-papier",
-      "oldSlugs": [],
-      "title": "Handgeschöpftes Papier",
-      "cat": "kleines",
-      "price": "",
-      "avail": "frei",
-      "unikat": false,
-      "status": "on",
-      "ar": "3 / 4",
-      "look": "paper",
-      "imgs": [
-        {
-          "k": "ps_trocknen"
-        }
-      ],
-      "tpl": "karte",
-      "blocks": [
-        {
-          "id": "p11-0",
-          "t": "desc",
-          "text": "",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 2
-        },
-        {
-          "id": "p11-1",
-          "t": "material",
-          "text": "5 Bögen mit Blätterabdruck · A5",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 2
-        },
-        {
-          "id": "p11-2",
-          "t": "versand",
-          "text": "",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 2
-        }
-      ]
-    },
-    {
-      "id": "p12",
-      "slug": "geschenkanhaenger",
-      "oldSlugs": [],
-      "title": "Geschenkanhänger",
-      "cat": "kleines",
-      "price": "",
-      "avail": "frei",
-      "unikat": false,
-      "status": "on",
-      "ar": "1 / 1",
-      "look": "obj",
-      "imgs": [],
-      "tpl": "karte",
-      "blocks": [
-        {
-          "id": "p12-0",
-          "t": "desc",
-          "text": "",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 2
-        },
-        {
-          "id": "p12-1",
-          "t": "material",
-          "text": "8 Anhänger, gestempelt",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 2
-        },
-        {
-          "id": "p12-2",
-          "t": "versand",
-          "text": "",
-          "b": "",
-          "h": "",
-          "tt": "",
-          "who": 2
         }
       ]
     }

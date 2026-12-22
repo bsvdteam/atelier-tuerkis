@@ -10,25 +10,25 @@ import { seo } from "@/lib/seo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("firmen.seo");
-  return seo({ titel: t("titel"), beschreibung: t("beschreibung"), pfad: "/firmen", bild: "/bilder/atelier-tisch.jpg" });
+  const t = await getTranslations("teams.seo");
+  return seo({ titel: t("titel"), beschreibung: t("beschreibung"), pfad: "/teams", bild: "/bilder/atelier-gruppe.jpg" });
 }
 
-export default async function FirmenPage() {
-  const [t, k] = await Promise.all([getTranslations("firmen"), kontakt()]);
+export default async function TeamsPage() {
+  const [t, k] = await Promise.all([getTranslations("teams"), kontakt()]);
   const waTeam = buildWhatsAppUrl(k.wa, t("waTeam"));
   return (
-    <main className="s-firmen" id="inhalt">
+    <main className="s-teams" id="inhalt">
       <section className="ph">
         <div className="wrap">
           <div className="ph-grid">
             <div>
               <span className="label sec-label">
-                <b>{t("firmen")}</b>
+                <b>{t("teams")}</b>
                 <i />
-                {t("teamsUndGruppen")}
+                {t("fuerWen")}
               </span>
-              <h1 className="serif h1 enter">{t.rich("fuerFirmenUndTeams", rich)}</h1>
+              <h1 className="serif h1 enter">{t.rich("kreativAlsTeam", rich)}</h1>
             </div>
             <div className="enter">
               <p className="intro">{t("wirBietenTeameventsIm")}</p>
@@ -54,7 +54,7 @@ export default async function FirmenPage() {
             <Bild k="bb_buecher" sofort sizes="(max-width: 720px) 94vw, 420px" />
           </figure>
           <figure className="crop rv-img">
-            <Bild k="at_kueche" sofort sizes="(max-width: 720px) 140vw, 420px" />
+            <Bild k="at_gruppe" sofort sizes="(max-width: 720px) 94vw, 520px" />
             <span className="cap">{t("platzFuerEuerTeam")}</span>
           </figure>
           <figure className="crop rv-img">

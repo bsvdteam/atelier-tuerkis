@@ -13,7 +13,7 @@
     "stunden": "{n, plural, =1 {1 Stunde} other {{text} Stunden}}",
     "maxPersonen": "Max. {n} Personen",
     "monat": {
-      "mittwoch": "Jeden Mittwoch",
+      "mittwoch": "Jeden zweiten Mittwoch",
       "wunsch": "Für Gruppen, jederzeit"
     },
     "plaetze": {
@@ -73,11 +73,9 @@
       "vorbei": "Nächsten Termin anfragen"
     },
     "kategorie": {
-      "buecher": "Bücher",
-      "schachteln": "Schachteln",
-      "bilder": "Bilder",
-      "karten": "Karten",
-      "kleines": "Kleines"
+      "kartonage": "Kartonage",
+      "buchbinden": "Buchbinden",
+      "genaehtes": "Genähtes"
     },
     "stand": {
       "frei": "Verfügbar",
@@ -121,14 +119,14 @@
       "kreativwerkstatt": "Kreativwerkstatt",
       "auszeit": "Auszeit",
       "raeume": "Räume mieten",
-      "firmen": "Für Firmen",
+      "teams": "Für Teams",
       "gutscheine": "Gutscheine",
       "anfrage": "Kurs anfragen"
     },
     "angebotText": {
       "auszeit": "Zeit für dich, in deinem Tempo.",
       "raeume": "Für Anlässe oder für dich allein.",
-      "firmen": "Teamevents und Werke auf Bestellung.",
+      "teams": "Teamevents und Werke auf Bestellung.",
       "gutscheine": "Einen Kurs oder einen Betrag schenken."
     },
     "kursFinden": "Kurs finden",
@@ -147,7 +145,7 @@
     "mehr": {
       "werkstatt": {
         "titel": "Kreativwerkstatt",
-        "text": "Jeden Mittwoch für Kinder"
+        "text": "Jeden zweiten Mittwoch für Kinder"
       },
       "saison": {
         "titel": "Saisonale Kurse",
@@ -274,7 +272,7 @@
       "wegeTitel": "Vielleicht suchst du",
       "wege": {
         "kurse": "Alle Termine auf einen Blick.",
-        "kreativwerkstatt": "Jeden Mittwoch für Kinder.",
+        "kreativwerkstatt": "Jeden zweiten Mittwoch für Kinder.",
         "shop": "Handgemachtes aus dem Atelier."
       },
       "waText": "Nichts dabei?",
@@ -443,7 +441,7 @@
     "gebastelt": "gebastelt",
     "und": "und",
     "ausprobiert": "ausprobiert.",
-    "kurseFuerKinderFamilien": "Kurse für Kinder, Familien und Erwachsene. Du brauchst kein Vorwissen, das Material liegt bereit.",
+    "kurseFuerKinderFamilien": "Kurse für Kinder, Familien und Erwachsene. Es sind keine Vorkenntnisse nötig, das Material liegt bereit.",
     "kurseAnsehen": "Kurse ansehen",
     "ueberUns": "Über uns",
     "introAnsehen": "Intro ansehen",
@@ -453,7 +451,7 @@
     "einenKursBesuchen": "Einen Kurs besuchen",
     "fuerKinderFamilienUnd": "Für Kinder, Familien und Erwachsene.",
     "handgemachtesKaufen": "Handgemachtes kaufen",
-    "notizbuecherSchachtelnUndKarten": "Notizbücher, Schachteln und Karten.",
+    "schachtelnBuecherGenaehtes": "Schachteln, Bücher und Genähtes.",
     "eineAuszeitNehmen": "Eine Auszeit nehmen",
     "ruhigGestaltenInDeinem": "Ruhig gestalten, in deinem Tempo.",
     "etwasVerschenken": "Etwas verschenken",
@@ -475,10 +473,10 @@
     "kursAnfragen": "Kurs anfragen",
     "keinPassenderTermin": "Kein passender Termin?",
     "schreibUnsFuerGruppen": "Schreib uns. Für Gruppen und Geburtstage finden wir einen eigenen Termin.",
-    "fuerKinderJedenMittwoch": "Für Kinder · Jeden Mittwoch",
+    "fuerKinderJedenMittwoch": "Für Kinder · Jeden zweiten Mittwoch",
     "kreativWerkstatt": "Kreativ<em>werkstatt</em>",
-    "jedenMittwochnachmittagEinNeues": "Jeden Mittwochnachmittag ein neues Projekt: malen, basteln, drucken oder werken. Für Kinder von 6 bis 11 Jahren.",
-    "n1400Bis16": "14:00 bis 16:30",
+    "jedenMittwochnachmittagEinNeues": "Jeden zweiten Mittwochnachmittag ein neues Projekt: malen, basteln, drucken oder werken.",
+    "kwZeit": "{von} bis {bis}",
     "materialUndZvieriInklusive": "Material und Zvieri inklusive",
     "einstiegJederzeit": "Einstieg jederzeit",
     "termineAnsehen": "Termine ansehen",
@@ -498,9 +496,9 @@
     "auszeitImAtelier": "Auszeit im <em>Atelier</em>",
     "manchmalBrauchtManEinfach": "Manchmal braucht man einfach Ruhe. Bei uns kannst du in deinem Tempo malen oder nur am Tisch sitzen und einen Tee trinken.",
     "mehrZurAuszeit": "Mehr zur Auszeit",
-    "fuerFirmen": "Für Firmen",
+    "fuerTeams": "Für Teams",
     "teameventsUndGeschenkeVon": "Teamevents und Geschenke von Hand.",
-    "einGemeinsamerAbendIm": "Ein gemeinsamer Abend im Atelier oder kleine Werke für eure Kundschaft.",
+    "einGemeinsamerAbendIm": "Ein Nachmittag oder Abend im Atelier, für Schulteam, Verein oder Firma.",
     "mehrErfahren": "Mehr erfahren",
     "raeumeMieten": "Räume mieten",
     "dasAtelierMieten": "Das Atelier mieten.",
@@ -543,7 +541,7 @@
     "ohneFesteTechnik": "Ohne feste Technik",
     "saisonalUndBesonders": "Saisonal und <em>besonders</em>",
     "mancheKurseGibtEs": "Manche Kurse gibt es nur zu bestimmten Zeiten, zum Beispiel vor Weihnachten. Andere haben ein eigenes Thema, etwa Nähen. Sie gehören zu keiner festen Technik.",
-    "fuerKinderJedenMittwoch": "Für Kinder · Jeden Mittwoch",
+    "fuerKinderJedenMittwoch": "Für Kinder · Jeden zweiten Mittwoch",
     "kreativwerkstatt": "Kreativwerkstatt",
     "jedeWocheEinNeues": "Jede Woche ein neues Projekt, ohne feste Technik.",
     "nichtSicherWasZu": "Nicht sicher, was zu dir passt?",
@@ -692,7 +690,7 @@
         "fuer": "Kinder ab 9 Jahren und Erwachsene",
         "dauer": "2 bis 3 Stunden",
         "preis": "Material inklusive",
-        "klein": "Geschnitzter Stempel mit Abdruck daneben",
+        "klein": "Buchstabenstempel aus Holz",
         "schritte": {
           "1": {
             "titel": "Motiv zeichnen",
@@ -713,7 +711,7 @@
         },
         "anfrage": "Frag einen Stempelkurs an, für dich, deine Familie oder eine Gruppe.",
         "galerie": {
-          "1": "Hände beim Schnitzen mit dem Messer",
+          "1": "Ein frisch geschnitzter Stempel mit Abdruck daneben",
           "2": "Karten und Anhänger mit Stempeldruck",
           "3": "Arbeiten aus einem Kurs"
         }
@@ -742,13 +740,13 @@
   },
   "kreativwerkstatt": {
     "fuerKinder": "Für Kinder",
-    "jedenMittwoch": "Jeden Mittwoch",
+    "jedenMittwoch": "Jeden zweiten Mittwoch",
     "kreativWerkstatt": "Kreativ<em>werkstatt</em>",
-    "jedenMittwochnachmittagMalenBasteln": "Jeden Mittwochnachmittag malen, basteln und werken Kinder bei uns. Jedes Mal mit einem neuen Projekt.",
+    "jedenMittwochnachmittagMalenBasteln": "Jeden zweiten Mittwochnachmittag malen, basteln und werken Kinder bei uns. Jedes Mal mit einem neuen Projekt.",
     "materialUndZvieriInklusive": "Material und Zvieri inklusive",
     "termineWaehlen": "Termine wählen",
     "fragePerWhatsapp": "Frage per WhatsApp",
-    "einBlauesBildFrisch": "Ein blaues Bild, frisch aus dem Wasser",
+    "farbenMischen": "Farben mischen am Mittwochnachmittag",
     "ablauf": "Ablauf",
     "einNachmittagBeiUns": "Ein Nachmittag bei uns",
     "ankommen": "Ankommen",
@@ -759,6 +757,12 @@
     "einePauseMitFruechten": "Eine Pause mit Früchten und etwas Kleinem.",
     "aufraeumen": "Aufräumen",
     "gemeinsamDanachHoltIhr": "Gemeinsam. Danach holt ihr euer Kind ab.",
+    "bilder": {
+      "rollen": "Tiere aus Kartonrollen",
+      "eier": "Hühner aus Eierschachteln",
+      "natur": "Malen mit Pflanzenfarben",
+      "blau": "Ein blaues Bild, frisch aus dem Wasser"
+    },
     "anmelden": "Anmelden",
     "waehleEinenOderMehrere": "Wähle einen oder mehrere Nachmittage. Die Anmeldung schickst du dann per WhatsApp.",
     "deineAuswahl": "Deine Auswahl",
@@ -776,7 +780,7 @@
     "proNachmittagFuerDas": "Pro Nachmittag für das zweite Kind",
     "eltern": "Eltern",
     "fragenVonEltern": "Fragen von Eltern",
-    "mussMeinKindJeden": "Muss mein Kind jeden Mittwoch kommen?",
+    "mussMeinKindJeden": "Muss mein Kind jedes Mal kommen?",
     "neinJederNachmittagIst": "Nein. Jeder Nachmittag ist für sich. Ihr meldet euch einfach für die Termine an, die passen.",
     "wasSollMeinKind": "Was soll mein Kind anziehen?",
     "kleiderDieSchmutzigWerden": "Kleider, die schmutzig werden dürfen. Schürzen haben wir da.",
@@ -789,7 +793,7 @@
     "geburtstagAnfragen": "Geburtstag anfragen",
     "seo": {
       "titel": "Kreativwerkstatt für Kinder",
-      "beschreibung": "Jeden Mittwochnachmittag malen, basteln und werken Kinder im Atelier Türkis in Degersheim. Kleine Gruppe, Material und Zvieri inklusive."
+      "beschreibung": "Jeden zweiten Mittwochnachmittag malen, basteln und werken Kinder im Atelier Türkis in Degersheim. Kleine Gruppe, Material und Zvieri inklusive."
     },
     "keineTermine": "Die nächsten Termine schreiben wir gerade aus. Frag uns gerne per WhatsApp.",
     "plaetze": "{n, plural, =0 {Ausgebucht} =1 {Noch 1 Platz} other {Noch # Plätze}}",
@@ -860,7 +864,7 @@
       "allein": "Für mich",
       "familie": "Familie",
       "freunde": "Freundeskreis",
-      "firma": "Firma oder Team"
+      "firma": "Team oder Schule"
     },
     "tag": {
       "abend": "Werktags abends",
@@ -898,7 +902,7 @@
     "shop": "Shop",
     "ausDemAtelier": "Aus dem Atelier",
     "schoenesAusDemAtelier": "Schönes aus <em>dem Atelier</em>",
-    "notizbuecherSchachtelnCyanotypienUnd": "Notizbücher, Schachteln, Cyanotypien und Karten. Alles ist bei uns im Atelier entstanden, vieles gibt es nur einmal.",
+    "schachtelnBuecherGenaehtes": "Schachteln, Bücher und Genähtes. Alles ist bei uns im Atelier entstanden, vieles gibt es nur einmal.",
     "vonHandGemacht": "Von Hand gemacht",
     "direktBeiUnsAnfragen": "Direkt bei uns anfragen",
     "abholenOderVersand": "Abholen oder Versand",
@@ -924,17 +928,15 @@
     "duHolstEsIm": "Du holst es im Atelier ab oder wir schicken es dir gut verpackt.",
     "aufBestellung": "Auf Bestellung",
     "etwasNurFuerEuch": "Etwas nur für euch?",
-    "wirBindenUndGestalten": "Wir binden und gestalten auch im Auftrag. Für Firmen, Jubiläen oder ein besonderes Geschenk.",
+    "wirBindenUndGestalten": "Wir binden und gestalten auch im Auftrag, in kleinen Stückzahlen. Für Teams, Jubiläen oder ein besonderes Geschenk.",
     "selbstMachen": "Selbst machen",
     "lieberSelbstMachen": "Lieber selbst machen?",
     "inUnserenKursenLernst": "In unseren Kursen lernst du, wie diese Sachen entstehen.",
     "kat": {
       "alle": "Alle",
-      "buecher": "Bücher",
-      "schachteln": "Schachteln",
-      "bilder": "Bilder",
-      "karten": "Karten",
-      "kleines": "Kleines"
+      "kartonage": "Kartonage",
+      "buchbinden": "Buchbinden",
+      "genaehtes": "Genähtes"
     },
     "sort": {
       "neu": "Neueste zuerst",
@@ -1024,7 +1026,7 @@
     "atelierTuerkisIstEin": "Atelier Türkis ist ein kleines Kunstatelier in Degersheim. Marianne und Elena führen es, und viele Menschen kommen zum Binden, Schöpfen und Gestalten.",
     "unserAtelier": "Unser Atelier",
     "geschichte": "Geschichte",
-    "beiUnsKommenKinder": "Bei uns kommen Kinder, Familien und Erwachsene zusammen, um etwas mit den Händen zu machen. Niemand muss etwas können.",
+    "beiUnsKommenKinder": "Bei uns kommen Kinder, Familien und Erwachsene zusammen, um etwas mit den Händen zu machen. Es sind keine Vorkenntnisse nötig.",
     "wannUndWieDas": "[Wann und wie das Atelier entstanden ist. Zwei bis drei Sätze in euren eigenen Worten.]",
     "menschen": "Menschen",
     "dieInhaberinnen": "Die Inhaberinnen",
@@ -1038,7 +1040,7 @@
     "haltung": "Haltung",
     "wasUnsWichtigIst": "Was uns wichtig ist",
     "leicht": "Leicht.",
-    "niemandMussEtwasKoennen": "Niemand muss etwas können. Wir fangen gemeinsam an.",
+    "keineVorkenntnisse": "Es sind keine Vorkenntnisse nötig. Wir fangen gemeinsam an.",
     "lebendig": "Lebendig.",
     "papierLeimUndWasser": "Papier, Leim und Wasser. Es darf auch kleben und tropfen.",
     "praezise": "Präzise.",
@@ -1294,40 +1296,40 @@
     "vonBis": "{von} bis {bis}",
     "waRaum": "Hallo Atelier Türkis, ich möchte den Raum mieten:\n\n{angaben}\n{preis}\n\nAnlass: "
   },
-  "firmen": {
-    "firmen": "Firmen",
-    "teamsUndGruppen": "Teams und Gruppen",
-    "fuerFirmenUndTeams": "Für Firmen <em>und Teams</em>",
-    "wirBietenTeameventsIm": "Wir bieten Teamevents im Atelier an und machen kleine Geschenke von Hand, zum Beispiel für eure Kundschaft.",
+  "teams": {
+    "teams": "Teams",
+    "fuerWen": "Schulen, Vereine, Firmen",
+    "kreativAlsTeam": "Kreativ <em>als Team</em>",
+    "wirBietenTeameventsIm": "Für Schulteams, Vereine und Firmen: ein gemeinsamer Nachmittag oder Abend im Atelier, angeleitet und ohne Vorkenntnisse. Dazu machen wir Geschenke von Hand, in kleinen Stückzahlen.",
     "teameventAnfragen": "Teamevent anfragen",
     "werkeAufBestellung": "Werke auf Bestellung",
     "platzFuerEuerTeam": "Platz für euer Team",
     "teamevents": "Teamevents",
     "teameventsImAtelier": "Teamevents im Atelier",
-    "bindenSchoepfenOderStempeln": "Binden, schöpfen oder stempeln, angeleitet und ohne Vorwissen. Für Teams von 6 bis 16 Personen.",
+    "bindenSchoepfenOderStempeln": "Binden, schöpfen oder stempeln, angeleitet, keine Vorkenntnisse nötig. Für Teams von 6 bis 16 Personen.",
     "teamabend": "Teamabend",
     "n2Bis3Stunden": "2 bis 3 Stunden",
     "n6Bis16Personen": "6 bis 16 Personen",
-    "nachFeierabendInsAtelier": "Nach Feierabend ins Atelier. Eine Technik, gemeinsam angeleitet, ohne Vorwissen.",
+    "nachFeierabendInsAtelier": "Nach dem Unterricht oder nach Feierabend ins Atelier. Eine Technik, gemeinsam angeleitet, ohne Vorkenntnisse.",
     "chf50ProPerson": "CHF 50 pro Person",
     "anfragen": "Anfragen",
     "workshop": "Workshop",
     "halberTag": "Halber Tag",
-    "mehrZeitFuerEin": "Mehr Zeit für ein Thema. Ideal als Teil eines Teamtags oder einer Retraite.",
+    "mehrZeitFuerEin": "Mehr Zeit für ein Thema. Ideal für einen Weiterbildungstag, einen Teamtag oder eine Retraite.",
     "aufMass": "Auf Mass",
     "nachAbsprache": "Nach Absprache",
-    "fuerKundenanlaesseJubilaeenOder": "Für Kundenanlässe, Jubiläen oder Lernende. Wir planen das Programm mit euch.",
+    "fuerKundenanlaesseJubilaeenOder": "Für Jubiläen, Projektwochen oder Lernende. Wir planen das Programm mit euch.",
     "preisNachAbsprache": "Preis nach Absprache",
     "auftragsarbeiten": "Auftragsarbeiten",
     "werkeAufBestellung2": "Werke <em>auf Bestellung</em>",
-    "ihrBestelltWirMachen": "Ihr bestellt, wir machen es von Hand. Ein paar Beispiele aus dem Atelier.",
+    "ihrBestelltWirMachen": "Ihr bestellt, wir machen es von Hand, in kleinen Stückzahlen. Ein paar Beispiele aus dem Atelier.",
     "buchbinden": "Buchbinden",
     "notizbuecherFuersTeam": "Notizbücher fürs Team",
     "vonHandGebundenAuf": "Von Hand gebunden, auf Wunsch mit eurem Logo oder euren Farben auf dem Einband.",
-    "mengeUndPreisAuf": "Menge und Preis auf Anfrage",
+    "mengeUndPreisAuf": "Kleine Stückzahlen, Preis auf Anfrage",
     "stempeln": "Stempeln",
     "kartenMitEigenemStempel": "Karten mit eigenem Stempel",
-    "fuerWeihnachtenJubilaeenOder": "Für Weihnachten, Jubiläen oder als Dankeschön an Kundinnen und Kunden.",
+    "fuerWeihnachtenJubilaeenOder": "Für Weihnachten, Jubiläen oder als Dankeschön.",
     "kartonage": "Kartonage",
     "schachtelnAlsGeschenk": "Schachteln als Geschenk",
     "kleineSchachtelnMitFaechern": "Kleine Schachteln mit Fächern für Tee, Pralinen oder ein Präsent.",
@@ -1338,7 +1340,7 @@
     "handgeschoepftesPapier": "Handgeschöpftes Papier",
     "fuerEinladungenMenuekartenOder": "Für Einladungen, Menükarten oder Namenskarten an Anlässen.",
     "gaestebuchFuerEinenAnlass": "Gästebuch für einen Anlass",
-    "einGebundenesBuchFuer": "Ein gebundenes Buch für Jubiläum, Eröffnung oder Firmenfest.",
+    "einGebundenesBuchFuer": "Ein gebundenes Buch für Jubiläum, Abschied oder Schulfest.",
     "ablauf": "Ablauf",
     "soLaeuftEsAb": "So läuft es <em>ab</em>",
     "dreiSchritteVonDer": "Drei Schritte, von der ersten Nachricht bis zum fertigen Stück in euren Händen.",
@@ -1365,10 +1367,10 @@
     "perWhatsapp": "Per WhatsApp",
     "raumMieten": "Raum mieten",
     "seo": {
-      "titel": "Für Firmen und Teams",
-      "beschreibung": "Teamevents im Atelier und handgemachte Geschenke auf Bestellung: Notizbücher, Karten, Schachteln und Cyanotypien aus Degersheim."
+      "titel": "Teamevents im Atelier",
+      "beschreibung": "Teamevents im Atelier Türkis in Degersheim für Schulteams, Vereine und Firmen. Dazu Geschenke von Hand auf Bestellung, in kleinen Stückzahlen."
     },
-    "waTeam": "Hallo Atelier Türkis, wir interessieren uns für ein Teamevent oder eine Auftragsarbeit.\n\nFirma: \nAnzahl Personen: \nWunschtermin: "
+    "waTeam": "Hallo Atelier Türkis, wir interessieren uns für ein Teamevent oder eine Auftragsarbeit.\n\nTeam, Schule oder Firma: \nAnzahl Personen: \nWunschtermin: "
   },
   "gutscheine": {
     "gutscheine": "Gutscheine",
@@ -1395,7 +1397,7 @@
     "fragen": "Fragen",
     "gutZuWissen": "Gut zu wissen",
     "wieLangeIstEin": "Wie lange ist ein Gutschein gültig?",
-    "gueltigkeitZumBeispielZwei": "[Gültigkeit, zum Beispiel zwei Jahre ab Ausstellung. Bitte ergänzen.]",
+    "gueltigDreiJahre": "Drei Jahre ab Ausstellung.",
     "wieLoeseIchIhn": "Wie löse ich ihn ein?",
     "beiDerAnmeldungPer": "Bei der Anmeldung per WhatsApp einfach die Gutschein-Nummer angeben. Den Rest machen wir.",
     "kannIchEinenBetrag": "Kann ich einen Betrag für mehrere Kurse nutzen?",
@@ -1692,7 +1694,7 @@
     "gutscheine": {
       "titel": "Gutscheine",
       "kurz": "Gutscheine sind übertragbar, aber nicht in bar auszahlbar.",
-      "t1": "Gutscheine gelten für Kurse und Produkte des Atelier Türkis. Sie sind übertragbar und werden nicht in bar ausbezahlt. Gültigkeit: [x] Jahre ab Ausstellung, bitte ergänzen."
+      "t1": "Gutscheine gelten für Kurse und Produkte des Atelier Türkis. Sie sind übertragbar und werden nicht in bar ausbezahlt. Sie gelten drei Jahre ab Ausstellung."
     },
     "raum": {
       "titel": "Raummiete",
@@ -1798,7 +1800,7 @@
       "neuerKurs": "Neuen Kurs erfassen",
       "neuerKursText": "Kurs, Event oder Saisonales",
       "neuesProdukt": "Neues Produkt",
-      "neuesProduktText": "Notizbuch, Karte, Schachtel und mehr",
+      "neuesProduktText": "Kartonage, Buchbinden oder Genähtes",
       "planen": "Kreativwerkstatt planen",
       "planenText": "Themen und Plätze pro Mittwoch",
       "kurseOnline": "{n, plural, =1 {Kurs online} other {Kurse online}}",
@@ -1817,7 +1819,6 @@
       "ohneThema": "Kreativwerkstatt ohne Thema",
       "ohneThemaText": "{n, plural, =1 {1 Mittwoch hat noch kein Thema} other {# Mittwoche haben noch kein Thema}}",
       "planenKurz": "Planen",
-      "ohnePreis": "Kurse ohne Preis",
       "ergaenzen": "Ergänzen",
       "erledigt": "Alles erledigt.",
       "erledigtText": "Gerade braucht nichts deine Aufmerksamkeit.",
@@ -1826,7 +1827,20 @@
       "startbild": "Startbild",
       "aendern": "Ändern",
       "wechselt": "Wechselt am 1. {monat} zu {name}",
-      "fest": "Fest eingestellt"
+      "fest": "Fest eingestellt",
+      "ergaenzenTitel": "Noch ergänzen",
+      "ergaenzenText": "Was hier fehlt, zeigt die Website nicht an. Einen Block, den ein Produkt nicht braucht, entfernst du im Produkt.",
+      "fehlt": "Fehlt: {liste}",
+      "vollstaendig": "Alles vollständig.",
+      "vollstaendigText": "Alle Kurse und Produkte auf der Website haben Beschreibung, Bilder und Preis.",
+      "mehr": "{n, plural, =1 {1 weiteren zeigen} other {# weitere zeigen}}",
+      "weniger": "Weniger zeigen",
+      "luecke": {
+        "desc": "Beschreibung",
+        "imgs": "Bilder",
+        "preis": "Preis",
+        "zeit": "Zeit"
+      }
     },
     "plaetze": {
       "frei": "Platz freigeben",
@@ -2134,7 +2148,7 @@
         },
         "objekt": {
           "name": "Objekt",
-          "text": "Schachteln und Gefaltetes"
+          "text": "Schachteln, Genähtes und Gefaltetes"
         },
         "bild": {
           "name": "Bild",
@@ -2258,8 +2272,8 @@
     },
     "werkstatt": {
       "titel": "Kreativwerkstatt",
-      "text": "Jeder Mittwoch mit Thema und Plätzen. Fällt ein Mittwoch aus, schaltest du ihn einfach aus.",
-      "neu": "Nächsten Mittwoch hinzufügen",
+      "text": "Die Kreativwerkstatt findet alle zwei Wochen statt. Jeder Termin hat ein Thema und Plätze. Fällt einer aus, schaltest du ihn einfach aus.",
+      "neu": "Termin in zwei Wochen hinzufügen",
       "datum": "Datum",
       "thema": "Thema",
       "plaetze": "Plätze",
@@ -2271,7 +2285,7 @@
       "vorbei": "Vorbei",
       "loeschen": "Termin löschen",
       "leer": "Noch kein Mittwoch geplant.",
-      "leerText": "Füge den nächsten Mittwoch hinzu, dann können sich Kinder anmelden.",
+      "leerText": "Füge den nächsten Termin hinzu, dann können sich Kinder anmelden.",
       "vergangene": "{n, plural, =1 {1 vergangenen Mittwoch zeigen} other {# vergangene Mittwoche zeigen}}",
       "vergangeneZu": "Vergangene ausblenden",
       "fuerAlle": "Gilt für alle Mittwoche",
@@ -2283,7 +2297,7 @@
       "abo": "4er-Abo",
       "rabatt": "Rabatt zweites Kind",
       "hinweis": "Diese Angaben erscheinen auf der Kreativwerkstatt-Seite, in der Kursliste und in jeder WhatsApp-Anmeldung.",
-      "hinzu": "Mittwoch hinzugefügt. Trag noch ein Thema ein.",
+      "hinzu": "Termin hinzugefügt, zwei Wochen nach dem letzten. Trag noch ein Thema ein.",
       "ausTxt": "Mittwoch {datum} fällt aus. Auf der Website ausgeblendet.",
       "anTxt": "Mittwoch {datum} findet statt.",
       "name": "Mittwoch {datum}",

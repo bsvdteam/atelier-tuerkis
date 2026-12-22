@@ -8,7 +8,7 @@ export const TECHNIKEN: { id: TechId; slug: string; name: string; farbe: string;
   { id: "papier", slug: "papierschoepfen", name: "Papierschöpfen", farbe: "var(--color-papier)", bild: "ps_trocknen" },
   { id: "cyanotypie", slug: "cyanotypie", name: "Cyanotypie", farbe: "var(--color-cyanotypie)", bild: "cy_blatt" },
   { id: "kartonage", slug: "kartonage", name: "Kartonage", farbe: "var(--color-kartonage)", bild: "ka_tee" },
-  { id: "stempeln", slug: "stempeln", name: "Stempeln", farbe: "var(--color-stempeln)", bild: null },
+  { id: "stempeln", slug: "stempeln", name: "Stempeln", farbe: "var(--color-stempeln)", bild: "st_schnitzen" },
 ];
 
 export const technikVonId = (id: string) => TECHNIKEN.find((t) => t.id === id);
@@ -41,6 +41,6 @@ export const TECHNIK_SEITE: Record<TechId, { gross?: BildKey; klein?: BildKey; g
   papier: { gross: "ps_tisch", klein: "ps_arbeit", galerie: ["ps_blatt", "ps_buette", "ps_trocknen"], schritte: ["tropfen", "raster", "blatt", "ebenen"] },
   cyanotypie: { gross: "cy_blatt", klein: "cy_auslegen", galerie: ["cy_feder", "cy_hefte", "cy_kind1"], schritte: ["blatt", "sonneGross", "tropfen", "rahmen"] },
   kartonage: { gross: "ka_tee", klein: "ka_blau", galerie: ["ka_trio", "ka_faecher", "ka_kiste"], schritte: ["lineal", "raster", "ebenen", "rahmen"] },
-  // Vom Stempeln gibt es noch keine Fotos: Platzhalter mit Bildidee
-  stempeln: { galerie: [], schritte: ["pinsel", "tauschen", "funkeln", "etikett"] },
+  // Vom Stempeln gibt es erst ein Foto: Galerie bleibt Platzhalter mit Bildidee
+  stempeln: { gross: "st_schnitzen", klein: "st_buchstaben", galerie: [], schritte: ["pinsel", "tauschen", "funkeln", "etikett"] },
 };

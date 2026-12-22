@@ -32,7 +32,7 @@ Achtung: Mit `.env.local` (Supabase-Werte) arbeitet auch lokal alles auf den ech
 | `/techniken`, `/techniken/[slug]` | Buchbinden, Papierschöpfen, Cyanotypie, Kartonage, Stempeln |
 | `/kreativwerkstatt` | Mittwochnachmittage für Kinder |
 | `/shop`, `/shop/[slug]` | Sortiment, ein Werk |
-| `/atelier`, `/auszeit`, `/raeume`, `/firmen`, `/gutscheine`, `/anfrage` | Über uns und Angebote |
+| `/atelier`, `/auszeit`, `/raeume`, `/teams`, `/gutscheine`, `/anfrage` | Über uns und Angebote |
 | `/impressum`, `/datenschutz`, `/agb` | Rechtliches |
 | `/verwaltung/...` | Kurse, Kreativwerkstatt, Produkte, Startbild, Kontakt |
 

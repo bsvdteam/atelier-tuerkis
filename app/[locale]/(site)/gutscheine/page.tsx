@@ -53,7 +53,7 @@ export default async function GutscheinePage() {
           <Akkordeon
             className="rv"
             eintraege={[
-              { q: t("wieLangeIstEin"), a: t("gueltigkeitZumBeispielZwei") },
+              { q: t("wieLangeIstEin"), a: t("gueltigDreiJahre") },
               { q: t("wieLoeseIchIhn"), a: t("beiDerAnmeldungPer") },
               { q: t("kannIchEinenBetrag"), a: t("jaEinRestbetragBleibt") },
               { q: t("kannIchAuchWerke"), a: t("jaWertgutscheineGeltenFuer") },
