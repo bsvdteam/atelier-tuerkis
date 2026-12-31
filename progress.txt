@@ -5,6 +5,22 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-31] VERWALTUNG · Posts für WhatsApp-Status und Instagram (Branch anpassungen-elena)
+--------------------------------------------------------------------------------
+- Neuer Bereich /verwaltung/posts (Seitenleiste «Teilen» → «Posts»): Story 1080×1920 und Beitrag 1080×1350,
+  Vorlagen Foto, Papier, Türkis. Zeichnen auf <canvas> in lib/client/posts.ts (Vorschau = Export),
+  Farben und Schriften aus den CSS-Variablen. Bild aus dem Kurs, aus der Bildbibliothek oder vom Gerät
+  (bleibt im Browser), verschieben per Ziehen/Pfeiltasten, Grösse per Regler. *Sternchen* = kursiv türkis.
+- Teilen über navigator.share (Handy), sonst Download als JPEG. Nichts wird gespeichert, keine DB-Änderung.
+- Einstieg aus dem Kurs-Editor («Posts erstellen», ?kurs=<id>) und der Kreativwerkstatt (?werkstatt).
+- Geprüft: tsc, eslint, build, lokal Desktop und Handy (dev und start:lokal). Teilen/Download nicht
+  ausgelöst (nur der Export der Leinwand geprüft).
+
+OPEN (next): Posts auf einem echten Handy testen (Teilen an WhatsApp/Instagram). Restliche Angaben laut
+OFFEN.md. Adresse klären: Wolfensbergweg 9 oder Wolfensbergstrasse 9. Impressum «Gestaltung und Umsetzung».
+Kindergeburtstage zeigen in der Kursliste noch «Preis auf Anfrage».
+
+--------------------------------------------------------------------------------
 [2026-12-31] «Atelierleiterin» statt «Inhaberin» (Branch anpassungen-elena)
 --------------------------------------------------------------------------------
 - Alle sichtbaren Texte: Startseite, Atelier («Die Atelierleiterinnen»), Kursseiten (Rolle unter dem Namen),
