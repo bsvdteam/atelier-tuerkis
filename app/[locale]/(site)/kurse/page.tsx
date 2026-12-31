@@ -4,8 +4,8 @@ import { Suspense } from "react";
 import { KursListe, KursListeMitFilter } from "@/components/kurse/KursListe";
 import { rich } from "@/components/ui/rich";
 import { Texte } from "@/components/ui/Texte";
-import { kursKartenMitWerkstatt } from "@/lib/data/repo";
-import { KEIN_FILTER } from "@/lib/filter";
+import { kontakt, kursKartenMitWerkstatt } from "@/lib/data/repo";
+import { KEIN_FILTER, monateVon } from "@/lib/filter";
 import { seo } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,8 +14,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function KursePage() {
-  const [t, karten] = await Promise.all([getTranslations("kurse"), kursKartenMitWerkstatt()]);
-  const monate = karten.filter((c) => c.dated).map((c) => c.monatName.split(" ")[0]);
+  const [t, karten, { wa }] = await Promise.all([getTranslations("kurse"), kursKartenMitWerkstatt(), kontakt()]);
+  const monate = monateVon(karten)
+    .filter(([m]) => /^\d/.test(m))
+    .map(([, name]) => name.split(" ")[0]);
   const von = monate[0];
   const bis = monate[monate.length - 1];
   return (
@@ -39,10 +41,10 @@ export default async function KursePage() {
           </div>
         </div>
       </section>
-      <Texte ns={["kurse"]}>
+      <Texte ns={["kurse", "anmeldung"]}>
         {/* Ausgeliefert wird die ganze Liste, der Filter aus der Adresse greift im Browser. */}
-        <Suspense fallback={<KursListe karten={karten} filter={KEIN_FILTER} />}>
-          <KursListeMitFilter karten={karten} />
+        <Suspense fallback={<KursListe karten={karten} filter={KEIN_FILTER} wa={wa} />}>
+          <KursListeMitFilter karten={karten} wa={wa} />
         </Suspense>
       </Texte>
     </main>

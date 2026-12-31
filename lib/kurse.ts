@@ -1,5 +1,5 @@
 import { bildAus, type Bildausschnitt } from "./bilder";
-import type { Course, KursArt, Zielgruppe } from "./data/types";
+import type { Course, KursArt, Workshop, Zielgruppe } from "./data/types";
 import { ART_FARBE, personVonId, technikHref, technikVonId } from "./techniken";
 import { datumKurz, datumLang, datumsteile, minuten, monatJahr, istVorbei } from "./zeit";
 
@@ -14,16 +14,52 @@ const zahl = (x: string) => {
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
 /** 50 → "CHF 50", 12.5 → "CHF 12.50" */
-export const chf = (n: number) => `CHF ${n.toFixed(2).replace(".00", "")}`;
+export const chf = (n: number) => `CHF\u00a0${n.toFixed(2).replace(".00", "")}`;
 
 export function kursHref(c: Pick<Course, "kind" | "slug">): string {
   if (c.kind === "werkstatt") return "/kreativwerkstatt";
+  if (c.kind === "gruppe" && c.slug === "kindergeburtstage") return "/kreativwerkstatt#geburtstage";
   if (c.kind === "gruppe") return `/anfrage?kurs=${c.slug}`;
   return `/kurse/${c.slug}`;
 }
 
 /** Nur diese Kursarten haben eine eigene Detailseite. */
 export const hatDetailseite = (c: Pick<Course, "kind">) => c.kind !== "werkstatt" && c.kind !== "gruppe";
+
+/** Ein Mittwoch der Kreativwerkstatt, aufbereitet für die Auswahl. */
+export type WerkstattTermin = {
+  id: string;
+  day: string;
+  wd: string;
+  mon: string;
+  /** "2027-01", für den Monatsfilter der Kursliste */
+  monat: string;
+  monatName: string;
+  title: string;
+  seats: boolean[];
+  frei: number;
+};
+
+export function werkstattTermin(w: Workshop): WerkstattTermin {
+  const d = datumsteile(w.date)!;
+  return {
+    id: w.id,
+    day: d.tag2,
+    wd: d.wtKurz,
+    mon: d.monatKurz,
+    monat: w.date.slice(0, 7),
+    monatName: monatJahr(d),
+    title: w.theme,
+    seats: Array.from({ length: w.total }, (_, i) => i < w.booked),
+    frei: Math.max(0, w.total - w.booked),
+  };
+}
+
+/** Gewählte Mittwoche als Zeilen für die WhatsApp-Nachricht: "• Mi 13. Jan: Thema" */
+export const terminZeilen = (liste: WerkstattTermin[]) => liste.map((d) => `• ${d.wd} ${d.day}. ${d.mon}${d.title ? `: ${d.title}` : ""}`).join("\n");
+
+/** Höchstens so viele Kinder, wie an jedem gewählten Mittwoch Platz haben. */
+export const kinderMax = (liste: WerkstattTermin[]) => Math.max(1, Math.min(6, ...liste.map((d) => d.frei)));
 
 export type KursKarte = {
   id: string;
@@ -50,7 +86,8 @@ export type KursKarte = {
   time: string;
   zielgruppen: Zielgruppe[];
   aud: string;
-  audLong: string;
+  /** Je Zielgruppe ein Etikett: "Kinder 5 bis 11", "Gruppen ab 6" */
+  audLang: string[];
   total: number;
   frei: number;
   hasSeats: boolean;
@@ -64,6 +101,8 @@ export type KursKarte = {
   home: boolean;
   /** Wer den Kurs leitet: "marianne" oder "elena" */
   leitung: string;
+  /** Nur Kreativwerkstatt in der Kursliste: alle bestätigten Mittwoche */
+  termine?: WerkstattTermin[];
 };
 
 export function kursKarte(c: Course, t: T): KursKarte {
@@ -101,7 +140,7 @@ export function kursKarte(c: Course, t: T): KursKarte {
     time: c.t0 ? t("vonBis", { von: c.t0, bis: c.t1 }) : t("terminNachWunsch"),
     zielgruppen: c.aud,
     aud: c.aud.map((a) => t(`zielgruppe.${a}`)).join(", "),
-    audLong: c.aud.map((a) => t(`zielgruppeLang.${a}`)).join(", "),
+    audLang: c.aud.map((a) => t(`zielgruppeLang.${a}`)),
     total: c.total,
     frei,
     hasSeats: platz,

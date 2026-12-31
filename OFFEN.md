@@ -9,8 +9,6 @@ Diese Texte stehen in `messages/de.json` als Platzhalter in eckigen Klammern.
 | Seite | Was fehlt | Vorschlag |
 |---|---|---|
 | Auszeit | Wochentag und Zeit | – |
-| Kursseiten und Räume | Ist das Atelier stufenlos erreichbar? | – |
-| Kursseiten und AGB | Abmeldung: bis wie viele Tage vorher kostenlos, danach wie viel | Bis 7 Tage vorher kostenlos, danach 50 %. Ersatzperson immer möglich. |
 | AGB | Wie und wann bezahlt wird | Bar oder TWINT vor Ort |
 | AGB | Gültigkeit 4er-Abo Kreativwerkstatt | Ein Jahr ab Kauf |
 | AGB | Annullation Raummiete | Bis 14 Tage vorher kostenlos, danach 50 % |

@@ -26,7 +26,7 @@ const MEHR: { href: string; farbe: string; key: string }[] = [
   { href: "/kurse?art=saisonal", farbe: "bg-saison", key: "saison" },
   { href: "/kurse?art=spezial", farbe: "bg-spezial", key: "spezial" },
   { href: "/kurse?art=events", farbe: "bg-event", key: "events" },
-  { href: "/anfrage", farbe: "bg-kartonage", key: "gruppen" },
+  { href: "/kurse?fuer=gruppen", farbe: "bg-kartonage", key: "gruppen" },
 ];
 const ANGEBOT: { href: string; ico: IcoName; key: string }[] = [
   { href: "/auszeit", ico: "blatt", key: "auszeit" },
@@ -51,6 +51,7 @@ export function Header({ techniken, naechster, waHallo }: HeaderDaten) {
   const mobil = mobilAuf === pfad;
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const perKlick = useRef(false);
+  const megaIn = useRef<HTMLDivElement>(null);
   const klang = useKlang();
   const look = useLook();
   useEffect(() => browserfarbeSetzen(look), [look]);
@@ -96,6 +97,18 @@ export function Header({ techniken, naechster, waHallo }: HeaderDaten) {
     document.addEventListener("keydown", esc);
     return () => document.removeEventListener("keydown", esc);
   }, [menu, mobil]);
+
+  // Das Menü ist so hoch wie der offene Teil (Kurse oder Angebot) und gleitet beim Wechsel auf die neue Höhe.
+  useEffect(() => {
+    const box = megaIn.current;
+    const teil = box?.querySelector<HTMLElement>(".mp.is-on");
+    if (!box || !teil) return;
+    const messen = () => box.style.setProperty("--mh", `${teil.offsetHeight}px`);
+    messen();
+    const beobachter = new ResizeObserver(messen);
+    beobachter.observe(teil);
+    return () => beobachter.disconnect();
+  }, [menu]);
 
   useEffect(() => {
     if (!mobil) return;
@@ -237,7 +250,7 @@ export function Header({ techniken, naechster, waHallo }: HeaderDaten) {
             </button>
           </div>
           <div className="mega" onMouseEnter={() => clearTimeout(timer.current)} onMouseLeave={() => spaeter(null, 260)} onClick={gleicheSeite}>
-            <div className="mega-in">
+            <div className="mega-in" ref={megaIn}>
               <div className={clsx("mp mp-k", menu === "kurse" && "is-on")}>
                 <div className="mcol">
                   <span className="label">{t("nav.techniken")}</span>
@@ -259,8 +272,10 @@ export function Header({ techniken, naechster, waHallo }: HeaderDaten) {
                   {MEHR.map((x) => (
                     <Link className="ml" href={x.href} key={x.key}>
                       <i className={`dot ${x.farbe}`} />
-                      <span>{t(`mehr.${x.key}.titel`)}</span>
-                      <small>{t(`mehr.${x.key}.text`)}</small>
+                      <span className="ml-t">
+                        <span>{t(`mehr.${x.key}.titel`)}</span>
+                        <small>{t(`mehr.${x.key}.text`)}</small>
+                      </span>
                       <Ico n="pfeil" s={13} />
                     </Link>
                   ))}
@@ -279,8 +294,9 @@ export function Header({ techniken, naechster, waHallo }: HeaderDaten) {
                       <span className="mfeat-b">
                         <span className="label">{t("alsNaechstes")}</span>
                         <b>{naechster.title}</b>
-                        <span className="mute text-[12px]">
-                          {[naechster.datumKurz, naechster.t0, naechster.freeKlein].filter(Boolean).join(" · ")}
+                        <span className="mfeat-m">
+                          <span>{[naechster.datumKurz, naechster.t0].filter(Boolean).join(" · ")}</span>
+                          {naechster.hasSeats && <span>{naechster.free}</span>}
                         </span>
                         <span className="tl">
                           <span>{t("ansehen")}</span>

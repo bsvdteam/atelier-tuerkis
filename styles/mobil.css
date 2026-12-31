@@ -779,6 +779,9 @@ html[data-theme="tuerkis"] .tq-bg b {
   .s-kurse .row .r-th {
     display: none;
   }
+  .s-kurse .kw-zeile {
+    --kw-l: 70px;
+  }
   .s-kurse .row .date {
     display: flex;
     flex-direction: column;

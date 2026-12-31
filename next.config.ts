@@ -17,9 +17,9 @@ const ALTE_ADRESSEN: [string, string][] = [
   ["/angebot/facherl", "/shop"],
   ["/angebot/raeume", "/raeume"],
   // Kurse der bisherigen Website (unter erwachsene, kinder oder kurse): gleicher Slug wie neu.
-  // Die Kreativwerkstatt-Termine haben neu eine gemeinsame Seite, Kindergeburtstage laufen über die Anfrage.
+  // Die Kreativwerkstatt-Termine haben neu eine gemeinsame Seite, die Kindergeburtstage stehen dort unten.
   ["/angebot/:bereich(erwachsene|kinder|kurse)/:slug(kreativwerkstatt.*)", "/kreativwerkstatt"],
-  ["/angebot/:bereich(erwachsene|kinder|kurse)/kindergeburtstage", "/anfrage?kurs=kindergeburtstage"],
+  ["/angebot/:bereich(erwachsene|kinder|kurse)/kindergeburtstage", "/kreativwerkstatt#geburtstage"],
   ["/angebot/:bereich(erwachsene|kinder|kurse)/:slug", "/kurse/:slug"],
   ["/angebot/:rest*", "/kurse"],
   ["/galerie/:rest*", "/shop"],

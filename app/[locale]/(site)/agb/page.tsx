@@ -38,7 +38,6 @@ export default async function AGBPage() {
           <ul>
             <li>{t("abmeldung.t1")}</li>
             <li>{t("abmeldung.t2")}</li>
-            <li>{t("abmeldung.t3")}</li>
           </ul>
           <p>{t("abmeldung.t4")}</p>
         </RechtAbschnitt>

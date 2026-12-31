@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Bild } from "@/components/ui/Bild";
 import { Ico } from "@/components/ui/Ico";
 import { Link } from "@/i18n/navigation";
@@ -47,10 +48,22 @@ export function KursZeile({ c }: { c: KursKarte }) {
           <i className="sep" />
           {c.time}
         </span>
-        <span className="r-mob">{[c.aud, c.free, c.price].join(" · ")}</span>
+        {/* Umbruch nur zwischen den Angaben, nie mitten in "CHF 25, inkl. Material" */}
+        <span className="r-mob">
+          {[c.aud, c.free, c.price].map((x, i) => (
+            <Fragment key={i}>
+              {i > 0 && "\u00a0· "}
+              <span className="whitespace-nowrap">{x}</span>
+            </Fragment>
+          ))}
+        </span>
       </span>
       <span className="c-aud">
-        <span className="pill pill-n">{c.audLong}</span>
+        {c.audLang.map((a) => (
+          <span className="pill pill-n" key={a}>
+            {a}
+          </span>
+        ))}
       </span>
       <Plaetze c={c} />
       <span className="c-price">{c.price}</span>
