@@ -1,0 +1,17 @@
+[
+ {"name": "01-uebersicht", "url": "/verwaltung"},
+ {"name": "02-kurse", "url": "/verwaltung/kurse", "element": "document.querySelector('.ct-in')", "rand": 0, "maxH": 1300},
+ {"name": "03-kursart-event", "url": "/verwaltung/kurse/f20d3d28-a19c-46ad-991f-376ac37b09b9", "element": "document.querySelector('[aria-label=\"Art\"]')", "css": ".etabs,.tb{position:static!important}.abar{display:none!important}"},
+ {"name": "07-kurs-basis", "url": "/verwaltung/kurse/434c8a7c-4f6b-4718-9be0-2aa2b615e672", "element": "document.querySelector('#e-basis')", "rand": 0, "css": ".etabs,.tb{position:static!important}.abar{display:none!important}"},
+ {"name": "08-kurs-termin", "url": "/verwaltung/kurse/434c8a7c-4f6b-4718-9be0-2aa2b615e672", "element": "document.querySelector('#e-termin')", "rand": 0, "css": ".etabs,.tb{position:static!important}.abar{display:none!important}"},
+ {"name": "09-kurs-preis", "url": "/verwaltung/kurse/434c8a7c-4f6b-4718-9be0-2aa2b615e672", "element": "document.querySelector('#e-preis')", "rand": 0, "css": ".etabs,.tb{position:static!important}.abar{display:none!important}"},
+ {"name": "10-kurs-inhalt", "url": "/verwaltung/kurse/434c8a7c-4f6b-4718-9be0-2aa2b615e672", "element": "document.querySelector('#e-inhalt')", "rand": 0, "css": ".etabs,.tb{position:static!important}.abar{display:none!important}"},
+ {"name": "11-kurs-sicht", "url": "/verwaltung/kurse/434c8a7c-4f6b-4718-9be0-2aa2b615e672", "element": "document.querySelector('#e-sicht')", "rand": 0, "css": ".etabs,.tb{position:static!important}.abar{display:none!important}"},
+ {"name": "12-leiste", "url": "/verwaltung/kurse/434c8a7c-4f6b-4718-9be0-2aa2b615e672", "element": "document.querySelector('.abar')", "rand": 0},
+ {"name": "13-werkstatt", "url": "/verwaltung/kreativwerkstatt", "element": "document.querySelector('.ws-g')", "rand": 0},
+ {"name": "14-produkte", "url": "/verwaltung/produkte", "element": "document.querySelector('.ct-in')", "rand": 0, "maxH": 1300},
+ {"name": "15-produkt-grund", "url": "/verwaltung/produkte/af4fa5d4-5ef7-451f-8503-1e6e68d30aa8", "element": "document.querySelectorAll('section.es')[0]", "rand": 0, "css": ".etabs,.tb{position:static!important}.abar{display:none!important}"},
+ {"name": "18-startbild", "url": "/verwaltung/startbild", "element": "document.querySelector('.ct-in')", "rand": 0, "maxH": 1500},
+ {"name": "19-kontakt", "url": "/verwaltung/kontakt", "element": "document.querySelector('.ct-in')", "rand": 0, "maxH": 1500},
+ {"name": "21-website-kurse", "url": "/kurse", "w": 430, "h": 900, "mobil": true, "vorher": "[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Nur das Nötigste'))?.click(); 1", "element": "document.querySelectorAll('.row')[0].parentElement", "rand": 0, "maxH": 222}
+]

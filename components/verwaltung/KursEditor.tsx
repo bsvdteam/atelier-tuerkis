@@ -236,6 +236,9 @@ function Formular({ vorlage, istKopie }: { vorlage?: Course; istKopie: boolean }
                     </Wahlknopf>
                   ))}
                 </div>
+                <div className="mt-2">
+                  <Hinweis>{f(`artHilfe.${e.kind}`)}</Hinweis>
+                </div>
               </div>
               <div className="f full" role="group" aria-label={f("technik")}>
                 <span>

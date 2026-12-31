@@ -543,7 +543,7 @@
     "mancheKurseGibtEs": "Manche Kurse gibt es nur zu bestimmten Zeiten, zum Beispiel vor Weihnachten. Andere haben ein eigenes Thema, etwa Nähen. Sie gehören zu keiner festen Technik.",
     "fuerKinderJedenMittwoch": "Für Kinder · Jeden zweiten Mittwoch",
     "kreativwerkstatt": "Kreativwerkstatt",
-    "jedeWocheEinNeues": "Jede Woche ein neues Projekt, ohne feste Technik.",
+    "jedeWocheEinNeues": "Jedes Mal ein neues Projekt, ohne feste Technik.",
     "nichtSicherWasZu": "Nicht sicher, was zu dir passt?",
     "schreibUnsWoraufDu": "Schreib uns, worauf du Lust hast. Wir helfen dir bei der Wahl.",
     "kursAnfragen": "Kurs anfragen",
@@ -1869,7 +1869,7 @@
         "plaetze": "Plätze",
         "status": "Status"
       },
-      "jedenMi": "Jeden Mi",
+      "jedenMi": "Jeden 2. Mi",
       "nachWunsch": "Nach Wunsch",
       "ohneAnmeldung": "Ohne Anmeldung",
       "online": "Online",
@@ -1944,6 +1944,14 @@
         "titelPh": "z.B. Notizbuch binden für Anfänger",
         "titelFehlt": "Bitte gib einen Titel ein.",
         "art": "Art",
+        "artHilfe": {
+          "kurs": "Kurs mit Datum, z.B. Buchbinden oder Bauchtasche nähen. Bekommt eine eigene Kursseite, Anmeldung über WhatsApp.",
+          "spezial": "Wie ein Kurs, aber mit einem besonderen Thema, z.B. Ferienkurs oder Lebkuchen. Datum nötig, eigene Kursseite.",
+          "saison": "Wie ein Kurs, aber nur zu einer Jahreszeit, z.B. vor Weihnachten. Datum nötig, eigene Kursseite.",
+          "werkstatt": "Gibt es nur einmal, ohne Datum: Diese Karte steht für die ganze Kreativwerkstatt. Die Mittwoche, die Zeit und den Preis trägst du unter «Kreativwerkstatt» ein. Ein Schnupperkurs ist ein «Event».",
+          "event": "Einmaliger Anlass mit Datum, immer gratis, z.B. Gratis-Schnupperkurs oder Tag der offenen Tür. Ein Preis erscheint nicht.",
+          "gruppe": "Ohne Datum, auf Anfrage, z.B. Kindergeburtstag oder Kurs für eure Gruppe. Interessierte melden sich über die Anfrage."
+        },
         "technik": "Technik",
         "technikInfo": "Optional. Der Kurs erscheint dann auch auf der Technik-Seite.",
         "keine": "Keine",
@@ -2272,7 +2280,7 @@
     },
     "werkstatt": {
       "titel": "Kreativwerkstatt",
-      "text": "Die Kreativwerkstatt findet alle zwei Wochen statt. Jeder Termin hat ein Thema und Plätze. Fällt einer aus, schaltest du ihn einfach aus.",
+      "text": "Die Kreativwerkstatt findet alle zwei Wochen statt. Jeder Termin hat ein Thema und Plätze. Fällt einer aus, schaltest du ihn einfach aus. Die Termine erscheinen auf der Kreativwerkstatt-Seite und einzeln in der Kursliste. Einen Gratis-Schnupperkurs legst du unter «Kurse» als Event an.",
       "neu": "Termin in zwei Wochen hinzufügen",
       "datum": "Datum",
       "thema": "Thema",

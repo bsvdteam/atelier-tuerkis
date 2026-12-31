@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Die Website selbst pflegen · Atelier Türkis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=block" rel="stylesheet">
+<style>
+  /* Anleitung für die Verwaltung. Als PDF: node anleitung/pdf.mjs (siehe README im Ordner). */
+  @page { size: A4; margin: 0; }
+  :root {
+    --paper: #F6F4EF; --ink: #15201F; --mute: #5A6563; --tq: #1A6B6F; --tq-dunkel: #0E3537; --mist: #E7F2F0;
+    --linie: rgba(21,32,31,.12); --werkstatt: #2e9ea4; --event: #1a6b6f; --spezial: #6f7fa0; --saison: #a0524d;
+    --kurs: #8fae9e; --gruppe: #c8a256; --warn: #F7EBD9;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #d9d6cf; }
+  body { font-family: "DM Sans", system-ui, sans-serif; color: var(--ink); font-size: 10.4pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .seite { width: 210mm; height: 297mm; padding: 15mm 16mm 13mm; background: var(--paper); position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  @media screen { .seite { margin: 10mm auto; box-shadow: 0 2px 12px rgba(0,0,0,.12); } }
+  .seite:last-child { page-break-after: auto; }
+  .fuss { margin-top: auto; padding-top: 4mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--mute); letter-spacing: .04em; }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 400; margin: 0; line-height: 1.15; }
+  h1 { font-size: 34pt; letter-spacing: -.01em; }
+  h1 em, h2 em { font-style: italic; color: var(--tq); }
+  h2 { font-size: 21pt; margin-bottom: 1.5mm; }
+  h3 { font-size: 12.5pt; font-family: "DM Sans", sans-serif; font-weight: 600; margin: 4.5mm 0 1.2mm; }
+  .kicker { font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--tq); font-weight: 600; margin-bottom: 2mm; display: flex; gap: 3mm; align-items: center; }
+  .kicker::before { content: ""; width: 9mm; height: 1px; background: var(--tq); }
+  .lead { font-size: 11pt; color: var(--mute); margin: 0 0 4mm; max-width: 160mm; }
+  p { margin: 0 0 2mm; }
+  ul, ol { margin: 0 0 2mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  b, strong { font-weight: 600; }
+  .bild { background: #fff; border: 1px solid var(--linie); border-radius: 3mm; overflow: hidden; margin: 2mm 0 3mm; }
+  .bild img { display: block; width: 100%; height: auto; }
+  .bild.schatten { box-shadow: 0 1mm 4mm rgba(21,32,31,.08); }
+  .bu { font-size: 8.5pt; color: var(--mute); margin: -1.5mm 0 3mm; }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .zwei-b { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6mm; align-items: start; }
+  .kasten { background: #fff; border-radius: 3mm; padding: 4mm 5mm; border: 1px solid var(--linie); margin: 2mm 0 3mm; }
+  .kasten.tq { background: var(--mist); border-color: transparent; }
+  .kasten.dunkel { background: var(--tq-dunkel); color: #F1EEE6; border-color: transparent; }
+  .kasten.dunkel b { color: #fff; }
+  .kasten.warn { background: var(--warn); border-color: transparent; }
+  .kasten h3:first-child { margin-top: 0; }
+  .kasten > :last-child { margin-bottom: 0; }
+  .schritt { display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; margin-bottom: 2.4mm; }
+  .nr { width: 7mm; height: 7mm; border-radius: 50%; background: var(--ink); color: #fff; font-size: 9pt; font-weight: 600; display: flex; align-items: center; justify-content: center; margin-top: .3mm; }
+  .nr.tq { background: var(--tq); }
+  .schritt p { margin: 0; }
+  .knopf { display: inline-block; padding: .2mm 2.4mm; border-radius: 10mm; border: 1px solid var(--linie); background: #fff; font-size: 9pt; font-weight: 500; white-space: nowrap; }
+  .knopf.voll { background: var(--tq); color: #fff; border-color: var(--tq); }
+  .knopf.dunkel { background: var(--ink); color: #fff; border-color: var(--ink); }
+  table.arten { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--linie); border-radius: 3mm; overflow: hidden; font-size: 9.4pt; margin: 2mm 0 4mm; }
+  .arten th { text-align: left; font-weight: 600; font-size: 7.6pt; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); padding: 2.6mm 3mm; border-bottom: 1px solid var(--linie); background: #FBFAF7; }
+  .arten td { padding: 2.8mm 3mm; border-bottom: 1px solid var(--linie); vertical-align: top; }
+  .arten tr:last-child td { border-bottom: 0; }
+  .arten tr.hell td { background: var(--mist); }
+  .art { display: inline-flex; align-items: center; gap: 1.6mm; font-weight: 600; white-space: nowrap; }
+  .punkt { width: 2.4mm; height: 2.4mm; border-radius: 50%; display: inline-block; flex: none; }
+  .ja { color: var(--tq); font-weight: 600; }
+  .nein { color: var(--mute); }
+  .klein { font-size: 8.8pt; color: var(--mute); }
+  .frage { display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: center; padding: 2.4mm 0; border-bottom: 1px dashed var(--linie); }
+  .frage:last-child { border-bottom: 0; }
+  .pfeil { font-weight: 600; color: var(--tq); white-space: nowrap; }
+  .inhalt { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 10mm; }
+  .inhalt li { display: flex; gap: 3mm; padding: 2mm 0; border-bottom: 1px solid var(--linie); break-inside: avoid; }
+  .inhalt li span:first-child { font-family: "Fraunces", serif; color: var(--tq); width: 6mm; }
+  .titelbild { margin: 6mm -16mm 6mm; height: 92mm; background: var(--tq-dunkel); position: relative; overflow: hidden; }
+  .titelbild img { position: absolute; width: 150mm; right: -8mm; top: 10mm; border-radius: 3mm; box-shadow: 0 3mm 10mm rgba(0,0,0,.35); }
+  .titelbild .wort { position: absolute; left: 16mm; bottom: 12mm; color: #F1EEE6; font-family: "Fraunces", serif; font-size: 15pt; line-height: 1.35; max-width: 52mm; }
+  .titelbild .wort em { color: #8fd3cf; }
+  .faq h3 { margin-top: 3.6mm; }
+  .faq p { color: #2c3634; }
+  .marker { background: linear-gradient(transparent 58%, #cfe8e4 58%); }
+</style>
+</head>
+<body>
+
+<!-- 1 · Titel -->
+<section class="seite">
+  <div class="kicker">Atelier Türkis · Verwaltung</div>
+  <h1>Die Website <em>selbst</em> pflegen</h1>
+  <p class="lead" style="margin-top:3mm">Anleitung für Elena und Marianne. Kurse, Kreativwerkstatt, Shop, Startbild und Kontakt: was wohin gehört und wie man es einträgt.</p>
+  <div class="titelbild">
+    <img src="bilder/01-uebersicht.jpg" alt="">
+    <div class="wort">Alles unter<br><em>atelier-tuerkis.ch/<br>verwaltung</em></div>
+  </div>
+  <div class="kasten dunkel">
+    <h3 style="color:#fff">Das Wichtigste in fünf Sätzen</h3>
+    <ol style="margin:0">
+      <li><b>Anmelden</b> unter atelier-tuerkis.ch/verwaltung mit E-Mail und Passwort, wie bisher.</li>
+      <li><b>Was du speicherst, ist sofort online.</b> «Als Entwurf speichern» heisst: gespeichert, aber noch unsichtbar.</li>
+      <li><b>Leere Felder zeigt die Website nicht an.</b> Was noch fehlt, steht in der Übersicht unter «Noch ergänzen».</li>
+      <li><b>Kommt eine Anmeldung per WhatsApp,</b> zählst du beim Kurs die Plätze mit <b>+</b> hoch.</li>
+      <li><b>Etwas aus Versehen gelöscht?</b> Gleich danach unten auf «Rückgängig» klicken.</li>
+    </ol>
+  </div>
+  <h3>Inhalt</h3>
+  <ul class="inhalt">
+    <li><span>1</span><span>Anmelden und Übersicht</span></li>
+    <li><span>2</span><span>Was ist was? Die richtige Art wählen</span></li>
+    <li><span>3</span><span>Einen Kurs eintragen</span></li>
+    <li><span>4</span><span>Kurs-Alltag: Plätze, wiederholen, absagen</span></li>
+    <li><span>5</span><span>Kreativwerkstatt und Schnupperkurs</span></li>
+    <li><span>6</span><span>Shop: Produkte erfassen und verkaufen</span></li>
+    <li><span>7</span><span>Startbild und Kontakt</span></li>
+    <li><span>8</span><span>Häufige Fragen</span></li>
+  </ul>
+  <div class="fuss"><span>Stand Januar 2027</span><span>1</span></div>
+</section>
+
+<!-- 2 · Übersicht -->
+<section class="seite">
+  <div class="kicker">1 · Anmelden und Übersicht</div>
+  <h2>Hier fängst du an</h2>
+  <p class="lead">Öffne <b>atelier-tuerkis.ch/verwaltung</b> und melde dich mit deiner E-Mail und deinem Passwort an. Du landest in der Übersicht.</p>
+  <div class="bild schatten"><img src="bilder/01-uebersicht.jpg" alt="Übersicht der Verwaltung"></div>
+  <div class="zwei">
+    <div>
+      <h3>Links: die Bereiche</h3>
+      <ul>
+        <li><b>Kurse und Termine</b>: alle Kurse, Events und Angebote für Gruppen.</li>
+        <li><b>Kreativwerkstatt</b>: die Mittwoche mit Thema und Plätzen.</li>
+        <li><b>Produkte</b>: der Shop.</li>
+        <li><b>Startbild</b>: das grosse Bild auf der Startseite.</li>
+        <li><b>Kontakt</b>: Nummern, E-Mails, Adresse, Instagram.</li>
+      </ul>
+      <p class="klein">Oben rechts findest du jeden Kurs und jedes Produkt über die Suche. «Website» öffnet die echte Seite.</p>
+    </div>
+    <div>
+      <h3>In der Übersicht</h3>
+      <ul>
+        <li><b>Drei grosse Knöpfe</b> für Neues: Kurs, Produkt, Kreativwerkstatt.</li>
+        <li><b>Als Nächstes</b>: die nächsten Kurse. Plätze direkt mit <b>−</b> und <b>+</b> nachführen.</li>
+        <li><b>Braucht deine Aufmerksamkeit</b>: Entwürfe, Mittwoche ohne Thema.</li>
+        <li><b>Noch ergänzen</b>: je Kurs und Produkt, was fehlt (Beschreibung, Bilder, Preis …). Ein Klick führt direkt zum Bearbeiten.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fuss"><span>Atelier Türkis · Anleitung Verwaltung</span><span>2</span></div>
+</section>
+
+<!-- 3 · Was ist was -->
+<section class="seite">
+  <div class="kicker">2 · Was ist was?</div>
+  <h2>Die richtige <em>Art</em> wählen</h2>
+  <p class="lead">Jeder Eintrag unter «Kurse und Termine» hat eine Art. Sie bestimmt, ob es ein Datum braucht, ob ein Preis erscheint und wo man sich anmeldet.</p>
+  <table class="arten">
+    <thead><tr><th style="width:27mm">Art</th><th>Wofür</th><th style="width:16mm">Datum</th><th style="width:52mm">Beispiele bei euch</th></tr></thead>
+    <tbody>
+      <tr><td><span class="art"><i class="punkt" style="background:var(--kurs)"></i>Kurs</span></td><td>Ein Kurs mit festem Datum. Eigene Kursseite, Anmeldung per WhatsApp.</td><td class="ja">ja</td><td>Buchbinden, Bauchtasche nähen, Cyanotypie, Schachtel herstellen</td></tr>
+      <tr><td><span class="art"><i class="punkt" style="background:var(--spezial)"></i>Spezialkurs</span></td><td>Wie ein Kurs, aber mit besonderem Thema, oft für Kinder.</td><td class="ja">ja</td><td>Ferienkurs für Kinder, Kinderkurs «Lebkuchen», Engel basteln</td></tr>
+      <tr><td><span class="art"><i class="punkt" style="background:var(--saison)"></i>Saisonal</span></td><td>Wie ein Kurs, aber nur zu einer Jahreszeit.</td><td class="ja">ja</td><td>ein Kurs vor Weihnachten oder Ostern</td></tr>
+      <tr><td><span class="art"><i class="punkt" style="background:var(--event)"></i>Event</span></td><td>Einmaliger Anlass, <b>immer gratis</b>. Statt eines Preises steht «Gratis».</td><td class="ja">ja</td><td>Gratis-Schnupperkurs Kreativwerkstatt, Tag der offenen Tür</td></tr>
+      <tr><td><span class="art"><i class="punkt" style="background:var(--gruppe)"></i>Für Gruppen</span></td><td>Angebot ohne festes Datum. Man fragt über die Anfrage auf der Website an.</td><td class="nein">nein</td><td>Kindergeburtstage, Kurs für eure Gruppe</td></tr>
+      <tr class="hell"><td><span class="art"><i class="punkt" style="background:var(--werkstatt)"></i>Kreativwerkstatt</span></td><td><b>Gibt es nur einmal</b> («Kreativwerkstatt für Kinder», ohne Datum). Bild und Beschreibung der Kreativwerkstatt. Nicht neu anlegen.</td><td class="nein">nein</td><td>Die Mittwoche selbst trägst du unter <b>Kreativwerkstatt</b> ein, siehe Seite 7.</td></tr>
+    </tbody>
+  </table>
+  <div class="zwei-b">
+    <div class="kasten">
+      <h3>Drei Fragen, und die Art ist klar</h3>
+      <div class="frage"><span>Ist es ein Mittwoch der Kreativwerkstatt?</span><span class="pfeil">→ Kreativwerkstatt</span></div>
+      <div class="frage"><span>Ist es gratis, zum Reinschnuppern?</span><span class="pfeil">→ Event</span></div>
+      <div class="frage"><span>Gibt es kein festes Datum?</span><span class="pfeil">→ Für Gruppen</span></div>
+      <div class="frage"><span>Sonst</span><span class="pfeil">→ Kurs</span></div>
+      <p class="klein" style="margin-top:2mm">Mit besonderem Thema: Spezialkurs. Nur zu einer Jahreszeit: Saisonal. Im Zweifel einfach «Kurs», das ist nie falsch.</p>
+    </div>
+    <div>
+      <div class="bild"><img src="bilder/03-kursart-event.jpg" alt="Art Event mit Erklärung"></div>
+      <p class="bu">Unter den Knöpfen steht immer, wofür die gewählte Art gedacht ist.</p>
+      <div class="kasten warn">
+        <p><b>Schnupperkurs der Kreativwerkstatt?</b> Das ist ein <b>Event</b> unter «Kurse und Termine», kein Mittwoch der Kreativwerkstatt. So erscheint er mit «Gratis» und eigener Seite.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fuss"><span>Atelier Türkis · Anleitung Verwaltung</span><span>3</span></div>
+</section>
+
+<!-- 4 · Kurs eintragen (1/2) -->
+<section class="seite">
+  <div class="kicker">3 · Einen Kurs eintragen</div>
+  <h2>Neuer Kurs in <em>sieben</em> Abschnitten</h2>
+  <p class="lead">«Kurse und Termine» › <span class="knopf voll">+ Neuer Kurs</span>. Pflicht sind nur Titel und Datum, alles andere kannst du später ergänzen. Rechts zeigt die Vorschau sofort, wie die Kurskarte aussieht.</p>
+  <div class="zwei-b">
+    <div class="bild"><img src="bilder/07-kurs-basis.jpg" alt="Abschnitt Grundlagen"></div>
+    <div>
+      <div class="schritt"><span class="nr">1</span><div><p><b>Grundlagen</b></p>
+        <ul>
+          <li><b>Titel</b>: kurz, wie er auf der Website stehen soll. «Buchbinden», nicht «Kurs Buchbinden Januar».</li>
+          <li><b>Art</b>: siehe Seite 3.</li>
+          <li><b>Technik</b>: nur bei Buchbinden, Papierschöpfen, Cyanotypie, Kartonage oder Stempeln. Dann erscheint der Kurs auch auf der Technik-Seite. Nähen, Filzen, Pappmaché: «Keine».</li>
+          <li><b>Für wen</b>: mehrere möglich.</li>
+          <li><b>Kurzbeschreibung</b>: zwei, drei Sätze, höchstens 220 Zeichen. Was macht man, was nimmt man mit?</li>
+        </ul></div></div>
+    </div>
+  </div>
+  <div class="zwei-b">
+    <div>
+      <div class="bild"><img src="bilder/08-kurs-termin.jpg" alt="Abschnitt Termin und Plätze"></div>
+      <div class="bild"><img src="bilder/09-kurs-preis.jpg" alt="Abschnitt Preise"></div>
+    </div>
+    <div>
+      <div class="schritt"><span class="nr">2</span><div><p><b>Termin und Plätze</b></p>
+        <p>Datum, von, bis. <b>Plätze total</b> ist die Gruppengrösse. <b>Schon vergeben</b> zählst du hoch, wenn sich jemand anmeldet. Rechts steht, was die Website anzeigt, z.B. «Noch 5 Plätze».</p></div></div>
+      <div class="schritt"><span class="nr">3</span><div><p><b>Preise</b></p>
+        <p>Kurs und Material getrennt, das Total rechnet die Verwaltung aus. Ist das Material im Kurspreis drin: nur den Kurspreis eintragen, Material leer lassen. Die Website schreibt dann «inkl. Material».</p></div></div>
+      <div class="kasten tq"><p class="klein" style="color:var(--ink)">Ohne Datum erscheint ein Kurs als «Termin nach Wunsch». Bei Kurs, Spezialkurs, Saisonal und Event verlangt die Verwaltung deshalb ein Datum, bevor er online geht.</p></div>
+    </div>
+  </div>
+  <div class="fuss"><span>Atelier Türkis · Anleitung Verwaltung</span><span>4</span></div>
+</section>
+
+<!-- 5 · Kurs eintragen (2/2) -->
+<section class="seite">
+  <div class="kicker">3 · Einen Kurs eintragen</div>
+  <h2>Inhalt, Bilder, Leitung, <em>speichern</em></h2>
+  <div class="zwei-b" style="margin-top:3mm">
+    <div class="bild"><img src="bilder/10-kurs-inhalt.jpg" alt="Abschnitt Inhalt"></div>
+    <div>
+      <div class="schritt"><span class="nr">4</span><div><p><b>Inhalt</b> (für die Kursseite)</p>
+        <ul>
+          <li><b>Ablauf</b>: Schritt für Schritt mit Uhrzeit, z.B. «14:00 Begrüssung und Material». Mit «Schritt hinzufügen» kommt eine Zeile dazu.</li>
+          <li><b>Inklusive</b> und <b>Mitbringen</b>: Wort eintippen, Enter drücken. Mit × wieder entfernen.</li>
+        </ul>
+        <p class="klein">Leere Bereiche erscheinen nicht auf der Kursseite.</p></div></div>
+      <div class="schritt"><span class="nr">5</span><div><p><b>Bilder</b></p>
+        <p>Zuerst das <b>Titelbild</b>: Es erscheint auf der Kurskarte und zuoberst auf der Kursseite. Danach beliebig viele <b>weitere Bilder</b> für die Galerie. JPG oder PNG, Handyfotos gehen gut.</p></div></div>
+      <div class="schritt"><span class="nr">6</span><div><p><b>Kursleitung</b></p>
+        <p>Elena oder Marianne anklicken. Foto und Kontakt kommen von selbst dazu.</p></div></div>
+    </div>
+  </div>
+  <div class="zwei-b">
+    <div class="bild"><img src="bilder/11-kurs-sicht.jpg" alt="Abschnitt Sichtbarkeit"></div>
+    <div>
+      <div class="schritt"><span class="nr">7</span><div><p><b>Sichtbarkeit</b></p>
+        <p><b>Auf der Startseite zeigen</b>: Der Kurs steht unter «Bald im Atelier» auf der Startseite. <b>Ähnliche Kurse</b>: Die Kursseite schlägt unten passende Kurse vor.</p></div></div>
+    </div>
+  </div>
+  <h3>Zum Schluss: unten in der Leiste</h3>
+  <div class="bild"><img src="bilder/12-leiste.jpg" alt="Leiste zum Speichern"></div>
+  <div class="zwei">
+    <ul>
+      <li><span class="knopf voll">Veröffentlichen</span> bzw. <span class="knopf voll">Änderungen speichern</span>: sofort online.</li>
+      <li><span class="knopf">Als Entwurf speichern</span>: gespeichert, aber unsichtbar. Gut, wenn noch etwas fehlt.</li>
+    </ul>
+    <ul>
+      <li><span class="knopf">Vorschau</span>: zeigt die ganze Kursseite, bevor sie online ist.</li>
+      <li><b>Verwerfen</b> (bei Neuem) bzw. <b>Löschen</b>: links. Gehst du ohne Speichern weg, fragt die Verwaltung nach.</li>
+    </ul>
+  </div>
+  <div class="fuss"><span>Atelier Türkis · Anleitung Verwaltung</span><span>5</span></div>
+</section>
+
+<!-- 6 · Kurs-Alltag -->
+<section class="seite">
+  <div class="kicker">4 · Kurs-Alltag</div>
+  <h2>Plätze, wiederholen, <em>absagen</em></h2>
+  <p class="lead">Die Liste «Kurse und Termine» zeigt alle Einträge. Oben filterst du nach Kurse, Saisonal, Events, Werkstatt, Entwürfe und Vergangen.</p>
+  <div class="bild schatten"><img src="bilder/02-kurse.jpg" alt="Liste Kurse und Termine"></div>
+  <div class="zwei">
+    <div>
+      <h3>Jemand meldet sich per WhatsApp an</h3>
+      <p>Beim Kurs auf <b>+</b> klicken (hier oder in der Übersicht). Die Website zeigt die freien Plätze sofort an. Sind alle vergeben, steht «Ausgebucht» und der Knopf heisst «Auf die Warteliste». Bei einer Abmeldung auf <b>−</b>.</p>
+      <h3>Ein Kurs soll wieder stattfinden</h3>
+      <p>Auf <b>Duplizieren</b> klicken (das Symbol mit den zwei Blättern). Es entsteht eine Kopie als Entwurf, mit 0 vergebenen Plätzen. Darin «(Kopie)» aus dem Titel löschen, neues Datum setzen, <span class="knopf voll">Veröffentlichen</span>.</p>
+    </div>
+    <div>
+      <h3>Einen Kurs kurz ausblenden</h3>
+      <p>Auf <span class="knopf">● Online</span> klicken: Er wird zum Entwurf und verschwindet von der Website. Nochmals klicken, und er ist wieder da.</p>
+      <h3>Einen Kurs absagen</h3>
+      <p>Ausblenden wie oben oder mit dem Papierkorb löschen. Nach dem Löschen erscheint unten kurz «Rückgängig».</p>
+      <h3>Vorbei</h3>
+      <p>Nach Kursende verschwindet ein Kurs von selbst von der Website. In der Verwaltung findest du ihn unter «Vergangen», zum Duplizieren.</p>
+    </div>
+  </div>
+  <div class="fuss"><span>Atelier Türkis · Anleitung Verwaltung</span><span>6</span></div>
+</section>
+
+<!-- 7 · Kreativwerkstatt -->
+<section class="seite">
+  <div class="kicker">5 · Kreativwerkstatt</div>
+  <h2>Jeden zweiten <em>Mittwoch</em></h2>
+  <p class="lead">Die Mittwoche trägst du im Bereich <b>Kreativwerkstatt</b> ein, nicht als neuen Kurs. Alles hier speichert von selbst.</p>
+  <div class="bild schatten"><img src="bilder/13-werkstatt.jpg" alt="Bereich Kreativwerkstatt"></div>
+  <div class="zwei">
+    <div>
+      <div class="schritt"><span class="nr tq">1</span><div><p><b>Neuen Mittwoch planen</b>: <span class="knopf voll">+ Termin in zwei Wochen hinzufügen</span>. Er kommt zwei Wochen nach dem letzten dazu.</p></div></div>
+      <div class="schritt"><span class="nr tq">2</span><div><p><b>Thema</b> eintippen (freiwillig), z.B. «Laternen basteln». Es steht auf der Kreativwerkstatt-Seite beim Termin.</p></div></div>
+      <div class="schritt"><span class="nr tq">3</span><div><p><b>Plätze</b>: bei jeder Anmeldung <b>+</b>.</p></div></div>
+      <div class="schritt"><span class="nr tq">4</span><div><p><b>Ferien oder Ausfall</b>: auf <span class="knopf">● Findet statt</span> klicken, dann steht «Fällt aus» und der Mittwoch verschwindet von der Website. Für eine Lücke (z.B. Ostern): Mittwoch hinzufügen, ausschalten, nächsten hinzufügen.</p></div></div>
+      <p class="klein">Rechts unter «Gilt für alle Mittwoche»: Zeit, Alter, Plätze pro Mittwoch (für neue Termine), Preis, 4er-Abo, Rabatt zweites Kind.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">So erscheint es auf der Website</h3>
+      <p>Auf der Kreativwerkstatt-Seite zum Auswählen, in jeder WhatsApp-Anmeldung und in der Kursliste, jeder Mittwoch einzeln im Monat:</p>
+      <div class="bild"><img src="bilder/21-website-kurse.jpg" alt="Kursliste auf der Website"></div>
+      <div class="kasten warn">
+        <h3>Gratis-Schnupperkurs eintragen</h3>
+        <p>«Kurse und Termine» › <span class="knopf voll">+ Neuer Kurs</span> › Titel, z.B. «Gratis-Schnupperkurs Kreativwerkstatt» › Art <span class="knopf dunkel">Event</span> › Für wen «Kinder» › Datum, 14:00 bis 17:00 › Plätze › Titelbild › <span class="knopf voll">Veröffentlichen</span>.</p>
+        <p class="klein" style="margin-top:1.5mm">Den Kurs «Kreativwerkstatt für Kinder» nicht kopieren und nicht neu anlegen. Er liefert nur Bild und Beschreibung.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fuss"><span>Atelier Türkis · Anleitung Verwaltung</span><span>7</span></div>
+</section>
+
+<!-- 8 · Shop -->
+<section class="seite">
+  <div class="kicker">6 · Shop</div>
+  <h2>Produkte erfassen und <em>verkaufen</em></h2>
+  <p class="lead">«Produkte» › <span class="knopf voll">+ Neues Produkt</span>. Pflicht ist nur der Name. Gekauft wird per WhatsApp, die Website zeigt dafür den Knopf von selbst.</p>
+  <div class="zwei-b">
+    <div>
+      <div class="bild"><img src="bilder/15-produkt-grund.jpg" alt="Grundangaben eines Produkts"></div>
+      <div class="bild"><img src="bilder/14-produkte.jpg" alt="Liste der Produkte"></div>
+    </div>
+    <div>
+      <div class="schritt"><span class="nr">1</span><div><p><b>Grundangaben</b>: Name, Kategorie (Kartonage, Buchbinden, Genähtes), Preis, Verfügbarkeit. <b>Unikat</b> zeigt im Shop das Etikett «Unikat».</p></div></div>
+      <div class="schritt"><span class="nr">2</span><div><p><b>Darstellung im Shop</b>: Format (am einfachsten «Automatisch», dann aus den Massen) und Wirkung (Blatt, Objekt, Bild). Die Vorschau rechts zeigt es sofort.</p></div></div>
+      <div class="schritt"><span class="nr">3</span><div><p><b>Bilder</b>: Titelbild für Shop-Karte und Produktseite, dazu weitere Bilder.</p></div></div>
+      <div class="schritt"><span class="nr">4</span><div><p><b>Inhalt</b>: Die Kategorie wählt eine Vorlage mit passenden Blöcken: Beschreibung, Masse (Breite, Höhe, Tiefe in cm), Material und Technik, Pflege oder Künstlerin, Abholung und Versand. Leere Blöcke erscheinen nicht. Einen Block, den das Stück nicht braucht, mit dem Papierkorb entfernen. Neue mit «Block hinzufügen».</p></div></div>
+      <div class="schritt"><span class="nr">5</span><div><p><span class="knopf voll">Speichern</span> oder «Als Entwurf speichern», wie bei den Kursen.</p></div></div>
+      <div class="kasten tq">
+        <h3>Verkauft oder reserviert</h3>
+        <p>In der Liste auf das Etikett <span class="knopf">● Verfügbar</span> klicken. Jeder Klick schaltet weiter: Verfügbar → Reserviert → Verkauft. Verkaufte Stücke bleiben mit «Verkauft» im Shop stehen. Ganz weg: im Produkt löschen.</p>
+      </div>
+    </div>
+  </div>
+  <div class="fuss"><span>Atelier Türkis · Anleitung Verwaltung</span><span>8</span></div>
+</section>
+
+<!-- 9 · Startbild und Kontakt -->
+<section class="seite">
+  <div class="kicker">7 · Startbild und Kontakt</div>
+  <h2>Einmal einstellen, <em>läuft</em></h2>
+  <h3>Startbild</h3>
+  <div class="bild schatten"><img src="bilder/18-startbild.jpg" alt="Bereich Startbild"></div>
+  <ul>
+    <li>Für jede Jahreszeit ein Bild. Es wechselt von selbst am 1. März, Juni, September und Dezember.</li>
+    <li><b>Ersetzen</b>: neues Bild hochladen. Danach <b>ins Bild klicken</b>, um den wichtigsten Punkt festzulegen. Er bleibt auf Handy und Computer sichtbar.</li>
+    <li>«Atelier» passt das ganze Jahr. Schalter «Automatisch wechseln» aus, dann bleibt das gewählte Bild fest.</li>
+  </ul>
+  <h3>Kontakt</h3>
+  <div class="bild schatten"><img src="bilder/19-kontakt.jpg" alt="Bereich Kontakt"></div>
+  <ul>
+    <li>Nummer und E-Mail von Elena und Marianne erscheinen überall, wo Kontakt steht: Fusszeile, Startseite, Atelier, Impressum.</li>
+    <li><b>Elenas Nummer gilt für alle WhatsApp-Knöpfe.</b> Darum ist sie Pflicht.</li>
+    <li>Adresse als «Strasse, Ort», mit Komma. Speichert von selbst, sobald du das Feld verlässt.</li>
+  </ul>
+  <div class="fuss"><span>Atelier Türkis · Anleitung Verwaltung</span><span>9</span></div>
+</section>
+
+<!-- 10 · Häufige Fragen -->
+<section class="seite faq">
+  <div class="kicker">8 · Häufige Fragen</div>
+  <h2>Kurz <em>nachgeschlagen</em></h2>
+  <div class="zwei" style="margin-top:3mm">
+    <div>
+      <h3>Wo trage ich die Kreativwerkstatt ein?</h3>
+      <p>Die Mittwoche im Bereich <b>Kreativwerkstatt</b>. Einen Schnupperkurs unter «Kurse und Termine» als <b>Event</b>. Nie einen zweiten Kurs «Kreativwerkstatt» anlegen.</p>
+      <h3>Meine Änderung ist nicht auf der Website.</h3>
+      <p>Wurde gespeichert? Unten steht «Alles gespeichert». Steht beim Kurs «Entwurf», ist er unsichtbar. Sonst die Website neu laden.</p>
+      <h3>Muss ich alles ausfüllen?</h3>
+      <p>Nein. Pflicht sind Titel und (ausser bei Gruppen und Kreativwerkstatt) das Datum. Was fehlt, zeigt die Übersicht unter «Noch ergänzen».</p>
+      <h3>Ein Kurs ist vorbei, wir machen ihn wieder.</h3>
+      <p>Unter «Vergangen» suchen, duplizieren, neues Datum, veröffentlichen.</p>
+      <h3>Ein Kurs ist voll.</h3>
+      <p>Plätze bis zum Maximum hochzählen. Die Website schreibt «Ausgebucht», Interessierte können sich auf die Warteliste setzen.</p>
+    </div>
+    <div>
+      <h3>Wann brauche ich eine Technik?</h3>
+      <p>Nur bei den fünf Techniken der Website: Buchbinden, Papierschöpfen, Cyanotypie, Kartonage, Stempeln. Dann steht der Kurs auch auf der Technik-Seite.</p>
+      <h3>Welche Bilder gehen?</h3>
+      <p>JPG oder PNG, auch direkt vom Handy. Das Titelbild ist das wichtigste: hell, ein Werk oder Hände bei der Arbeit.</p>
+      <h3>Etwas aus Versehen gelöscht.</h3>
+      <p>Unten erscheint einige Sekunden «Rückgängig». Verpasst? Sofort Pablo melden.</p>
+      <h3>Können wir beide gleichzeitig arbeiten?</h3>
+      <p>Ja. Nur nicht gleichzeitig am selben Kurs oder Produkt.</p>
+      <h3>Ich komme nicht weiter.</h3>
+      <p>Bildschirmfoto machen und Pablo schicken.</p>
+    </div>
+  </div>
+  <div class="kasten dunkel" style="margin-top:4mm">
+    <p style="margin:0"><b>Merksatz:</b> Mittwoch der Kreativwerkstatt → Bereich Kreativwerkstatt. Gratis → Event. Ohne Datum → Für Gruppen. Alles andere → Kurs.</p>
+  </div>
+  <div class="fuss"><span>Atelier Türkis · Anleitung Verwaltung</span><span>10</span></div>
+</section>
+
+</body>
+</html>
