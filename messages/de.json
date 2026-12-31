@@ -100,7 +100,7 @@
       },
       "elena": {
         "rolle": "Inhaberin",
-        "bio": "Ich führe das Atelier zusammen mit Marianne. Mich begeistert, wie viel in ganz einfachen Dingen steckt: ein Stück Karton, ein Bogen Papier, ein kleiner Block Stempelgummi. Man muss nur anfangen."
+        "bio": "Ich bin Kindergärtnerin und begleite seit vielen Jahren Kinder, deren Familiensprache nicht Deutsch ist, beim Erlernen der deutschen Sprache. Kreativität bedeutet für mich Freiheit, Lebendigkeit und Eigenverantwortung. Im Atelier möchte ich Menschen jeden Alters einen Raum bieten, in dem sie experimentieren und ihre eigene Kreativität entdecken können."
       }
     }
   },
@@ -1027,7 +1027,17 @@
     "unserAtelier": "Unser Atelier",
     "geschichte": "Geschichte",
     "beiUnsKommenKinder": "Bei uns kommen Kinder, Familien und Erwachsene zusammen, um etwas mit den Händen zu machen. Es sind keine Vorkenntnisse nötig.",
-    "wannUndWieDas": "[Wann und wie das Atelier entstanden ist. Zwei bis drei Sätze in euren eigenen Worten.]",
+    "geschichteKurz": "Im Mai 2023 haben fünf Frauen in Degersheim einen grosszügigen Raum bezogen und ihn Atelier Türkis genannt: Türkis verbindet die Klarheit von Blau mit der Ruhe von Grün. Heute führen wir das Atelier zu zweit.",
+    "geschichteTitel": "Eine Geschichte, die sich <em>weiterentwickelt</em>",
+    "geschichteText": [
+      "Im Mai 2023 durften fünf Frauen einen wunderschönen, grosszügigen Raum in Degersheim beziehen. Nach einem gemeinsamen Findungsprozess entstand der Name Atelier Türkis. Die Farbe Türkis verbindet die Frische und Klarheit von Blau mit der Ruhe und Ausgeglichenheit von Grün: eine wunderbare Grundlage für kreatives Schaffen.",
+      "Seit der Eröffnung hat sich personell einiges verändert, heute führen wir das Atelier zu zweit weiter. Wir haben vieles ausprobiert, Ideen entwickelt, Neues gewagt und unseren Raum immer wieder mit Leben gefüllt. Zahlreiche Kurse für Erwachsene und Kinder haben stattgefunden, kreative Begegnungen wurden möglich und vielfältige Werke sind entstanden.",
+      "Was uns dabei besonders am Herzen liegt: Wir sind überzeugt, dass jeder Mensch kreativ sein kann und einen eigenen Ausdruck findet. Es geht nicht darum, etwas perfekt oder nach bestimmten Vorstellungen zu gestalten. Vielmehr möchten wir dazu ermutigen, der eigenen Intuition Raum zu geben, Neues auszuprobieren und ohne Bewertung kreativ zu sein.",
+      "Das Atelier Türkis soll ein Ort der Begegnung und der gegenseitigen Inspiration sein. Ein Raum, in dem Ideen geteilt werden, Menschen miteinander gestalten, voneinander lernen und verschiedene Techniken entdecken können. Ein Ort, an dem sowohl die Freude am freien Gestalten als auch das Erlernen handwerklicher Fähigkeiten ihren Platz haben.",
+      "Sehr gerne präsentieren und verkaufen wir auch unsere eigenen Kreationen und Co-Kreationen. Mit unseren handgemachten Werken möchten wir anderen Menschen eine Freude bereiten und kleine, besondere Geschenke in die Welt tragen.",
+      "Das Atelier Türkis ist ein Raum, der sich ständig wandelt. Ideen kommen und gehen, Neues entsteht, anderes darf wieder losgelassen werden. Genau diese Offenheit macht für uns den besonderen Reiz aus."
+    ],
+    "geschichteZitat": "Atelier Türkis ist für uns mehr als ein Kreativraum. Es ist ein lebendiger Ort, an dem Menschen zusammenkommen, ihre Kreativität entdecken, sich inspirieren lassen und eigene Spuren hinterlassen dürfen.",
     "menschen": "Menschen",
     "dieInhaberinnen": "Die Inhaberinnen",
     "wirLeitenDieKurse": "Wir leiten die Kurse selbst und sind fast immer im Atelier.",
@@ -1071,37 +1081,41 @@
             "text": "Tageskurse mit gemeinsamem Mittagessen"
           }
         },
-        "geschichte": {
-          "1": "Nach 40 Jahren unterrichten auf verschiedenen Stufen der Volksschule widme ich mich nun meiner Leidenschaft fürs kreative Arbeiten. Ich liebe es, mich mit Materialien zu umgeben und neue Techniken auszuprobieren. Kinder und Erwachsene für eine gestalterische Arbeit anzuregen, bereitet mir grosse Freude.",
-          "2": "Im Moment fasziniert mich das Buchbinden sehr. Die Arbeit mit Bildern, schönem Papier und Buchbindeleinen ist sehr inspirierend. Am Schluss ein persönliches Notizbuch, Tagebuch oder Fotoalbum in den Händen zu haben, freut mich sehr.",
-          "3": "Nebst Buchbinden biete ich auch Kartonage, Cyanotypie, Papier schöpfen und Pappmachéfiguren an."
-        },
+        "geschichte": [
+          "Nach 40 Jahren unterrichten auf verschiedenen Stufen der Volksschule widme ich mich nun meiner Leidenschaft fürs kreative Arbeiten. Ich liebe es, mich mit Materialien zu umgeben und neue Techniken auszuprobieren. Kinder und Erwachsene für eine gestalterische Arbeit anzuregen, bereitet mir grosse Freude.",
+          "Im Moment fasziniert mich das Buchbinden sehr. Die Arbeit mit Bildern, schönem Papier und Buchbindeleinen ist sehr inspirierend. Am Schluss ein persönliches Notizbuch, Tagebuch oder Fotoalbum in den Händen zu haben, freut mich sehr.",
+          "Nebst Buchbinden biete ich auch Kartonage, Cyanotypie, Papier schöpfen und Pappmachéfiguren an."
+        ],
         "zitat": "Für mich persönlich sind Tageskurse am schönsten. Da bleibt genügend Zeit zum gegenseitigen Austausch beim gemeinsamen Mittagessen."
       },
       "elena": {
         "name": "Elena <em>Borlini</em>",
         "mehr": "Mehr über Elena Borlini",
-        "lead": "«Aus einem einfachen Material etwas ganz Eigenes machen, das ist für mich das Schönste.»",
+        "lead": "«Kreativität bedeutet für mich Freiheit, Lebendigkeit und Eigenverantwortung.»",
         "fakten": {
           "1": {
-            "titel": "Im Atelier",
-            "text": "Mitinhaberin, zusammen mit Marianne"
+            "titel": "Beruf",
+            "text": "Kindergärtnerin, Deutsch als Zweitsprache"
           },
           "2": {
-            "titel": "Gerade fasziniert von",
-            "text": "Stempel schnitzen"
+            "titel": "Kreativität ist",
+            "text": "Eine Lebenshaltung"
           },
           "3": {
-            "titel": "Am liebsten",
-            "text": "Kurse, aus denen alle etwas mitnehmen"
+            "titel": "Besonders am Herzen",
+            "text": "Die Kinder"
           }
         },
-        "geschichte": {
-          "1": "Ich führe das Atelier zusammen mit Marianne. Mich begeistert, wie viel in ganz einfachen Dingen steckt: ein Stück Karton, ein Bogen Papier, ein kleiner Block Stempelgummi. Man muss nur anfangen.",
-          "2": "Am liebsten schnitze ich Stempel. Ein Motiv, nicht grösser als fünf auf fünf Zentimeter, und plötzlich lassen sich Karten, Anhänger und Geschenkpapier gestalten, die es so nirgends zu kaufen gibt. Genauso gern stehe ich mit nassen Händen an der Wanne und schöpfe Papier.",
-          "3": "Im Atelier schaue ich, dass sich alle wohlfühlen. Der Tee steht bereit, das Material liegt griffbereit, und niemand muss Angst haben, etwas falsch zu machen."
-        },
-        "zitat": "Ich mag den Moment, wenn jemand sein fertiges Stück anschaut und ganz leise sagt: Das habe ich gemacht."
+        "geschichte": [
+          "Mein Beruf ist Kindergärtnerin. Seit vielen Jahren begleite ich Kinder, deren Familiensprache nicht Deutsch ist, beim Erlernen der deutschen Sprache. Dabei kann ich meine Kreativität vielseitig einsetzen und erlebe immer wieder, wie wertvoll sie ist.",
+          "Wenn mich jemand fragen würde, wofür ich besonders dankbar bin, wäre meine Antwort: für meine Kreativität. Sie hat mir im Leben schon oft geholfen, schwierige Situationen zu meistern, die Perspektive zu wechseln und neue Wege und Lösungen zu finden.",
+          "Kreativität bedeutet für mich Freiheit, Lebendigkeit und Eigenverantwortung. Sie ist viel mehr als Malen, Zeichnen oder Gestalten. Sie umfasst den ganzen Menschen: Körper, Geist und Seele. Kreativ sein heisst für mich, Neues zu wagen, über den eigenen Horizont hinauszublicken und dem Leben auf eigene Weise Ausdruck zu verleihen.",
+          "Schon lange hatte ich den Wunsch, in einem Atelier zu arbeiten: einen Raum zu haben, in dem experimentiert, ausprobiert und entdeckt werden darf. Ohne den Anspruch, dass alles perfekt sein oder anderen gefallen muss. Es geht darum, sich selbst auszudrücken, Neues zu entdecken und Freude am Gestalten zu erleben.",
+          "Im Mai 2023 wurde dieser Wunsch Wirklichkeit. Gemeinsam mit vier Frauen durfte ich einen wunderschönen, grosszügigen Raum beziehen. So entstand das Atelier Türkis, das wir heute zu zweit führen.",
+          "Es ist mir ein Herzensanliegen, Menschen jeden Alters einen Raum zu bieten, in dem sie experimentieren, sich entfalten und ihre eigene Kreativität entdecken können. Besonders am Herzen liegen mir die Kinder, denn ich weiss, wie wertvoll kreatives Schaffen für ihre Entwicklung und ihr Leben ist.",
+          "Gleichzeitig möchte ich selbst immer wieder Neues ausprobieren, gestalten und gemeinsam mit anderen Menschen in Co-Kreationen Ideen entstehen lassen."
+        ],
+        "zitat": "Das Atelier Türkis soll ein Ort sein, an dem Kreativität frei sein darf und Neues entstehen kann."
       }
     },
     "koennen": {

@@ -2,12 +2,12 @@
 
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useState } from "react";
+import { Blatt, BlattText } from "@/components/atelier/Blatt";
 import { Bild } from "@/components/ui/Bild";
 import { Ico } from "@/components/ui/Ico";
 import { PersonKontaktLinks } from "@/components/ui/KontaktLeute";
 import { rich } from "@/components/ui/rich";
-import { Link } from "@/i18n/navigation";
 import type { PersonKey } from "@/lib/data/types";
 import { PERSONEN } from "@/lib/techniken";
 
@@ -112,52 +112,12 @@ function Koennen({ p }: { p: Person }) {
 
 function Geschichte({ p, wa, onZu }: { p: Person; wa: string; onZu: () => void }) {
   const t = useTranslations("atelier");
-  const ref = useRef<HTMLDialogElement>(null);
-  // Natives <dialog>: Fokus bleibt drin, Escape schliesst, danach springt der Fokus zurück.
-  useEffect(() => {
-    ref.current?.showModal();
-    document.documentElement.classList.add("overflow-hidden");
-    return () => document.documentElement.classList.remove("overflow-hidden");
-  }, []);
   return (
-    <dialog className="od m-0 size-full max-h-none max-w-none border-0 bg-transparent backdrop:bg-transparent" ref={ref} onClose={onZu} aria-label={p.name}>
-      <button className="od-bg" type="button" onClick={onZu} aria-label={t("schliessen")} tabIndex={-1} />
-      <div className="od-p">
-        <button className="od-x" type="button" onClick={onZu} aria-label={t("schliessen")}>
-          <Ico n="schliessen" s={16} />
-        </button>
-        <div className="od-ph">
-          <Bild bild={{ src: p.photo }} alt={p.name} sofort sizes="(max-width: 900px) 100vw, 480px" />
-        </div>
-        <div className="od-r">
-          <div className="od-b">
-            <Rolle p={p} />
-            <h3 className="serif dc-name">{t.rich(`person.${p.key}.name`, rich)}</h3>
-            <div className="od-txt">
-              {["1", "2", "3"].map((n) => (
-                <p key={n}>{t(`person.${p.key}.geschichte.${n}`)}</p>
-              ))}
-            </div>
-            <blockquote className="o-q">
-              <span className="o-qm serif" aria-hidden="true">
-                «
-              </span>
-              <p className="serif">{t(`person.${p.key}.zitat`)}</p>
-            </blockquote>
-            <Koennen p={p} />
-          </div>
-          <div className="od-f">
-            <Link className="btn btn-tq" href="/kurse">
-              <span>{t("kurseAnsehen")}</span>
-              <Ico n="pfeil" s={14} />
-            </Link>
-            <a className="btn btn-ghost" href={wa} target="_blank" rel="noopener">
-              <Ico n="whatsapp" s={15} />
-              <span>{t("nachrichtSchreiben")}</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </dialog>
+    <Blatt titel={p.name} wa={wa} onZu={onZu} bild={<Bild bild={{ src: p.photo }} alt={p.name} sofort sizes="(max-width: 900px) 100vw, 480px" />}>
+      <Rolle p={p} />
+      <h3 className="serif dc-name">{t.rich(`person.${p.key}.name`, rich)}</h3>
+      <BlattText absaetze={t.raw(`person.${p.key}.geschichte`) as string[]} zitat={t(`person.${p.key}.zitat`)} />
+      <Koennen p={p} />
+    </Blatt>
   );
 }
