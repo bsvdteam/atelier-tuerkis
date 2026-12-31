@@ -5,6 +5,22 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-31] KREATIVWERKSTATT · Schnupper-Karte, Zeitleiste und Kalenderblätter
+--------------------------------------------------------------------------------
+- /kreativwerkstatt: Der Gratis-Schnupperkurs im Kopf ist jetzt eine Karte mit Kalenderblatt (Tag, Monat),
+  «Gratis-Schnupperkurs», «Einfach vorbeikommen und ausprobieren», Datum und Zeit. Vorher Pille mit Umbruch.
+- /kurse, Zeile Kreativwerkstatt: Zeile, Zeitleiste und Termine bilden eine Karte. Unter dem Titel steht
+  «Jeden zweiten Mittwoch» statt der Technik. Darunter die Zeitleiste «Nächste Termine» (Abstände nach echten
+  Wochen, eine Pause wird sichtbar länger, Gratis-Termin markiert, gewählte Termine leuchten mit). Aufgeklappt:
+  Termine als Kalenderblätter mit Häkchen, Thema, Plätzen; unten Kinderzahl, «n Nachmittage gewählt», WhatsApp.
+  Handy: vier Termine in der Leiste plus «+n», Blätter zweispaltig.
+- Keine Datenbank-Änderung. Geprüft: tsc, eslint, build, lokal Desktop, Handy, Türkis-Look (dev und start:lokal).
+
+OPEN (next): Posts auf einem echten Handy testen (Teilen an WhatsApp/Instagram). Restliche Angaben laut
+OFFEN.md. Adresse klären: Wolfensbergweg 9 oder Wolfensbergstrasse 9. Impressum «Gestaltung und Umsetzung».
+Kindergeburtstage zeigen in der Kursliste noch «Preis auf Anfrage».
+
+--------------------------------------------------------------------------------
 [2026-12-31] VERWALTUNG · Posts für WhatsApp-Status und Instagram (Branch anpassungen-elena)
 --------------------------------------------------------------------------------
 - Neuer Bereich /verwaltung/posts (Seitenleiste «Teilen» → «Posts»): Story 1080×1920 und Beitrag 1080×1350,

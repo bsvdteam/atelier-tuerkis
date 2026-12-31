@@ -9,6 +9,7 @@
     "nachAbsprache": "Nach Absprache",
     "mitPausen": "mit Pausen",
     "termin": "Termin",
+    "rhythmus": "Jeden zweiten Mittwoch",
     "vonBis": "{von} bis {bis}",
     "beginn": "Beginn {zeit}",
     "stunden": "{n, plural, =1 {1 Stunde} other {{text} Stunden}}",
@@ -744,8 +745,9 @@
   "kreativwerkstatt": {
     "fuerKinder": "Für Kinder",
     "jedenMittwoch": "Jeden zweiten Mittwoch",
-    "gratis": "Gratis",
-    "schnupperAm": "Schnupperkurs am {datum}: einfach vorbeikommen und ausprobieren",
+    "schnupperLabel": "Gratis-Schnupperkurs",
+    "schnupperTitel": "Einfach vorbeikommen und <em>ausprobieren</em>",
+    "schnupperWann": "{tag}, {datum} · {von} bis {bis}",
     "kreativWerkstatt": "Kreativ<em>werkstatt</em>",
     "jedenMittwochnachmittagMalenBasteln": "Ein Ort zum Eintauchen, Entdecken und Experimentieren. In einem hellen Atelier mit Blick ins Grüne lassen die Kinder ihrer Fantasie freien Lauf.",
     "materialUndZvieriInklusive": "Material und Zvieri inklusive",
@@ -2546,10 +2548,15 @@
     "anzahlKinder": "Kinder",
     "einKindWeniger": "Ein Kind weniger",
     "einKindMehr": "Ein Kind mehr",
-    "termineAufklappen": "{n, plural, =1 {Termin} other {# Termine}} ansehen und anmelden",
+    "termineAufklappen": "Termine wählen",
     "gratisSchnupper": "Gratis-Schnupperkurs",
-    "termineZuklappen": "Termine schliessen",
+    "termineZuklappen": "Schliessen",
     "waehleTermine": "Nachmittage wählen",
-    "mehrKinder": "Geschwister? Einfach die Anzahl erhöhen."
+    "mehrKinder": "Geschwister? Einfach die Anzahl erhöhen.",
+    "naechsteTermine": "Nächste Termine",
+    "gratis": "Gratis",
+    "schnupperkurs": "Schnupperkurs",
+    "gewaehlt": "{n, plural, =0 {Noch kein Nachmittag gewählt} =1 {1 Nachmittag gewählt} other {# Nachmittage gewählt}}",
+    "mehrTermine": "+{n}"
   }
 }

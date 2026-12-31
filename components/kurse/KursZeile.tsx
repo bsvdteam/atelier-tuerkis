@@ -43,8 +43,17 @@ export function KursZeile({ c }: { c: KursKarte }) {
           )}
         </span>
         <span className="r-meta">
-          <i className="dot" style={{ background: c.color }} />
-          {c.techName}
+          {c.rhythmus ? (
+            <span className="r-rh">
+              <Ico n="wiederholen" s={12} />
+              {c.rhythmus}
+            </span>
+          ) : (
+            <>
+              <i className="dot" style={{ background: c.color }} />
+              {c.techName}
+            </>
+          )}
           <i className="sep" />
           {c.time}
         </span>

@@ -29,9 +29,15 @@ export const hatDetailseite = (c: Pick<Course, "kind">) => c.kind !== "werkstatt
 /** Ein Mittwoch der Kreativwerkstatt, aufbereitet für die Auswahl. */
 export type WerkstattTermin = {
   id: string;
+  /** "2027-01-13" */
+  datum: string;
   day: string;
+  /** "13. Jan", für die Zeitleiste */
+  kurz: string;
   wd: string;
   mon: string;
+  /** "Januar" */
+  monLang: string;
   /** "2027-01", für den Monatsfilter der Kursliste */
   monat: string;
   monatName: string;
@@ -46,9 +52,12 @@ export function werkstattTermin(w: Workshop): WerkstattTermin {
   const d = datumsteile(w.date)!;
   return {
     id: w.id,
+    datum: w.date,
     day: d.tag2,
+    kurz: `${d.tag}. ${d.monatMittel}`,
     wd: d.wtKurz,
     mon: d.monatKurz,
+    monLang: d.monatLang,
     monat: w.date.slice(0, 7),
     monatName: monatJahr(d),
     title: w.theme,
@@ -61,6 +70,9 @@ export function werkstattTermin(w: Workshop): WerkstattTermin {
 /** Gewählte Mittwoche als Zeilen für die WhatsApp-Nachricht: "• Mi 13. Jan: Thema (Gratis-Schnupperkurs)" */
 export const terminZeilen = (liste: WerkstattTermin[], gratis: string) =>
   liste.map((d) => `• ${d.wd} ${d.day}. ${d.mon}${d.title ? `: ${d.title}` : ""}${d.gratis ? ` (${gratis})` : ""}`).join("\n");
+
+/** Abstand zweier Mittwoche in Wochen, für die Zeitleiste (2 = der normale Rhythmus). */
+export const wochenZwischen = (von: string, bis: string) => Math.max(1, Math.round((Date.parse(bis) - Date.parse(von)) / 6048e5));
 
 /** Höchstens so viele Kinder, wie an jedem gewählten Mittwoch Platz haben. */
 export const kinderMax = (liste: WerkstattTermin[]) => Math.max(1, Math.min(6, ...liste.map((d) => d.frei)));
@@ -107,6 +119,8 @@ export type KursKarte = {
   leitung: string;
   /** Nur Kreativwerkstatt in der Kursliste: alle bestätigten Mittwoche */
   termine?: WerkstattTermin[];
+  /** Nur Kreativwerkstatt in der Kursliste: "Jeden zweiten Mittwoch" statt der Technik */
+  rhythmus?: string;
 };
 
 export function kursKarte(c: Course, t: T): KursKarte {

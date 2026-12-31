@@ -76,6 +76,31 @@
 }
 :where(.s-kreativwerkstatt) .kd-row.is-gratis{border-color:var(--tq);background:var(--tq-mist)}
 :where(.s-kreativwerkstatt) .kd-row.is-gratis .gratis-chip{margin-bottom:4px}
-:where(.s-kreativwerkstatt) .kw-gratis{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--tq);background:var(--tq-mist);color:var(--ink);font-size:14px;text-decoration:none;transition:background-color .3s}
-:where(.s-kreativwerkstatt) .kw-gratis:hover{background:#fff}
-:where(.s-kreativwerkstatt) .kw-gratis .gratis-chip{align-self:center}
+/* Gratis-Schnupperkurs im Kopf: Karte mit Kalenderblatt, führt zur Terminwahl */
+:where(.s-kreativwerkstatt) .kw-schnupper{display:grid;grid-template-columns:68px minmax(0,1fr) 40px;align-items:center;gap:20px;width:100%;max-width:500px;margin-top:4px;padding:12px 16px 12px 12px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.72);color:var(--ink);text-decoration:none;box-shadow:0 26px 44px -36px rgba(14,53,55,.55);transition:border-color .4s,box-shadow .6s var(--ease),transform .6s var(--ease)}
+:where(.s-kreativwerkstatt) .kw-schnupper:hover{border-color:color-mix(in srgb,var(--tq) 45%,transparent);box-shadow:0 30px 50px -34px rgba(14,53,55,.6);transform:translateY(-2px)}
+:where(.s-kreativwerkstatt) .kws-d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:78px;border-radius:14px;background:var(--tq);color:#fff;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;transition:transform .7s var(--ease)}
+:where(.s-kreativwerkstatt) .kws-d b{font-size:32px;line-height:1;font-weight:300;letter-spacing:-.02em;text-transform:none}
+:where(.s-kreativwerkstatt) .kws-d span:last-child{opacity:.75}
+:where(.s-kreativwerkstatt) .kw-schnupper:hover .kws-d{transform:rotate(-4deg)}
+:where(.s-kreativwerkstatt) .kws-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+:where(.s-kreativwerkstatt) .kws-l{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--tq)}
+:where(.s-kreativwerkstatt) .kws-l::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--tq-2);animation:kws-puls 2.4s ease-in-out infinite}
+:where(.s-kreativwerkstatt) .kws-h{font-size:21px;line-height:1.2;font-weight:300;letter-spacing:-.01em}
+:where(.s-kreativwerkstatt) .kws-h em{font-style:italic;color:var(--tq)}
+:where(.s-kreativwerkstatt) .kws-m{font-size:12.5px;color:var(--mute)}
+:where(.s-kreativwerkstatt) .kws-go{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);color:var(--ink);transition:background-color .4s,border-color .4s,color .4s,transform .6s var(--ease)}
+:where(.s-kreativwerkstatt) .kw-schnupper:hover .kws-go{background:var(--tq);border-color:var(--tq);color:#fff;transform:translateX(3px)}
+@keyframes kws-puls{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--tq-2) 45%,transparent)}50%{box-shadow:0 0 0 5px transparent}}
+@media (prefers-reduced-motion:reduce){
+:where(.s-kreativwerkstatt) .kws-l::before{animation:none}
+:where(.s-kreativwerkstatt) .kw-schnupper,:where(.s-kreativwerkstatt) .kws-d,:where(.s-kreativwerkstatt) .kws-go{transition:none;transform:none !important}
+}
+@media (max-width:720px){
+:where(.s-kreativwerkstatt) .kw-schnupper{grid-template-columns:58px minmax(0,1fr) 34px;gap:14px;padding:10px 12px 10px 10px;border-radius:18px}
+:where(.s-kreativwerkstatt) .kws-d{height:68px;border-radius:12px}
+:where(.s-kreativwerkstatt) .kws-d b{font-size:28px}
+:where(.s-kreativwerkstatt) .kws-h{font-size:18px}
+:where(.s-kreativwerkstatt) .kws-m{font-size:12px}
+:where(.s-kreativwerkstatt) .kws-go{width:34px;height:34px}
+}
