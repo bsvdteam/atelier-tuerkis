@@ -38,6 +38,8 @@ export type WerkstattTermin = {
   title: string;
   seats: boolean[];
   frei: number;
+  /** Gratis-Schnupperkurs, wird hervorgehoben */
+  gratis: boolean;
 };
 
 export function werkstattTermin(w: Workshop): WerkstattTermin {
@@ -52,11 +54,13 @@ export function werkstattTermin(w: Workshop): WerkstattTermin {
     title: w.theme,
     seats: Array.from({ length: w.total }, (_, i) => i < w.booked),
     frei: Math.max(0, w.total - w.booked),
+    gratis: w.schnupper,
   };
 }
 
-/** Gewählte Mittwoche als Zeilen für die WhatsApp-Nachricht: "• Mi 13. Jan: Thema" */
-export const terminZeilen = (liste: WerkstattTermin[]) => liste.map((d) => `• ${d.wd} ${d.day}. ${d.mon}${d.title ? `: ${d.title}` : ""}`).join("\n");
+/** Gewählte Mittwoche als Zeilen für die WhatsApp-Nachricht: "• Mi 13. Jan: Thema (Gratis-Schnupperkurs)" */
+export const terminZeilen = (liste: WerkstattTermin[], gratis: string) =>
+  liste.map((d) => `• ${d.wd} ${d.day}. ${d.mon}${d.title ? `: ${d.title}` : ""}${d.gratis ? ` (${gratis})` : ""}`).join("\n");
 
 /** Höchstens so viele Kinder, wie an jedem gewählten Mittwoch Platz haben. */
 export const kinderMax = (liste: WerkstattTermin[]) => Math.max(1, Math.min(6, ...liste.map((d) => d.frei)));

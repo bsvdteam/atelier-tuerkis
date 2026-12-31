@@ -259,7 +259,7 @@ for (const c of alteKurse) {
   if (istWerkstatt(c)) {
     // Kreativwerkstatt-Termine werden Mittwoche der Kreativwerkstatt-Seite
     const date = [...(c.dates ?? [])].sort()[0];
-    if (c.is_published && date) workshops.push({ id: c.id, date, theme: "", booked: 0, total: 8, on: true });
+    if (c.is_published && date) workshops.push({ id: c.id, date, theme: "", booked: 0, total: 8, on: true, schnupper: false });
     continue;
   }
   courses.push(await kurs(c, belegt));

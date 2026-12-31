@@ -21,11 +21,12 @@ import { kontakt, kursKarten, startbild, startKurse, startWerke, werkstattTermin
 import { SITE_URL } from "@/lib/site";
 import { TECHNIKEN } from "@/lib/techniken";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { datumKurz, datumsteile } from "@/lib/zeit";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function StartPage() {
-  const [t, tt, th, saison, kurse, werke, alle, k, { einstellungen: kw }] = await Promise.all([
+  const [t, tt, th, saison, kurse, werke, alle, k, { termine: kwTermine, einstellungen: kw }] = await Promise.all([
     getTranslations("start"),
     getTranslations("techniken.kurz"),
     getTranslations("huelle"),
@@ -37,6 +38,7 @@ export default async function StartPage() {
     werkstattTermine(),
   ]);
   const naechster = alle.find((c) => c.dated);
+  const schnupper = kwTermine.find((w) => w.schnupper);
   const waHallo = buildWhatsAppUrl(k.wa, th("waHallo"));
   const techniken = TECHNIKEN.map((x, i) => ({
     id: x.id,
@@ -239,6 +241,7 @@ export default async function StartPage() {
                   <span className="label">{t("fuerKinderJedenMittwoch")}</span>
                   <span className="serif kwb-h">{t.rich("kreativWerkstatt", rich)}</span>
                   <span className="kwb-p">{t("jedenMittwochnachmittagEinNeues")}</span>
+                  {schnupper && <em className="gratis-chip">{t("kwSchnupper", { datum: datumKurz(datumsteile(schnupper.date)!) })}</em>}
                   <span className="kwb-chips">
                     <span>
                       <Ico n="uhr" s={13} />

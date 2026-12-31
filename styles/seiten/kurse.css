@@ -77,3 +77,5 @@
 :where(.s-kurse) .row .date{display:none}
 :where(.s-kurse) .r-th{width:52px;height:52px}
 }
+:where(.s-kurse) .kw-tag.is-gratis{border-color:var(--tq);background:var(--tq-mist)}
+:where(.s-kurse) .kw-tag.is-gratis .gratis-chip{margin-bottom:5px}

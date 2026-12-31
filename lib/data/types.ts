@@ -62,7 +62,8 @@ export type Product = {
   blocks: ProduktBlock[];
 };
 
-export type Workshop = { id: string; date: string; theme: string; booked: number; total: number; on: boolean };
+/** Ein Mittwoch der Kreativwerkstatt. schnupper: Gratis-Schnupperkurs, auf der Website hervorgehoben. */
+export type Workshop = { id: string; date: string; theme: string; booked: number; total: number; on: boolean; schnupper: boolean };
 export type WorkshopSettings = { t0: string; t1: string; age: string; max: string; price: string; price5: string; sib: string };
 
 export type Season = { id: string; name: string; months: string; m: number[]; src: string; pos: string; alt: string; real: boolean };

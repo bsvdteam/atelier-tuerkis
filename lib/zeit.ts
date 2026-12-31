@@ -121,3 +121,10 @@ export function naechsteTage(n: number) {
   });
 }
 export type Tag = ReturnType<typeof naechsteTage>[number];
+
+/** Datum n Tage später (ISO). */
+export function plusTage(iso: string, n: number): string {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}

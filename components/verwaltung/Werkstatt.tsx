@@ -2,7 +2,8 @@
 
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import Link from "next/link";
+import { useRef, useState } from "react";
 import { Ico } from "@/components/ui/Ico";
 import type { Workshop, WorkshopSettings } from "@/lib/data/types";
 import { neueId } from "@/lib/verwaltung/vorlagen";
@@ -26,7 +27,7 @@ export function Werkstatt() {
 
   const hinzu = async () => {
     const letzter = kommende.at(-1)?.date;
-    const termin: Workshop = { id: neueId("w"), date: letzter ? inZweiWochen(letzter) : naechsterMittwoch(heute), theme: "", booked: 0, total: parseInt(store.workshopSettings.max, 10) || 8, on: true };
+    const termin: Workshop = { id: neueId("w"), date: letzter ? inZweiWochen(letzter) : naechsterMittwoch(heute), theme: "", booked: 0, total: parseInt(store.workshopSettings.max, 10) || 8, on: true, schnupper: false };
     if (!(await tun({ art: "mittwoch.speichern", termin }))) return;
     melden(t("hinzu"));
     document.getElementById(`thema-${termin.id}`)?.focus();
@@ -79,21 +80,53 @@ export function Werkstatt() {
 function Zeile({ w, vorbei }: { w: Workshop; vorbei?: boolean }) {
   const t = useTranslations("verwaltung.werkstatt");
   const p = useTranslations("verwaltung.plaetze");
-  const { tun, melden } = useVerwaltung();
+  const { store, heute, tun, melden } = useVerwaltung();
   const loeschen = useLoeschen();
+  const feld = useRef<HTMLInputElement>(null);
   const [thema, setThema, jetztSichern] = useSelbstSichern(w.theme, (theme) => tun({ art: "mittwoch.speichern", termin: { ...w, theme: theme.trim() } }));
   const d = datumsteile(w.date)!;
   const voll = w.booked >= w.total;
+  // Speichert den Termin mit dem aktuellen Thema, damit ein noch nicht gesichertes Thema nicht verloren geht.
+  const sichern = (teil: Partial<Workshop>) => tun({ art: "mittwoch.speichern", termin: { ...w, theme: thema.trim(), ...teil } });
+  const verschieben = async (date: string) => {
+    if (!date || date === w.date) return;
+    if (store.workshops.some((x) => x.id !== w.id && x.date === date)) return melden(t("doppelt", { datum: tagText(date) }));
+    if (await sichern({ date })) melden(t("verschoben", { datum: tagText(date) }));
+  };
+  const datum = (
+    <>
+      <b>{d.tag2}</b>
+      <small>
+        <span>{d.monatKurz}</span>
+        <span>{d.wtKurz}</span>
+      </small>
+    </>
+  );
   return (
-    <div className={clsx("wr", !w.on && "is-off", vorbei && "is-alt")}>
-      <span className="td-date">
-        <b>{d.tag2}</b>
-        <small>
-          <span>{d.monatKurz}</span>
-          <span>{d.wtKurz}</span>
-        </small>
-      </span>
-      <input id={`thema-${w.id}`} className="in" type="text" maxLength={80} value={thema} onChange={(e) => setThema(e.target.value)} onBlur={jetztSichern} onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} placeholder={t("themaPh")} aria-label={t("thema")} />
+    <div className={clsx("wr", !w.on && "is-off", vorbei && "is-alt", w.schnupper && "is-gratis")}>
+      {vorbei ? (
+        <span className="td-date">{datum}</span>
+      ) : (
+        <button type="button" className="td-date ws-datum" onClick={() => feld.current?.showPicker()} title={t("datumAendern")} aria-label={t("datumAendernFuer", { datum: tagText(w.date) })}>
+          {datum}
+          <input ref={feld} type="date" min={heute} value={w.date} onChange={(e) => verschieben(e.target.value)} tabIndex={-1} aria-hidden="true" />
+        </button>
+      )}
+      <div className="ws-thema">
+        <input id={`thema-${w.id}`} className="in" type="text" maxLength={80} value={thema} onChange={(e) => setThema(e.target.value)} onBlur={jetztSichern} onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} placeholder={t("themaPh")} aria-label={t("thema")} />
+        <button
+          type="button"
+          className={clsx("ws-gratis", w.schnupper && "is-on")}
+          aria-pressed={w.schnupper}
+          disabled={vorbei}
+          onClick={async () => {
+            if (await sichern({ schnupper: !w.schnupper })) melden(t(w.schnupper ? "schnupperAus" : "schnupperAn", { datum: tagText(w.date) }));
+          }}
+        >
+          <Ico n={w.schnupper ? "funkeln" : "plus"} s={12} />
+          <span>{t(w.schnupper ? "schnupper" : "alsSchnupper")}</span>
+        </button>
+      </div>
       <Zaehler
         anzeige={`${w.booked} / ${w.total}`}
         minus={w.booked > 0 ? () => tun({ art: "mittwoch.plaetze", id: w.id, plus: -1 }) : null}
@@ -107,7 +140,7 @@ function Zeile({ w, vorbei }: { w: Workshop; vorbei?: boolean }) {
           className={clsx("st", vorbei ? "" : w.on ? (voll ? "draft" : "on") : "off")}
           disabled={vorbei}
           onClick={async () => {
-            if (await tun({ art: "mittwoch.speichern", termin: { ...w, theme: thema.trim(), on: !w.on } })) melden(t(w.on ? "ausTxt" : "anTxt", { datum: tagText(w.date) }));
+            if (await sichern({ on: !w.on })) melden(t(w.on ? "ausTxt" : "anTxt", { datum: tagText(w.date) }));
           }}
         >
           <i />
@@ -127,6 +160,7 @@ function Angaben() {
   const t = useTranslations("verwaltung.werkstatt");
   const f = useTranslations("verwaltung.kurs.feld");
   const { store, tun } = useVerwaltung();
+  const kurs = store.courses.find((c) => c.kind === "werkstatt" && !c.date);
   const zeitFehler = (a: WorkshopSettings) => !a.t0 || !a.t1 || a.t1 <= a.t0;
   const maxFehler = (a: WorkshopSettings) => !(parseInt(a.max, 10) > 0);
   const [a, setA, jetztSichern] = useSelbstSichern(store.workshopSettings, (angaben) => {
@@ -168,6 +202,12 @@ function Angaben() {
         <div className="mt-4">
           <Hinweis>{t("hinweis")}</Hinweis>
         </div>
+        {kurs && (
+          <Link className="btn btn-ghost btn-a btn-block mt-3" href={`/verwaltung/kurse/${kurs.id}`}>
+            <Ico n="bild" s={15} />
+            <span>{t("bildUndText")}</span>
+          </Link>
+        )}
       </div>
     </div>
   );

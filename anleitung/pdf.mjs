@@ -50,6 +50,16 @@ try {
   for (let i = 0; i < 150 && !geladen.length; i++) await warte(100);
   await cdp("Runtime.evaluate", { expression: "document.fonts.ready.then(() => 1)", awaitPromise: true });
   await warte(500);
+  // Seiten, deren Inhalt in die Fusszeile oder über den Rand läuft
+  const voll = await cdp("Runtime.evaluate", {
+    expression: `[...document.querySelectorAll(".seite")].map((s, i) => {
+      const f = s.querySelector(".fuss")?.getBoundingClientRect().top ?? s.getBoundingClientRect().bottom;
+      const unten = Math.max(...[...s.querySelectorAll("*")].filter((k) => !k.children.length && !k.closest(".fuss")).map((k) => k.getBoundingClientRect().bottom));
+      return s.scrollHeight > s.clientHeight + 1 || unten > f - 2 ? i + 1 : 0;
+    }).filter(Boolean).join(", ")`,
+    returnByValue: true,
+  });
+  if (voll.result.value) console.log("Zu voll, Seite:", voll.result.value);
   const pdf = await cdp("Page.printToPDF", { printBackground: true, preferCSSPageSize: true, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0 });
   writeFileSync(ziel, Buffer.from(pdf.data, "base64"));
   console.log("PDF:", ziel);

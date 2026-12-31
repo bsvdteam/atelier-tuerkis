@@ -14,7 +14,7 @@ import { kontakt, werkstattTermine } from "@/lib/data/repo";
 import { werkstattTermin } from "@/lib/kurse";
 import { seo } from "@/lib/seo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { plusMinuten } from "@/lib/zeit";
+import { datumKurz, datumsteile, plusMinuten } from "@/lib/zeit";
 
 /** Fotos aus der Kreativwerkstatt unter dem Ablauf. */
 const GALERIE = [
@@ -32,6 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function KreativwerkstattPage() {
   const [t, { termine, einstellungen: e }, { wa }] = await Promise.all([getTranslations("kreativwerkstatt"), werkstattTermine(), kontakt()]);
   const zeit = t("zeit", { von: e.t0, bis: e.t1 });
+  const schnupper = termine.find((w) => w.schnupper);
   const fakten: [IcoName, string][] = [
     ["uhr", t("mittwochZeit", { von: e.t0, bis: e.t1 })],
     ["personen", e.age],
@@ -61,6 +62,13 @@ export default async function KreativwerkstattPage() {
             </span>
             <h1 className="serif kw-h enter">{t.rich("kreativWerkstatt", rich)}</h1>
             <p className="kw-lead enter">{t("jedenMittwochnachmittagMalenBasteln")}</p>
+            {schnupper && (
+              <a className="kw-gratis enter" href="#termine">
+                <em className="gratis-chip">{t("gratis")}</em>
+                <span>{t("schnupperAm", { datum: datumKurz(datumsteile(schnupper.date)!) })}</span>
+                <Ico n="pfeil" s={13} />
+              </a>
+            )}
             <div className="metas enter">
               {fakten.map(([ico, text]) => (
                 <span key={ico}>

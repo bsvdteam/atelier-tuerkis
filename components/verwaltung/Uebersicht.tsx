@@ -1,12 +1,14 @@
 "use client";
 
+import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Ico, type IcoName } from "@/components/ui/Ico";
 import { PERSONEN } from "@/lib/techniken";
-import { datumsteile } from "@/lib/zeit";
+import type { Course, Workshop } from "@/lib/data/types";
+import { datumsteile, plusTage } from "@/lib/zeit";
 import { kursLuecken, produktLuecken } from "@/lib/verwaltung/luecken";
 import { Flaeche, Leer, Zaehler } from "./bausteine";
 import { startbildStand } from "./startbildStand";
@@ -14,6 +16,8 @@ import { useVerwaltung } from "./Verwaltung";
 
 /** So viele Einträge zeigt «Noch ergänzen», bevor man aufklappt. */
 const ZEIGEN = 6;
+/** «Als Nächstes» zeigt alles in den nächsten sechs Wochen. */
+const WOCHEN = 6;
 
 export function Uebersicht({ stunde }: { stunde: number }) {
   const t = useTranslations("verwaltung");
@@ -25,9 +29,18 @@ export function Uebersicht({ stunde }: { stunde: number }) {
 
   const online = store.courses.filter((c) => c.status === "on" && (!c.date || c.date >= heute));
   const datiert = online.filter((c) => c.date).sort((a, b) => `${a.date}${a.t0}`.localeCompare(`${b.date}${b.t0}`));
-  const naechste = datiert.slice(0, 5);
+  const bis = plusTage(heute, WOCHEN * 7);
+  const naechste = datiert.filter((c) => c.date! <= bis);
+  const mittwoche = store.workshops.filter((w) => w.on && w.date >= heute && w.date <= bis).sort((a, b) => a.date.localeCompare(b.date));
+  const werkstatt = store.courses.find((c) => c.kind === "werkstatt" && !c.date);
+  // Die Kreativwerkstatt steht als eine Zeile beim nächsten Mittwoch, darunter aufklappbar alle Mittwoche.
+  const zeilen: ({ typ: "kurs"; c: Course } | { typ: "werkstatt" })[] = naechste.map((c) => ({ typ: "kurs", c }));
+  if (mittwoche.length) {
+    const stelle = naechste.findIndex((c) => c.date! > mittwoche[0].date);
+    zeilen.splice(stelle === -1 ? naechste.length : stelle, 0, { typ: "werkstatt" });
+  }
   const imShop = store.products.filter((p) => p.status === "on").length;
-  const frei = naechste.reduce((n, c) => n + Math.max(0, c.total - c.booked), 0);
+  const frei = [...naechste, ...mittwoche].reduce((n, c) => n + Math.max(0, c.total - c.booked), 0);
 
   const entwuerfe = store.courses.filter((c) => c.status !== "on");
   const fastVoll = datiert.filter((c) => c.total > 0 && c.total - c.booked <= 1);
@@ -93,7 +106,9 @@ export function Uebersicht({ stunde }: { stunde: number }) {
               <Ico n="pfeil" s={13} />
             </Link>
           </div>
-          {naechste.map((c) => {
+          {zeilen.map((z) => {
+            if (z.typ === "werkstatt") return <WerkstattZeile mittwoche={mittwoche} titel={werkstatt?.title || t("nav.werkstatt")} zeit={d("vonBis", { von: store.workshopSettings.t0, bis: store.workshopSettings.t1 })} key="werkstatt" />;
+            const c = z.c;
             const x = datumsteile(c.date)!;
             const offen = c.total - c.booked;
             return (
@@ -123,7 +138,7 @@ export function Uebersicht({ stunde }: { stunde: number }) {
               </div>
             );
           })}
-          {naechste.length === 0 && (
+          {zeilen.length === 0 && (
             <Leer bild="kalender" titel={u("keineTermine")} text={u("keineTermineText")} klein>
               <Link className="btn btn-ghost btn-a" href="/verwaltung/kurse/neu">
                 <span>{u("kursErfassen")}</span>
@@ -210,6 +225,61 @@ export function Uebersicht({ stunde }: { stunde: number }) {
         )}
       </div>
     </Flaeche>
+  );
+}
+
+/** Kreativwerkstatt in «Als Nächstes»: nächster Mittwoch, aufklappbar alle Mittwoche mit Plätzen. */
+function WerkstattZeile({ mittwoche, titel, zeit }: { mittwoche: Workshop[]; titel: string; zeit: string }) {
+  const t = useTranslations("verwaltung");
+  const u = useTranslations("verwaltung.uebersicht");
+  const { tun } = useVerwaltung();
+  const [auf, setAuf] = useState(false);
+  const x = datumsteile(mittwoche[0].date)!;
+  const gratis = mittwoche.filter((w) => w.schnupper).length;
+  return (
+    <div className={clsx("up-kw", auf && "is-auf")}>
+      <div className="up">
+        <span className="up-d up-d-kw">
+          <b>{x.tag2}</b>
+          <small>{x.monatMittel}</small>
+        </span>
+        <button type="button" className="up-t up-auf" onClick={() => setAuf(!auf)} aria-expanded={auf}>
+          <b>{titel}</b>
+          <small>{[u("mittwoche", { n: mittwoche.length, wochen: WOCHEN }), zeit, gratis > 0 && u("davonGratis", { n: gratis })].filter(Boolean).join(" · ")}</small>
+        </button>
+        <button type="button" className="ibtn up-pfeil" onClick={() => setAuf(!auf)} aria-expanded={auf} aria-label={u(auf ? "mittwocheZu" : "mittwocheAuf")}>
+          <Ico n="chevronUnten" s={15} />
+        </button>
+      </div>
+      {auf && (
+        <div className="up-kw-liste">
+          {mittwoche.map((w) => {
+            const y = datumsteile(w.date)!;
+            const offen = w.total - w.booked;
+            return (
+              <div className="up up-sub" key={w.id}>
+                <span className="up-d">
+                  <b>{y.tag2}</b>
+                  <small>{y.monatMittel}</small>
+                </span>
+                <Link className="up-t" href="/verwaltung/kreativwerkstatt">
+                  {w.schnupper && <em className="gratis-chip">{t("werkstatt.schnupper")}</em>}
+                  <b>{w.theme || u("ohneThemaKurz")}</b>
+                  <small>{offen <= 0 ? t("plaetze.ausgebucht") : t("plaetze.noch", { n: offen })}</small>
+                </Link>
+                <Zaehler
+                  anzeige={`${w.booked} / ${w.total}`}
+                  minus={w.booked > 0 ? () => tun({ art: "mittwoch.plaetze", id: w.id, plus: -1 }) : null}
+                  plus={offen > 0 ? () => tun({ art: "mittwoch.plaetze", id: w.id, plus: 1 }) : null}
+                  textMinus={t("plaetze.frei")}
+                  textPlus={t("plaetze.vergeben")}
+                />
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 

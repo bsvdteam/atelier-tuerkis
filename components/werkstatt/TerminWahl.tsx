@@ -49,7 +49,7 @@ export function TerminWahl({ termine, zeit, preis, wa }: { termine: WerkstattTer
           const an = wahl.includes(d.id);
           return (
             <button
-              className={clsx("kd-row", an && "is-on")}
+              className={clsx("kd-row", an && "is-on", d.gratis && "is-gratis")}
               type="button"
               onClick={() => umschalten(d.id)}
               aria-pressed={an}
@@ -71,6 +71,7 @@ export function TerminWahl({ termine, zeit, preis, wa }: { termine: WerkstattTer
                 </span>
               </span>
               <span className="kd-main">
+                {d.gratis && <em className="gratis-chip">{a("gratisSchnupper")}</em>}
                 <span className="kd-title">{d.title}</span>
                 <span className="kd-meta">{zeit}</span>
               </span>
@@ -114,7 +115,7 @@ export function TerminWahl({ termine, zeit, preis, wa }: { termine: WerkstattTer
         </div>
         <a
           className={clsx("btn btn-tq btn-block", gewaehlt.length === 0 && "is-off")}
-          href={gewaehlt.length ? buildWhatsAppUrl(wa, a("waAnmelden", { termine: terminZeilen(gewaehlt), kinder })) : undefined}
+          href={gewaehlt.length ? buildWhatsAppUrl(wa, a("waAnmelden", { termine: terminZeilen(gewaehlt, a("gratisSchnupper")), kinder })) : undefined}
           aria-disabled={gewaehlt.length === 0}
           target="_blank"
           rel="noopener"

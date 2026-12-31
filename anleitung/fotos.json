@@ -13,5 +13,5 @@
  {"name": "15-produkt-grund", "url": "/verwaltung/produkte/af4fa5d4-5ef7-451f-8503-1e6e68d30aa8", "element": "document.querySelectorAll('section.es')[0]", "rand": 0, "css": ".etabs,.tb{position:static!important}.abar{display:none!important}"},
  {"name": "18-startbild", "url": "/verwaltung/startbild", "element": "document.querySelector('.ct-in')", "rand": 0, "maxH": 1500},
  {"name": "19-kontakt", "url": "/verwaltung/kontakt", "element": "document.querySelector('.ct-in')", "rand": 0, "maxH": 1500},
- {"name": "21-website-kurse", "url": "/kurse", "w": 430, "h": 900, "mobil": true, "vorher": "[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Nur das Nötigste'))?.click(); 1", "element": "document.querySelectorAll('.row')[0].parentElement", "rand": 0, "maxH": 222}
+ {"name": "21-website-kurse", "url": "/kurse", "w": 430, "h": 900, "mobil": true, "vorher": "[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Nur das Nötigste'))?.click(); document.querySelector('.kw-auf')?.click(); 1", "element": "document.querySelector('.kw-zeile')", "rand": 0, "maxH": 330}
 ]

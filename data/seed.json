@@ -1317,7 +1317,8 @@
       "theme": "Sterne aus Goldpapier",
       "booked": 5,
       "total": 8,
-      "on": true
+      "on": true,
+      "schnupper": false
     },
     {
       "id": "kw2",
@@ -1325,7 +1326,8 @@
       "theme": "Kerzen verzieren",
       "booked": 7,
       "total": 8,
-      "on": true
+      "on": true,
+      "schnupper": false
     },
     {
       "id": "kw3",
@@ -1333,7 +1335,8 @@
       "theme": "Schneekugeln basteln",
       "booked": 2,
       "total": 8,
-      "on": true
+      "on": true,
+      "schnupper": false
     },
     {
       "id": "kw4",
@@ -1341,7 +1344,8 @@
       "theme": "Drucken mit Rollen und Stempeln",
       "booked": 3,
       "total": 8,
-      "on": true
+      "on": true,
+      "schnupper": false
     },
     {
       "id": "kw5",
@@ -1349,7 +1353,8 @@
       "theme": "Tiere aus Pappmaché",
       "booked": 1,
       "total": 8,
-      "on": true
+      "on": true,
+      "schnupper": false
     },
     {
       "id": "kw6",
@@ -1357,7 +1362,8 @@
       "theme": "Malen mit Kaffee und Tee",
       "booked": 0,
       "total": 8,
-      "on": true
+      "on": true,
+      "schnupper": false
     },
     {
       "id": "kw7",
@@ -1365,7 +1371,8 @@
       "theme": "Figuren aus Ton",
       "booked": 2,
       "total": 8,
-      "on": true
+      "on": true,
+      "schnupper": false
     },
     {
       "id": "kw8",
@@ -1373,7 +1380,8 @@
       "theme": "Fasnachtsmasken",
       "booked": 8,
       "total": 8,
-      "on": true
+      "on": true,
+      "schnupper": false
     }
   ],
   "workshopSettings": {

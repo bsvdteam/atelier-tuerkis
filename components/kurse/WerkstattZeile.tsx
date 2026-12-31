@@ -41,7 +41,7 @@ export function WerkstattZeile({ c, termine, wa }: { c: KursKarte; termine: Werk
               const an = wahl.includes(d.id);
               return (
                 <button
-                  className={clsx("kw-tag", an && "is-on")}
+                  className={clsx("kw-tag", an && "is-on", d.gratis && "is-gratis")}
                   type="button"
                   onClick={() => umschalten(d)}
                   aria-pressed={an}
@@ -49,6 +49,7 @@ export function WerkstattZeile({ c, termine, wa }: { c: KursKarte; termine: Werk
                   data-snd="pop"
                   key={d.id}
                 >
+                  {d.gratis && <em className="gratis-chip">{t("gratisSchnupper")}</em>}
                   <b>{`${d.wd} ${d.day}. ${d.mon}`}</b>
                   {d.title && <span>{d.title}</span>}
                   <small className={clsx(d.frei === 0 ? "is-full" : d.frei <= 2 && "is-low")}>{t("plaetze", { n: d.frei })}</small>
@@ -63,7 +64,7 @@ export function WerkstattZeile({ c, termine, wa }: { c: KursKarte; termine: Werk
             </div>
             <a
               className={clsx("btn btn-tq", !gewaehlt.length && "is-off")}
-              href={gewaehlt.length ? buildWhatsAppUrl(wa, t("waAnmelden", { termine: terminZeilen(gewaehlt), kinder })) : undefined}
+              href={gewaehlt.length ? buildWhatsAppUrl(wa, t("waAnmelden", { termine: terminZeilen(gewaehlt, t("gratisSchnupper")), kinder })) : undefined}
               aria-disabled={!gewaehlt.length}
               target="_blank"
               rel="noopener"

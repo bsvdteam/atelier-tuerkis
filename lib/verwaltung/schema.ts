@@ -76,7 +76,7 @@ const produkt = z.strictObject({
 });
 
 const personKontakt = z.strictObject({ tel: text(40), mail: z.union([z.literal(""), z.email().max(120)]) });
-const termin = z.strictObject({ id, date: z.iso.date(), theme: text(80), booked: anzahl, total: anzahl, on: z.boolean() });
+const termin = z.strictObject({ id, date: z.iso.date(), theme: text(80), booked: anzahl, total: anzahl, on: z.boolean(), schnupper: z.boolean() });
 const pos = z.string().regex(/^\d{1,3}% \d{1,3}%$/);
 
 /** Der Server nimmt nur an, was genau so aussieht. */

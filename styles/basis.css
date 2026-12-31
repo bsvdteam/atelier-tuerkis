@@ -598,3 +598,7 @@ h1 em::after,h2 em::after,.h-hero em::after,.kwb-h em::after{content:'';position
 .mg-card .serif{position:relative;font-size:22px;font-style:italic}
 .mg-card small{position:relative;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--on-deep-mute)}
 .mg-b{position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;background:#2E9EA4;opacity:.5;animation:breathe 10s ease-in-out infinite alternate}
+
+/* Gratis-Schnupperkurs der Kreativwerkstatt: kleines Etikett, überall gleich */
+.gratis-chip{display:inline-flex;align-self:flex-start;align-items:center;gap:5px;height:20px;padding:0 9px;border-radius:999px;background:var(--tq);color:#fff;font-style:normal;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.gratis-chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}

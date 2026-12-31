@@ -74,3 +74,8 @@
 :where(.s-kreativwerkstatt) .kw-gal{gap:10px}
 :where(.s-kreativwerkstatt) .kw-gal .crop{height:220px}
 }
+:where(.s-kreativwerkstatt) .kd-row.is-gratis{border-color:var(--tq);background:var(--tq-mist)}
+:where(.s-kreativwerkstatt) .kd-row.is-gratis .gratis-chip{margin-bottom:4px}
+:where(.s-kreativwerkstatt) .kw-gratis{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--tq);background:var(--tq-mist);color:var(--ink);font-size:14px;text-decoration:none;transition:background-color .3s}
+:where(.s-kreativwerkstatt) .kw-gratis:hover{background:#fff}
+:where(.s-kreativwerkstatt) .kw-gratis .gratis-chip{align-self:center}
