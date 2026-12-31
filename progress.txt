@@ -5,6 +5,17 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-31] «Atelierleiterin» statt «Inhaberin» (Branch anpassungen-elena)
+--------------------------------------------------------------------------------
+- Alle sichtbaren Texte: Startseite, Atelier («Die Atelierleiterinnen»), Kursseiten (Rolle unter dem Namen),
+  Verwaltung. Komponente heisst jetzt components/atelier/Atelierleiterinnen.tsx, Textschlüssel umbenannt.
+- Startseite: Rolle und Technik je auf eigener Zeile (.own-r), vorher brach «Buchbinden und / Papier» um.
+- Keine Datenbank-Änderung. Geprüft: tsc, eslint, build, lokal Desktop und Handy.
+
+OPEN (next): Restliche Angaben laut OFFEN.md. Adresse klären: Wolfensbergweg 9 oder Wolfensbergstrasse 9.
+Impressum «Gestaltung und Umsetzung». Kindergeburtstage zeigen in der Kursliste noch «Preis auf Anfrage».
+
+--------------------------------------------------------------------------------
 [2026-12-31] LIVEGANG · Anpassungen Elena + Verwaltung (Branches anpassungen-elena, verwaltung)
 --------------------------------------------------------------------------------
 - Branch anpassungen-elena: neue Fotos Elena und Marianne (elena-portraet.jpg, marianne-portraet.jpg), Elenas
