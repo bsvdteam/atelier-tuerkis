@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Akkordeon } from "@/components/ui/Akkordeon";
-import { AnfrageHinweis } from "@/components/ui/AnfrageHinweis";
 import { Bild } from "@/components/ui/Bild";
 import { Ico, type IcoName } from "@/components/ui/Ico";
 import { rich } from "@/components/ui/rich";
@@ -10,10 +9,12 @@ import { SektionsKopf } from "@/components/ui/SektionsKopf";
 import { Texte } from "@/components/ui/Texte";
 import { TerminWahl } from "@/components/werkstatt/TerminWahl";
 import { Leer } from "@/components/zustand/Leer";
+import { Link } from "@/i18n/navigation";
 import { kontakt, werkstattTermine } from "@/lib/data/repo";
+import { werkstattTermin } from "@/lib/kurse";
 import { seo } from "@/lib/seo";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { datumsteile, plusMinuten } from "@/lib/zeit";
+import { plusMinuten } from "@/lib/zeit";
 
 /** Fotos aus der Kreativwerkstatt unter dem Ablauf. */
 const GALERIE = [
@@ -38,9 +39,9 @@ export default async function KreativwerkstattPage() {
     ["palette", t("materialUndZvieriInklusive")],
   ];
   const ablauf = [
-    [e.t0, t("ankommen"), t("jackeAufhaengenSchuerzeAn")],
-    [plusMinuten(e.t0, 15), t("projektDesTages"), t("wirZeigenWieEs")],
-    [plusMinuten(e.t0, 90), t("zvieri"), t("einePauseMitFruechten")],
+    [e.t0, t("themaDesTages"), t("themaText")],
+    [plusMinuten(e.t0, 90), t("zvieri"), t("pauseText")],
+    [plusMinuten(e.t0, 105), t("freiesGestalten"), t("freiesGestaltenText")],
     [plusMinuten(e.t1, -15), t("aufraeumen"), t("gemeinsamDanachHoltIhr")],
   ];
   const preise = [
@@ -121,12 +122,9 @@ export default async function KreativwerkstattPage() {
             <p className="mute rv">{t("waehleEinenOderMehrere")}</p>
           </div>
           {termine.length > 0 ? (
-            <Texte ns={["kreativwerkstatt"]}>
+            <Texte ns={["kreativwerkstatt", "anmeldung"]}>
               <TerminWahl
-                termine={termine.map((w) => {
-                  const d = datumsteile(w.date)!;
-                  return { id: w.id, day: d.tag2, wd: d.wtKurz, mon: d.monatKurz, title: w.theme, frei: Math.max(0, w.total - w.booked), seats: Array.from({ length: w.total }, (_, i) => i < w.booked) };
-                })}
+                termine={termine.map(werkstattTermin)}
                 zeit={zeit}
                 preis={`CHF ${e.price}`}
                 wa={wa}
@@ -171,6 +169,8 @@ export default async function KreativwerkstattPage() {
           <Akkordeon
             className="rv"
             eintraege={[
+              { q: t("gehtEsUmsErgebnis"), a: t("gehtEsUmsErgebnisA") },
+              { q: t("vorkenntnisse"), a: t("vorkenntnisseA") },
               { q: t("mussMeinKindJeden"), a: t("neinJederNachmittagIst") },
               { q: t("wasSollMeinKind"), a: t("kleiderDieSchmutzigWerden") },
               { q: t("wasIstMitAllergien"), a: t("sagtEsUnsBei") },
@@ -178,8 +178,41 @@ export default async function KreativwerkstattPage() {
             ]}
           />
         </div>
-        <div className="wrap">
-          <AnfrageHinweis titel={t("lieberEinenKindergeburtstag")} text={t("zweiStundenBastelnMit")} knopf={t("geburtstagAnfragen")} href="/anfrage?kurs=kindergeburtstag-im-atelier" />
+      </section>
+      {/* Geburtstage: kurz die Eckdaten, angefragt wird über den Assistenten oder WhatsApp */}
+      <section className="sec-s pt-0 scroll-mt-20" id="geburtstage">
+        <div className="wrap kw-faq">
+          <div>
+            <span className="rv">
+              <span className="label sec-label">
+                <b>05</b>
+                <i />
+                {t("geburtstage")}
+              </span>
+            </span>
+            <h2 className="serif h2 rv mt-[22px]">{t.rich("geburtstagTitel", rich)}</h2>
+          </div>
+          <div className="kw-gb rv">
+            <p className="mute">{t("geburtstagText")}</p>
+            <dl className="kw-gb-f">
+              {(t.raw("geburtstagFakten") as [string, string][]).map(([dt, dd]) => (
+                <div key={dt}>
+                  <dt>{dt}</dt>
+                  <dd>{dd}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="flex flex-wrap gap-2.5">
+              <Link className="btn btn-tq" href="/anfrage?kurs=kindergeburtstage">
+                <span>{t("geburtstagAnfragen")}</span>
+                <Ico n="pfeil" s={14} />
+              </Link>
+              <a className="btn btn-ghost" href={buildWhatsAppUrl(wa, t("waGeburtstag"))} target="_blank" rel="noopener">
+                <Ico n="whatsapp" s={14} />
+                <span>{t("fragePerWhatsapp")}</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </main>

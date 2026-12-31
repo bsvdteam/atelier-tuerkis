@@ -1,7 +1,7 @@
 import "server-only";
 import { getTranslations } from "next-intl/server";
 import { kontaktAnsicht } from "@/lib/kontakt";
-import { hatDetailseite, kurseSortieren, kursKarte, type KursKarte } from "@/lib/kurse";
+import { hatDetailseite, kurseSortieren, kursKarte, werkstattTermin, type KursKarte } from "@/lib/kurse";
 import { KATEGORIEN, werkDetail, werkKarte, type WerkKarte } from "@/lib/werke";
 import { heute, istVorbei } from "@/lib/zeit";
 import { readStore } from "./store";
@@ -16,6 +16,18 @@ export async function kurse(): Promise<Course[]> {
 export async function kursKarten(filter?: (c: Course) => boolean): Promise<KursKarte[]> {
   const t = await getTranslations("daten");
   return (await kurse()).filter(filter ?? (() => true)).map((c) => kursKarte(c, t));
+}
+
+/** Kursliste: die Kreativwerkstatt steht beim nächsten Mittwoch und bringt alle bestätigten Termine mit. */
+export async function kursKartenMitWerkstatt(): Promise<KursKarte[]> {
+  const [t, alle, { termine, einstellungen: e }] = await Promise.all([getTranslations("daten"), kurse(), werkstattTermine()]);
+  const naechster = termine[0];
+  const liste = alle.map((c) =>
+    c.kind === "werkstatt" && naechster ? { ...c, date: naechster.date, t0: e.t0, t1: e.t1, total: naechster.total, booked: naechster.booked } : c,
+  );
+  return kurseSortieren(liste).map((c) =>
+    c.kind === "werkstatt" && naechster ? { ...kursKarte(c, t), termine: termine.map(werkstattTermin) } : kursKarte(c, t),
+  );
 }
 
 /** Sucht nach aktuellem oder früherem Slug. Vergangene Kurse bleiben über ihren Link erreichbar. */

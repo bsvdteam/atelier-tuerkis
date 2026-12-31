@@ -8,18 +8,13 @@ Diese Texte stehen in `messages/de.json` als Platzhalter in eckigen Klammern.
 
 | Seite | Was fehlt | Vorschlag |
 |---|---|---|
-| Atelier, Geschichte | Wann und wie das Atelier entstanden ist (2–3 Sätze) | – |
 | Auszeit | Wochentag und Zeit | – |
-| Kursseiten und Räume | Ist das Atelier stufenlos erreichbar? | – |
-| Kursseiten und AGB | Abmeldung: bis wie viele Tage vorher kostenlos, danach wie viel | Bis 7 Tage vorher kostenlos, danach 50 %. Ersatzperson immer möglich. |
 | AGB | Wie und wann bezahlt wird | Bar oder TWINT vor Ort |
 | AGB | Gültigkeit 4er-Abo Kreativwerkstatt | Ein Jahr ab Kauf |
 | AGB | Annullation Raummiete | Bis 14 Tage vorher kostenlos, danach 50 % |
 | Impressum | Rechtsform, UID | Einfache Gesellschaft, nicht im Handelsregister |
-| Kreativwerkstatt | Alter: in der Verwaltung steht «5 bis 11 Jahre», bei den Fragen «Geschwister ab 6» | – |
 | Kreativwerkstatt | Geschwisterrabatt CHF 5 und 4er-Abo CHF 90 noch gültig? | – |
 | Kreativwerkstatt | 24. März fehlt im Zwei-Wochen-Rhythmus (10. März, dann 7. April). Absicht? | – |
-| Kindergeburtstage | Gilt «ab 6 Kindern CHF 20» noch? Dann in die Beschreibung. | – |
 
 ## 2. Setzen wir selbst ein (Rückfrage nur bei Einwand)
 

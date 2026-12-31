@@ -26,8 +26,8 @@ const FRAGEN = [
   ["kannIchDenKurs", "jaMitEinemGutschein"],
 ];
 const WISSEN: [IcoName, string, string][] = [
-  ["kalender", "abmeldung", "bisXTageVorher"],
-  ["person", "zugang", "stufenlosErreichbarBitteErgaenzen"],
+  ["kalender", "abmeldung", "abmeldungText"],
+  ["person", "zugang", "stufenlosErreichbar"],
   ["stuhl", "anreise", "xMinutenZuFuss"],
   ["parkplatz", "parkieren", "parkplaetzeVorDemHaus"],
 ];

@@ -3,3 +3,4 @@ html[data-theme="tuerkis"] :where(.s-kurse) .row:hover{background:rgba(255,253,2
 html[data-theme="tuerkis"] :where(.s-kurse) .r-th{background:rgba(255,253,247,0.5);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
 html[data-theme="tuerkis"] :where(.s-kurse) .date-req{background:rgba(255,253,247,0.4);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
 html[data-theme="tuerkis"] :where(.s-kurse) .pt{background:#C4EEE6 url(/bilder/tuerkis.webp) center top/cover no-repeat}
+html[data-theme="tuerkis"] :where(.s-kurse) .kw-tag:hover:not(:disabled),html[data-theme="tuerkis"] :where(.s-kurse) .kw-tag.is-on{background:rgba(255,253,247,0.62);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}

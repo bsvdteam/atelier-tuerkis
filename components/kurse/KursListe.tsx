@@ -8,17 +8,18 @@ import { AnfrageHinweis } from "@/components/ui/AnfrageHinweis";
 import { Auswahl } from "@/components/ui/Auswahl";
 import { Ico } from "@/components/ui/Ico";
 import { Link } from "@/i18n/navigation";
-import { FILTER_ARTEN, FILTER_GRUPPEN, filterAdresse, filterLesen, KEIN_FILTER, passt, type KursFilter } from "@/lib/filter";
+import { FILTER_ARTEN, FILTER_GRUPPEN, filterAdresse, filterLesen, KEIN_FILTER, monatVon, monateVon, passt, type KursFilter } from "@/lib/filter";
 import type { KursKarte } from "@/lib/kurse";
 import { PERSONEN, TECHNIKEN } from "@/lib/techniken";
 import { KursZeile } from "./KursZeile";
+import { WerkstattZeile } from "./WerkstattZeile";
 
 /** Liest den Filter aus der Adresse. Ohne Browser (erste Auslieferung) zeigt KursListe alles. */
-export function KursListeMitFilter({ karten }: { karten: KursKarte[] }) {
-  return <KursListe karten={karten} filter={filterLesen(useSearchParams())} />;
+export function KursListeMitFilter({ karten, wa }: { karten: KursKarte[]; wa: string }) {
+  return <KursListe karten={karten} filter={filterLesen(useSearchParams())} wa={wa} />;
 }
 
-export function KursListe({ karten, filter: f }: { karten: KursKarte[]; filter: KursFilter }) {
+export function KursListe({ karten, filter: f, wa }: { karten: KursKarte[]; filter: KursFilter; wa: string }) {
   const t = useTranslations("kurse");
   const setzen = (neu: Partial<KursFilter>) =>
     window.history.replaceState(null, "", window.location.pathname + filterAdresse({ ...f, ...neu }));
@@ -27,7 +28,7 @@ export function KursListe({ karten, filter: f }: { karten: KursKarte[]; filter: 
   const anzahl = (neu: Partial<KursFilter>) => karten.filter((c) => passt(c, { ...f, ...neu })).length;
 
   const treffer = karten.filter((c) => passt(c, f));
-  const monate = [...new Map(karten.map((c) => [c.monat, c.monatName]))];
+  const monate = monateVon(karten);
   const arten = ["", ...FILTER_ARTEN, ...(f.art === "spezial" ? ["spezial"] : [])];
   const aktiv = JSON.stringify(f) !== JSON.stringify(KEIN_FILTER);
   const gesetzt = [f.art, f.technik, f.fuer, f.monat, f.mit, f.frei].filter(Boolean).length;
@@ -207,7 +208,7 @@ export function KursListe({ karten, filter: f }: { karten: KursKarte[]; filter: 
             )}
           </div>
           {monate.map(([monat, name]) => {
-            const liste = treffer.filter((c) => c.monat === monat);
+            const liste = treffer.filter((c) => monatVon(c, f.monat) === monat);
             if (!liste.length) return null;
             return (
               <div className="month" key={monat}>
@@ -216,9 +217,7 @@ export function KursListe({ karten, filter: f }: { karten: KursKarte[]; filter: 
                   <span className="label">{t("angebote", { n: liste.length })}</span>
                 </div>
                 <div className="rows">
-                  {liste.map((c) => (
-                    <KursZeile c={c} key={c.id} />
-                  ))}
+                  {liste.map((c) => (c.termine ? <WerkstattZeile c={c} termine={c.termine} wa={wa} key={c.id} /> : <KursZeile c={c} key={c.id} />))}
                 </div>
               </div>
             );

@@ -29,8 +29,8 @@ export const ART_FARBE: Record<KursArt, string> = {
 
 /** Die beiden Inhaberinnen (Kursleitung, Künstlerinnen). */
 export const PERSONEN = [
-  { id: 1, key: "marianne", name: "Marianne Holenstein", ini: "MH", photo: "/bilder/marianne.jpg" },
-  { id: 2, key: "elena", name: "Elena Borlini", ini: "EB", photo: "/bilder/elena.jpg" },
+  { id: 1, key: "marianne", name: "Marianne Holenstein", ini: "MH", photo: "/bilder/marianne-portraet.jpg" },
+  { id: 2, key: "elena", name: "Elena Borlini", ini: "EB", photo: "/bilder/elena-portraet.jpg" },
 ] as const;
 
 export const personVonId = (id: number) => PERSONEN.find((p) => p.id === id) ?? PERSONEN[0];

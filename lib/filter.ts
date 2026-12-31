@@ -45,13 +45,24 @@ export function filterAdresse(f: KursFilter): string {
   return q.size ? `?${q}` : "";
 }
 
+/** Monatsgruppe einer Karte. Die Kreativwerkstatt erscheint im gefilterten Monat, wenn sie dort einen Termin hat. */
+export const monatVon = (c: KursKarte, monat: string) => (monat && c.termine?.some((w) => w.monat === monat) ? monat : c.monat);
+
+/** Alle Monate der Liste in zeitlicher Reihenfolge, Mittwoch und Wunschtermin am Schluss. */
+export function monateVon(karten: KursKarte[]): [string, string][] {
+  const alle = new Map(karten.flatMap((c) => [[c.monat, c.monatName] as [string, string], ...(c.termine ?? []).map((w) => [w.monat, w.monatName] as [string, string])]));
+  // Zeichenweise vergleichen: "~" steht nach den Ziffern, die Monate ohne Datum rutschen ans Ende
+  const schluessel = (m: string) => (/^\d/.test(m) ? m : `~${m}`);
+  return [...alle].sort(([a], [b]) => (schluessel(a) < schluessel(b) ? -1 : 1));
+}
+
 export function passt(c: KursKarte, f: KursFilter): boolean {
   const techId = TECHNIKEN.find((t) => t.slug === f.technik)?.id;
   return (
     (!f.art || ART[f.art].includes(c.kind)) &&
     (!f.technik || (f.technik === "ohne" ? !c.tech : c.tech === techId)) &&
     (!f.fuer || c.zielgruppen.includes("all") || c.zielgruppen.includes(FILTER_GRUPPEN[f.fuer as keyof typeof FILTER_GRUPPEN])) &&
-    (!f.monat || c.monat === f.monat) &&
+    (!f.monat || monatVon(c, f.monat) === f.monat) &&
     (!f.mit || c.leitung === f.mit) &&
     (!f.frei || !c.hasSeats || c.frei > 0)
   );

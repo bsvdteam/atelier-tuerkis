@@ -13,6 +13,29 @@
 :where(.s-kurse) .month-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 12px 14px}
 :where(.s-kurse) .month-head .serif{font-size:26px;font-style:italic}
 :where(.s-kurse) .rows{border-bottom:1px solid var(--line)}
+:where(.s-kurse) .c-aud{display:flex;flex-wrap:wrap;gap:4px}
+:where(.s-kurse) .kw-zeile{--kw-l:204px}
+:where(.s-kurse) .kw-auf{display:inline-flex;align-items:center;gap:8px;margin:-8px 0 14px var(--kw-l);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font:inherit;font-size:12px;font-weight:500;color:var(--tq);cursor:pointer;transition:border-color .3s,background-color .3s}
+:where(.s-kurse) .kw-auf:hover,:where(.s-kurse) .is-auf .kw-auf{border-color:var(--tq);background:var(--tq-mist)}
+:where(.s-kurse) .kw-auf .ico:last-child{transition:transform .5s var(--ease)}
+:where(.s-kurse) .is-auf .kw-auf .ico:last-child{transform:rotate(180deg)}
+:where(.s-kurse) .kw-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s var(--ease),opacity .3s}
+:where(.s-kurse) .is-auf .kw-panel{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .55s var(--ease),opacity .45s .08s}
+:where(.s-kurse) .kw-panel-in{min-height:0;overflow:hidden;margin-left:var(--kw-l);max-width:760px}
+:where(.s-kurse) .kw-panel-in>.label{display:block;margin-bottom:10px}
+:where(.s-kurse) .kw-tage{display:flex;flex-wrap:wrap;gap:8px}
+:where(.s-kurse) .kw-tag{display:flex;flex-direction:column;gap:1px;min-width:132px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.5);font:inherit;text-align:left;color:var(--ink);cursor:pointer;transition:border-color .3s,background-color .3s,box-shadow .3s}
+:where(.s-kurse) .kw-tag:hover:not(:disabled){border-color:var(--line-2);background:#fff}
+:where(.s-kurse) .kw-tag.is-on{border-color:var(--tq);background:#fff;box-shadow:inset 0 0 0 1px var(--tq)}
+:where(.s-kurse) .kw-tag:disabled{opacity:.45;cursor:not-allowed}
+:where(.s-kurse) .kw-tag b{font-size:13px;font-weight:500}
+:where(.s-kurse) .kw-tag span{font-size:12px;color:var(--mute)}
+:where(.s-kurse) .kw-panel-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+:where(.s-kurse) .kw-kinder{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+:where(.s-kurse) .kw-kinder .kz-l{margin-right:0}
+:where(.s-kurse) .kw-kinder small{font-size:12px}
+:where(.s-kurse) .kw-panel .btn.is-off{opacity:.4;pointer-events:none}
+:where(.s-kurse) .kw-note{margin:10px 0 22px;font-size:11px}
 :where(.s-kurse) .row{display:grid;grid-template-columns:64px 84px minmax(0,1fr) 160px 140px 120px 40px;align-items:center;gap:22px;padding:16px 12px;border-top:1px solid var(--line);position:relative;border-radius:4px;transition:background-color .5s var(--ease)}
 :where(.s-kurse) .row:hover{background:rgba(255,255,255,.65)}
 :where(.s-kurse) .r-th{display:block;width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--paper-2);position:relative}
@@ -41,6 +64,7 @@
 :where(.s-kurse) .empty .mute{font-size:13px;margin-bottom:16px}
 @media (max-width:1100px){
 :where(.s-kurse) .row{grid-template-columns:64px 76px minmax(0,1fr) 40px;gap:16px}
+:where(.s-kurse) .kw-zeile{--kw-l:184px}
 :where(.s-kurse) .c-aud,:where(.s-kurse) .c-seat,:where(.s-kurse) .c-price{display:none}
 :where(.s-kurse) .r-mob{display:block}
 :where(.s-kurse) .f-end{margin-left:0}

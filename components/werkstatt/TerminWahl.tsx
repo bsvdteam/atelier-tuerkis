@@ -5,24 +5,27 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Punkte } from "@/components/kurse/Plaetze";
 import { Ico } from "@/components/ui/Ico";
+import { kinderMax, terminZeilen, type WerkstattTermin } from "@/lib/kurse";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { KinderZahl } from "./KinderZahl";
 
-export type WerkstattTermin = { id: string; day: string; wd: string; mon: string; title: string; seats: boolean[]; frei: number };
-
-/** Mittwoche auswählen und gesammelt per WhatsApp anmelden. */
+/** Mittwoche auswählen und gesammelt per WhatsApp anmelden, auch für mehrere Kinder. */
 export function TerminWahl({ termine, zeit, preis, wa }: { termine: WerkstattTermin[]; zeit: string; preis: string; wa: string }) {
   const t = useTranslations("kreativwerkstatt");
+  const a = useTranslations("anmeldung");
   const [wahl, setWahl] = useState<string[]>([]);
+  const [kinder, setKinder] = useState(1);
   const [neu, setNeu] = useState<string | null>(null);
   const [rand, setRand] = useState({ oben: false, unten: false });
   const liste = useRef<HTMLDivElement>(null);
   const gewaehlt = termine.filter((d) => wahl.includes(d.id));
-  const text = gewaehlt.map((d) => `• ${d.wd} ${d.day}. ${d.mon}: ${d.title}`).join("\n");
 
   const umschalten = (id: string) => {
     const an = wahl.includes(id);
-    setWahl(an ? wahl.filter((x) => x !== id) : [...wahl, id]);
+    const neuWahl = an ? wahl.filter((x) => x !== id) : [...wahl, id];
+    setWahl(neuWahl);
     setNeu(an ? null : id);
+    setKinder((k) => Math.min(k, kinderMax(termine.filter((x) => neuWahl.includes(x.id)))));
   };
   // Feste Kartenhöhe: Die Liste scrollt in sich, ein neu gewählter Termin rückt ins Bild, der Knopf bleibt am Platz.
   const raender = () => {
@@ -50,7 +53,7 @@ export function TerminWahl({ termine, zeit, preis, wa }: { termine: WerkstattTer
               type="button"
               onClick={() => umschalten(d.id)}
               aria-pressed={an}
-              disabled={d.frei === 0}
+              disabled={!an && d.frei < kinder}
               data-snd="pop"
               key={d.id}
             >
@@ -73,7 +76,7 @@ export function TerminWahl({ termine, zeit, preis, wa }: { termine: WerkstattTer
               </span>
               <span className="kd-seat">
                 <Punkte seats={d.seats} />
-                <span className={clsx("seat-txt", d.frei === 0 ? "is-full" : d.frei <= 2 && "is-low")}>{t("plaetze", { n: d.frei })}</span>
+                <span className={clsx("seat-txt", d.frei === 0 ? "is-full" : d.frei <= 2 && "is-low")}>{a("plaetze", { n: d.frei })}</span>
               </span>
             </button>
           );
@@ -104,21 +107,22 @@ export function TerminWahl({ termine, zeit, preis, wa }: { termine: WerkstattTer
             </ul>
           )}
         </div>
+        <KinderZahl n={kinder} max={kinderMax(gewaehlt)} onWahl={setKinder} />
         <div className="kw-price">
           <span>{t("proNachmittag")}</span>
           <span>{preis}</span>
         </div>
         <a
           className={clsx("btn btn-tq btn-block", gewaehlt.length === 0 && "is-off")}
-          href={gewaehlt.length ? buildWhatsAppUrl(wa, t("waAnmelden", { termine: text })) : undefined}
+          href={gewaehlt.length ? buildWhatsAppUrl(wa, a("waAnmelden", { termine: terminZeilen(gewaehlt), kinder })) : undefined}
           aria-disabled={gewaehlt.length === 0}
           target="_blank"
           rel="noopener"
         >
           <Ico n="whatsapp" s={16} />
-          <span>{t("perWhatsappAnmelden")}</span>
+          <span>{a("perWhatsappAnmelden")}</span>
         </a>
-        <p className="kw-note">{t("wirBestaetigenJedenPlatz")}</p>
+        <p className="kw-note">{a("wirBestaetigenJedenPlatz")}</p>
       </aside>
     </div>
   );

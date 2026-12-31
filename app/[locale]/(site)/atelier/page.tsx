@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { AtelierGeschichte } from "@/components/atelier/AtelierGeschichte";
 import { Inhaberinnen } from "@/components/atelier/Inhaberinnen";
 import { Bild } from "@/components/ui/Bild";
 import { Ico } from "@/components/ui/Ico";
@@ -52,40 +53,43 @@ export default async function AtelierPage() {
           <span className="cap">{t("unserAtelier")}</span>
         </figure>
       </div>
-      <section className="sec">
-        <div className="wrap story">
-          <span className="rv">
-            <span className="label sec-label">
-              <b>01</b>
-              <i />
-              {t("geschichte")}
+      <Texte ns={["atelier"]}>
+        <section className="sec">
+          <div className="wrap story">
+            <span className="rv">
+              <span className="label sec-label">
+                <b>01</b>
+                <i />
+                {t("geschichte")}
+              </span>
             </span>
-          </span>
-          <div className="story-r">
-            <p className="serif lead rv">{t("beiUnsKommenKinder")}</p>
-            <p className="mute rv">{t("wannUndWieDas")}</p>
+            <div className="story-r">
+              <p className="serif lead rv">{t("beiUnsKommenKinder")}</p>
+              <p className="mute rv">{t("geschichteKurz")}</p>
+              <div className="rv flex">
+                <AtelierGeschichte wa={waHallo} />
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-      <section className="sec pt-0">
-        <div className="wrap">
-          <div className="sec-top">
-            <span className="label sec-label">
-              <b>02</b>
-              <i />
-              {t("menschen")}
-            </span>
-            <h2 className="serif h2 rv">{t("dieInhaberinnen")}</h2>
-            <p className="mute rv">{t("wirLeitenDieKurse")}</p>
+        </section>
+        <section className="sec pt-0">
+          <div className="wrap">
+            <div className="sec-top">
+              <span className="label sec-label">
+                <b>02</b>
+                <i />
+                {t("menschen")}
+              </span>
+              <h2 className="serif h2 rv">{t("dieInhaberinnen")}</h2>
+              <p className="mute rv">{t("wirLeitenDieKurse")}</p>
+            </div>
+            <Inhaberinnen
+              wa={waHallo}
+              kontakte={Object.fromEntries(k.personen.map((p) => [p.key, { tel: p.tel, mail: p.mail, wa: p.tel ? buildWhatsAppUrl(p.tel, th("waHallo")) : waHallo }]))}
+            />
           </div>
-          <Texte ns={["atelier"]}>
-              <Inhaberinnen
-                wa={waHallo}
-                kontakte={Object.fromEntries(k.personen.map((p) => [p.key, { tel: p.tel, mail: p.mail, wa: p.tel ? buildWhatsAppUrl(p.tel, th("waHallo")) : waHallo }]))}
-              />
-            </Texte>
-        </div>
-      </section>
+        </section>
+      </Texte>
       <section className="sec pt-0">
         <div className="wrap">
           <div className="sec-top">
