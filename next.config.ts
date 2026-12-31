@@ -29,6 +29,8 @@ const ALTE_ADRESSEN: [string, string][] = [
   ["/admin/:rest*", "/verwaltung"],
   // Neu «Für Teams» statt «Für Firmen» (22.12.2026)
   ["/firmen", "/teams"],
+  // Der Gratis-Schnupperkurs war ein Event, neu ist er ein markierter Mittwoch der Kreativwerkstatt (31.12.2026)
+  ["/kurse/gratisschnupperkurs-kreativwerkstatt", "/kreativwerkstatt"],
   // Kalender-Download der bisherigen Kursseiten: neu steht der Kalender-Knopf auf der Kursseite
   ["/api/kalender/:slug", "/kurse/:slug"],
 ];

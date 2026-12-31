@@ -312,3 +312,10 @@ Fix:      Kopie der Live-Daten mit neuen Kategorien als data/store.json (gitigno
           die Datei. Erst beim Livegang: Datenbank umstellen (mit updated_at-Schutz), sofort danach pushen.
 Takeaway: Werte, die der alte Code nicht kennt, erst direkt vor dem Deploy in die Datenbank schreiben.
           Lokal mit einer Datei-Kopie prüfen. Danach data/store.json löschen.
+
+### [2026-12-31] — PRÜFEN — tsc und eslint im Hauptordner neben Session-Worktrees
+Context:  Prüfen vor dem Push im Hauptordner, während Sessions unter .claude/worktrees/ eigene Builds haben.
+Finding:  `npx eslint .` prüft auch .claude/worktrees/*/.next (tausende Fehler aus Build-Dateien). `npx tsc
+          --noEmit` meldet «Cannot find name 'PageProps'», wenn .next im Hauptordner veraltet ist.
+Fix:      `npx next typegen` vor tsc, `npx eslint . --ignore-pattern '.claude/**'`.
+Takeaway: Fehler aus .claude/ oder fehlende Next-Typen sind keine Code-Fehler. Erst typegen, eslint ohne .claude/.

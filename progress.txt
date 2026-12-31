@@ -5,6 +5,26 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2026-12-31] LIVEGANG · Anpassungen Elena + Verwaltung (Branches anpassungen-elena, verwaltung)
+--------------------------------------------------------------------------------
+- Branch anpassungen-elena: neue Fotos Elena und Marianne (elena-portraet.jpg, marianne-portraet.jpg), Elenas
+  Text und Geschichte des Ateliers, Navigation weicher, Etiketten je Zielgruppe, Zeilenumbrüche, Kreativwerkstatt
+  in der Kursliste mit Terminwahl und Kinderzahl, Abschnitt Kindergeburtstag (#geburtstage), Abmeldung 24 h,
+  «Stufenlos erreichbar».
+- Branch verwaltung: Gratis-Schnupperkurs je Mittwoch (Workshop.schnupper, hervorgehoben auf Startseite,
+  Kreativwerkstatt, Kursliste, WhatsApp), Datum eines Mittwochs per Klick verschieben, «Als Nächstes» zeigt
+  6 Wochen inkl. Kreativwerkstatt, Hinweise je Kursart, Anleitung als PDF (anleitung/).
+- Datenbank beim Livegang: alle Mittwoche schnupper: false. Event «Gratisschnupperkurs Kreativwerkstatt»
+  (7.4.2027) ist neu der Mittwoch 7.4. mit schnupper: true, Thema «Neue Technik kennenlernen und frei
+  gestalten», Event gelöscht, /kurse/gratisschnupperkurs-kreativwerkstatt leitet auf /kreativwerkstatt.
+  Beschreibungen neu: Kreativwerkstatt (k1, nach Elenas Text) und Kindergeburtstage (Preise, Dauer, Zvieri).
+- Geprüft: tsc, eslint, build mit umgestellter Kopie der Live-Daten (DATEN=datei), lokal Kursliste,
+  Kreativwerkstatt, Verwaltung (Schnupperkurs setzen und zurücknehmen speichert).
+
+OPEN (next): Restliche Angaben laut OFFEN.md. Adresse klären: Wolfensbergweg 9 oder Wolfensbergstrasse 9.
+Impressum «Gestaltung und Umsetzung». Kindergeburtstage zeigen in der Kursliste noch «Preis auf Anfrage».
+
+--------------------------------------------------------------------------------
 [2026-12-22] RÜCKMELDUNGEN ATELIER · Kategorien, Teams, Texte, Fotos, «Noch ergänzen»
 --------------------------------------------------------------------------------
 - Shop-Kategorien neu: Kartonage, Buchbinden, Genähtes (types, schema, werke.ts, vorlagen.ts, seed, Übernahme-
