@@ -142,7 +142,7 @@ export default async function StartPage() {
                 <div className="owners rv">
                   <div className="own">
                     <span className="own-av relative">
-                      <Bild bild={{ src: "/bilder/marianne.jpg" }} alt={t("marianneHolenstein")} sizes="64px" />
+                      <Bild bild={{ src: "/bilder/marianne-portraet.jpg" }} alt={t("marianneHolenstein")} sizes="64px" />
                     </span>
                     <span>
                       <b>{t("marianneHolenstein")}</b>
