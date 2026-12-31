@@ -38,10 +38,16 @@ export function Werkstatt() {
       titel={t("titel")}
       text={t("text")}
       aktion={
-        <button type="button" className="btn btn-tq btn-a" onClick={hinzu}>
-          <Ico n="plus" s={15} />
-          <span>{t("neu")}</span>
-        </button>
+        <>
+          <Link className="btn btn-ghost btn-a" href="/verwaltung/posts?werkstatt">
+            <Ico n="instagram" s={15} />
+            <span>{t("post")}</span>
+          </Link>
+          <button type="button" className="btn btn-tq btn-a" onClick={hinzu}>
+            <Ico n="plus" s={15} />
+            <span>{t("neu")}</span>
+          </button>
+        </>
       }
     >
       <div className="ws-g">

@@ -1818,6 +1818,8 @@
       "website": "Website",
       "startbild": "Startbild",
       "kontakt": "Kontakt",
+      "teilen": "Teilen",
+      "posts": "Posts",
       "ansehen": "Website ansehen",
       "einklappen": "Einklappen",
       "leiste": "Seitenleiste ein- oder ausklappen",
@@ -2068,7 +2070,10 @@
       "gibtsNicht": "Diesen Kurs gibt es nicht mehr.",
       "zurListe": "Zu allen Kursen",
       "vorschau": "So sieht die Kursseite aus",
-      "vorschauAnfrage": "So sieht die Kursseite aus. Auf der Website führt diese Art zur Anfrage oder zur Kreativwerkstatt."
+      "vorschauAnfrage": "So sieht die Kursseite aus. Auf der Website führt diese Art zur Anfrage oder zur Kreativwerkstatt.",
+      "posts": "Posts",
+      "postsErstellen": "Posts erstellen",
+      "postsNachSpeichern": "Nach dem Speichern kannst du hier Story und Beitrag für diesen Kurs erstellen."
     },
     "editor": {
       "vorschau": "Vorschau",
@@ -2370,7 +2375,8 @@
       "anTxt": "Mittwoch {datum} findet statt.",
       "name": "Mittwoch {datum}",
       "maxFehlt": "Bitte mindestens 1 Platz.",
-      "mi": "Mi"
+      "mi": "Mi",
+      "post": "Post erstellen"
     },
     "startbild": {
       "titel": "Startbild",
@@ -2471,6 +2477,65 @@
       "keinRecht": "Mit diesem Zugang kannst du die Website nicht bearbeiten. Melde dich mit einem anderen an.",
       "abmelden": "Abmelden",
       "zurWebsite": "Zur Website"
+    },
+    "posts": {
+      "titel": "Posts",
+      "text": "Bild wählen, Text anpassen, teilen. Für den WhatsApp-Status und Instagram.",
+      "quelle": "Wofür?",
+      "quelleFrei": "Frei gestalten",
+      "quelleWerkstatt": "Kreativwerkstatt",
+      "quelleKurse": "Kurse",
+      "entwurf": "{titel} (Entwurf)",
+      "quelleHilfe": "Text und Bild sind schon ausgefüllt. Du kannst alles ändern.",
+      "format": {
+        "wahl": "Format",
+        "story": "Story",
+        "storyInfo": "WhatsApp-Status, Instagram · 9:16",
+        "post": "Beitrag",
+        "postInfo": "Instagram · 4:5"
+      },
+      "vorlageTitel": "Vorlage",
+      "vorlage": {
+        "foto": "Foto",
+        "papier": "Papier",
+        "tuerkis": "Türkis"
+      },
+      "bildTitel": "Bild",
+      "eigenes": "Eigenes Foto",
+      "ausKurs": "Aus dem Kurs",
+      "ausAtelier": "Aus dem Atelier",
+      "bildNehmen": "Dieses Bild nehmen",
+      "zoom": "Grösse",
+      "ziehen": "Bild mit dem Finger oder der Maus verschieben. Ein Foto hierher ziehen setzt es ein.",
+      "textTitel": "Text",
+      "oben": "Oberzeile",
+      "obenPh": "z. B. Samstag, 9. Januar",
+      "titelFeld": "Titel",
+      "titelPh": "z. B. Buchbinden für *Anfänger*",
+      "textFeld": "Text",
+      "textPh": "z. B. 9 bis 12 Uhr · CHF 85",
+      "kursiv": "Mit *Sternchen* wird ein Wort kursiv und türkis.",
+      "teilen": "Teilen",
+      "laden": "Herunterladen",
+      "geladen": "Bild heruntergeladen",
+      "fehler": "Das Bild konnte nicht erstellt werden.",
+      "bildFehler": "Dieses Foto lässt sich nicht öffnen.",
+      "alt": "Vorschau: {titel}",
+      "laedt": "Vorschau wird vorbereitet",
+      "datum": "{wt}, {tag}. {monat}",
+      "werkstattOben": "Für Kinder · Jeden zweiten Mittwoch",
+      "werkstattTitel": "Kreativ*werkstatt*",
+      "werkstattText": "Nächste Mittwoche: {termine} · {von} bis {bis}",
+      "werkstattTextOhne": "{von} bis {bis} · Material und Zvieri inklusive",
+      "freiOben": "Kunst und Kreativ Atelier",
+      "freiTitel": "Hier wird gemalt, gebastelt und *ausprobiert*.",
+      "freiText": "Kurse für Kinder, Familien und Erwachsene in Degersheim.",
+      "marke": {
+        "atelier": "Atelier",
+        "tuerkis": "Türkis",
+        "web": "atelier-tuerkis.ch"
+      },
+      "datei": "atelier-tuerkis-{name}-{format}"
     }
   },
   "anmeldung": {

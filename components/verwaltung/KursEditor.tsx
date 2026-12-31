@@ -207,6 +207,15 @@ function Formular({ vorlage, istKopie }: { vorlage?: Course; istKopie: boolean }
                 <Ico n="vergroessern" s={15} />
                 <span>{ed("ganzeSeite")}</span>
               </button>
+              <VorschauLabel text={t("posts")} />
+              {neu ? (
+                <Hinweis ico="instagram">{t("postsNachSpeichern")}</Hinweis>
+              ) : (
+                <Link className="btn btn-tq btn-a btn-block" href={`/verwaltung/posts?kurs=${e.id}`}>
+                  <Ico n="instagram" s={15} />
+                  <span>{t("postsErstellen")}</span>
+                </Link>
+              )}
             </>
           }
         >

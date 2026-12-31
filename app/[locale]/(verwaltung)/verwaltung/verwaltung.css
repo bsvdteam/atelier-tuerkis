@@ -2,3 +2,4 @@
 @layer theme, components, utilities;
 @import "../../../../styles/verwaltung.css" layer(components);
 @import "../../../../styles/verwaltung-zusatz.css" layer(components);
+@import "../../../../styles/verwaltung-posts.css" layer(components);

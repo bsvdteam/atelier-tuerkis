@@ -40,6 +40,7 @@ export function Rahmen({ suchen, children }: { suchen: (q: string) => void; chil
         { href: "/verwaltung/kontakt", key: "kontakt", ico: "sonne" },
       ],
     },
+    { titel: "teilen", punkte: [{ href: "/verwaltung/posts", key: "posts", ico: "instagram" }] },
   ];
   const aktiv = (href: string) => (href === "/verwaltung" ? pfad === href : pfad.startsWith(href));
   const bereich = gruppen.flatMap((g) => g.punkte).find((p) => aktiv(p.href));
