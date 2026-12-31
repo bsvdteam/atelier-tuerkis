@@ -19,6 +19,17 @@ export async function kursKarten(filter?: (c: Course) => boolean): Promise<KursK
 }
 
 /** Sucht nach aktuellem oder früherem Slug. Vergangene Kurse bleiben über ihren Link erreichbar. */
+/** Kursliste: die Kreativwerkstatt steht mit jedem kommenden Termin da, nicht als eine Karte ohne Datum. */
+export async function kursKartenMitWerkstatt(): Promise<KursKarte[]> {
+  const [t, alle, { termine, einstellungen: e }] = await Promise.all([getTranslations("daten"), kurse(), werkstattTermine()]);
+  const liste = alle.flatMap((c) =>
+    c.kind === "werkstatt" && termine.length > 0
+      ? termine.map((w) => ({ ...c, id: `${c.id}-${w.id}`, date: w.date, t0: e.t0, t1: e.t1, total: w.total, booked: w.booked, desc: w.theme || c.desc }))
+      : [c],
+  );
+  return kurseSortieren(liste).map((c) => kursKarte(c, t));
+}
+
 export async function kursVonSlug(slug: string): Promise<Course | undefined> {
   const { courses } = await readStore();
   const offen = courses.filter((c) => c.status === "on" && hatDetailseite(c));

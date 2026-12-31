@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { KursListe, KursListeMitFilter } from "@/components/kurse/KursListe";
 import { rich } from "@/components/ui/rich";
 import { Texte } from "@/components/ui/Texte";
-import { kursKarten } from "@/lib/data/repo";
+import { kursKartenMitWerkstatt } from "@/lib/data/repo";
 import { KEIN_FILTER } from "@/lib/filter";
 import { seo } from "@/lib/seo";
 
@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function KursePage() {
-  const [t, karten] = await Promise.all([getTranslations("kurse"), kursKarten()]);
+  const [t, karten] = await Promise.all([getTranslations("kurse"), kursKartenMitWerkstatt()]);
   const monate = karten.filter((c) => c.dated).map((c) => c.monatName.split(" ")[0]);
   const von = monate[0];
   const bis = monate[monate.length - 1];

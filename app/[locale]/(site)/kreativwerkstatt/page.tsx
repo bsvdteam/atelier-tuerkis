@@ -38,9 +38,9 @@ export default async function KreativwerkstattPage() {
     ["palette", t("materialUndZvieriInklusive")],
   ];
   const ablauf = [
-    [e.t0, t("ankommen"), t("jackeAufhaengenSchuerzeAn")],
-    [plusMinuten(e.t0, 15), t("projektDesTages"), t("wirZeigenWieEs")],
-    [plusMinuten(e.t0, 90), t("zvieri"), t("einePauseMitFruechten")],
+    [e.t0, t("themaDesTages"), t("themaText")],
+    [plusMinuten(e.t0, 90), t("zvieri"), t("pauseText")],
+    [plusMinuten(e.t0, 105), t("freiesGestalten"), t("freiesGestaltenText")],
     [plusMinuten(e.t1, -15), t("aufraeumen"), t("gemeinsamDanachHoltIhr")],
   ];
   const preise = [
@@ -171,6 +171,8 @@ export default async function KreativwerkstattPage() {
           <Akkordeon
             className="rv"
             eintraege={[
+              { q: t("gehtEsUmsErgebnis"), a: t("gehtEsUmsErgebnisA") },
+              { q: t("vorkenntnisse"), a: t("vorkenntnisseA") },
               { q: t("mussMeinKindJeden"), a: t("neinJederNachmittagIst") },
               { q: t("wasSollMeinKind"), a: t("kleiderDieSchmutzigWerden") },
               { q: t("wasIstMitAllergien"), a: t("sagtEsUnsBei") },
