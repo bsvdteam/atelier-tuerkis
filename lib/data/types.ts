@@ -71,7 +71,7 @@ export type Hero = { auto: boolean; fixed: string; seasons: Season[] };
 
 export type PersonKey = "marianne" | "elena";
 export type PersonKontakt = { tel: string; mail: string };
-/** Kontakt der Website: Adresse, Instagram und je Inhaberin Nummer und E-Mail. Elenas Nummer gilt für alle WhatsApp-Knöpfe. */
+/** Kontakt der Website: Adresse, Instagram und je Atelierleiterin Nummer und E-Mail. Elenas Nummer gilt für alle WhatsApp-Knöpfe. */
 export type Contact = { addr: string; insta: string; personen: Record<PersonKey, PersonKontakt> };
 
 export type Store = {

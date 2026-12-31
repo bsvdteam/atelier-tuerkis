@@ -6,7 +6,7 @@ import { rich } from "@/components/ui/rich";
 import type { KontaktPerson } from "@/lib/kontakt";
 import { buildTelUrl, buildWhatsAppUrl } from "@/lib/whatsapp";
 
-/** Die Postkarte im Impressum mit Adresse und je Inhaberin Nummer und E-Mail zum Kopieren. */
+/** Die Postkarte im Impressum mit Adresse und je Atelierleiterin Nummer und E-Mail zum Kopieren. */
 export async function Visitenkarte({ adresse, personen, mails, wa }: { adresse: string; personen: KontaktPerson[]; mails: string[]; wa: string }) {
   const [t, th] = await Promise.all([getTranslations("recht"), getTranslations("huelle")]);
   const kopie = { text: t("kopieren"), fertig: t("kopiert") };

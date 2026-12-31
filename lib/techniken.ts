@@ -27,7 +27,7 @@ export const ART_FARBE: Record<KursArt, string> = {
   gruppe: "var(--color-kartonage)",
 };
 
-/** Die beiden Inhaberinnen (Kursleitung, Künstlerinnen). */
+/** Die beiden Atelierleiterinnen (Kursleitung, Künstlerinnen). */
 export const PERSONEN = [
   { id: 1, key: "marianne", name: "Marianne Holenstein", ini: "MH", photo: "/bilder/marianne-portraet.jpg" },
   { id: 2, key: "elena", name: "Elena Borlini", ini: "EB", photo: "/bilder/elena-portraet.jpg" },

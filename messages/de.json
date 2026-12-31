@@ -96,11 +96,11 @@
     "versand": "Abholung und Versand",
     "person": {
       "marianne": {
-        "rolle": "Inhaberin",
+        "rolle": "Atelierleiterin",
         "bio": "Nach 40 Jahren unterrichten auf verschiedenen Stufen der Volksschule widme ich mich nun meiner Leidenschaft fürs kreative Arbeiten. Ich liebe es, mich mit Materialien zu umgeben und neue Techniken auszuprobieren. Kinder und Erwachsene für eine gestalterische Arbeit anzuregen, bereitet mir grosse Freude."
       },
       "elena": {
-        "rolle": "Inhaberin",
+        "rolle": "Atelierleiterin",
         "bio": "Ich bin Kindergärtnerin und begleite seit vielen Jahren Kinder, deren Familiensprache nicht Deutsch ist, beim Erlernen der deutschen Sprache. Kreativität bedeutet für mich Freiheit, Lebendigkeit und Eigenverantwortung. Im Atelier möchte ich Menschen jeden Alters einen Raum bieten, in dem sie experimentieren und ihre eigene Kreativität entdecken können."
       }
     }
@@ -460,9 +460,10 @@
     "dasAtelier": "Das Atelier",
     "unserAtelierIstEin": "Unser Atelier ist ein heller Raum mit grossen Tischen. Hier binden, schöpfen, drucken und basteln Kinder und Erwachsene, meistens in kleinen Gruppen.",
     "marianneHolenstein": "Marianne Holenstein",
-    "inhaberinBuchbindenUndPapier": "Inhaberin · Buchbinden und Papier",
+    "atelierleiterin": "Atelierleiterin",
+    "buchbindenUndPapier": "Buchbinden und Papier",
     "elenaBorlini": "Elena Borlini",
-    "inhaberinStempelnUndPapierschoepfen": "Inhaberin · Stempeln und Papierschöpfen",
+    "stempelnUndPapierschoepfen": "Stempeln und Papierschöpfen",
     "mehrUeberUns": "Mehr über uns",
     "druckenMitFarbeUnd": "Drucken mit Farbe und Rolle",
     "dieTuerkiseWand": "Die türkise Wand",
@@ -1071,10 +1072,10 @@
     ],
     "geschichteZitat": "Atelier Türkis ist für uns mehr als ein Kreativraum. Es ist ein lebendiger Ort, an dem Menschen zusammenkommen, ihre Kreativität entdecken, sich inspirieren lassen und eigene Spuren hinterlassen dürfen.",
     "menschen": "Menschen",
-    "dieInhaberinnen": "Die Inhaberinnen",
+    "dieAtelierleiterinnen": "Die Atelierleiterinnen",
     "wirLeitenDieKurse": "Wir leiten die Kurse selbst und sind fast immer im Atelier.",
     "ganzeGeschichte": "Ganze Geschichte",
-    "inhaberin": "Inhaberin",
+    "atelierleiterin": "Atelierleiterin",
     "ganzeGeschichteLesen": "Ganze Geschichte lesen",
     "schliessen": "Schliessen",
     "kurseAnsehen": "Kurse ansehen",
@@ -1828,7 +1829,7 @@
         "werkstatt": "Mittwoch"
       }
     },
-    "person": "Inhaberin",
+    "person": "Atelierleiterin",
     "stand": {
       "speichert": "Speichert",
       "gespeichert": "Alles gespeichert",

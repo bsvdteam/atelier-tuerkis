@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { AtelierGeschichte } from "@/components/atelier/AtelierGeschichte";
-import { Inhaberinnen } from "@/components/atelier/Inhaberinnen";
+import { Atelierleiterinnen } from "@/components/atelier/Atelierleiterinnen";
 import { Bild } from "@/components/ui/Bild";
 import { Ico } from "@/components/ui/Ico";
 import { KontaktLeute } from "@/components/ui/KontaktLeute";
@@ -80,10 +80,10 @@ export default async function AtelierPage() {
                 <i />
                 {t("menschen")}
               </span>
-              <h2 className="serif h2 rv">{t("dieInhaberinnen")}</h2>
+              <h2 className="serif h2 rv">{t("dieAtelierleiterinnen")}</h2>
               <p className="mute rv">{t("wirLeitenDieKurse")}</p>
             </div>
-            <Inhaberinnen
+            <Atelierleiterinnen
               wa={waHallo}
               kontakte={Object.fromEntries(k.personen.map((p) => [p.key, { tel: p.tel, mail: p.mail, wa: p.tel ? buildWhatsAppUrl(p.tel, th("waHallo")) : waHallo }]))}
             />

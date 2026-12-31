@@ -26,11 +26,11 @@ const KOENNEN = {
 } as const;
 
 type Person = (typeof PERSONEN)[number];
-/** Nummer, E-Mail und WhatsApp-Link (eigene Nummer, sonst die des Ateliers) je Inhaberin. */
+/** Nummer, E-Mail und WhatsApp-Link (eigene Nummer, sonst die des Ateliers) je Atelierleiterin. */
 type Erreichbar = { tel: string; mail: string; wa: string };
 
-/** Die beiden Inhaberinnen als Porträtkarten, die ganze Geschichte öffnet sich als Dialog. */
-export function Inhaberinnen({ wa, kontakte }: { wa: string; kontakte: Partial<Record<PersonKey, Erreichbar>> }) {
+/** Die beiden Atelierleiterinnen als Porträtkarten, die ganze Geschichte öffnet sich als Dialog. */
+export function Atelierleiterinnen({ wa, kontakte }: { wa: string; kontakte: Partial<Record<PersonKey, Erreichbar>> }) {
   const t = useTranslations("atelier");
   const [offen, setOffen] = useState<Person | null>(null);
   return (
@@ -91,7 +91,7 @@ function Rolle({ p }: { p: Person }) {
     <span className="dc-role">
       <b>{`0${p.id}`}</b>
       <i />
-      {t("inhaberin")}
+      {t("atelierleiterin")}
     </span>
   );
 }

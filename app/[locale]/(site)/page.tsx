@@ -148,7 +148,8 @@ export default async function StartPage() {
                     </span>
                     <span>
                       <b>{t("marianneHolenstein")}</b>
-                      <span>{t("inhaberinBuchbindenUndPapier")}</span>
+                      <span className="own-r">{t("atelierleiterin")}</span>
+                      <span className="own-r">{t("buchbindenUndPapier")}</span>
                     </span>
                   </div>
                   <div className="own">
@@ -157,7 +158,8 @@ export default async function StartPage() {
                     </span>
                     <span>
                       <b>{t("elenaBorlini")}</b>
-                      <span>{t("inhaberinStempelnUndPapierschoepfen")}</span>
+                      <span className="own-r">{t("atelierleiterin")}</span>
+                      <span className="own-r">{t("stempelnUndPapierschoepfen")}</span>
                     </span>
                   </div>
                 </div>
