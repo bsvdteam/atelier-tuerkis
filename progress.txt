@@ -5,6 +5,23 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2027-01-02] VERWALTUNG · Bilder vom Handy hochladen (Branch anpassungen-elena, ba18d97)
+--------------------------------------------------------------------------------
+- Fehler vom iPhone: «Dieses Bild konnten wir nicht lesen» beim Titelbild eines Kurses. Ursache:
+  lib/client/hochladen.ts verkleinerte mit createImageBitmap(…, { imageOrientation: "from-image" }),
+  das Safari erst ab iOS 16 kennt (iOS 15: TypeError, iOS 14: gar kein createImageBitmap).
+- Jetzt Rückfall auf ein <img> (Object-URL, decode), wenn createImageBitmap fehlt oder scheitert.
+  Gilt für Kursbilder, Produkte und Startbild (alle über bildHochladen). Keine Datenbank-Änderung.
+- Geprüft: tsc, eslint, build; iOS-Simulator (iOS 26, Safari, Foto aus der Mediathek, DATEN=datei)
+  lädt hoch und verkleinert auf 2400 px; im Browser iOS 14 und iOS 15 nachgestellt: Hochladen klappt.
+
+OPEN (next): Hochladen auf dem echten iPhone prüfen (falls es dort iOS 16+ hat und trotzdem scheitert:
+iOS-Version erfragen, Ursache liegt dann woanders). Posts auf einem echten Handy testen (Teilen an
+WhatsApp/Instagram). Restliche Angaben laut OFFEN.md. Adresse klären: Wolfensbergweg 9 oder
+Wolfensbergstrasse 9. Impressum «Gestaltung und Umsetzung». Kindergeburtstage zeigen in der Kursliste
+noch «Preis auf Anfrage».
+
+--------------------------------------------------------------------------------
 [2027-01-02] LIVEGANG · Kursliste «Nächster» (Branch anpassungen-elena, ace3cc1)
 --------------------------------------------------------------------------------
 - Kursliste: klein «Nächster» über dem Datum der Kreativwerkstatt (nur wenn es weitere Termine gibt),
