@@ -5,6 +5,20 @@ Am Ende jeder Session neuen Block oben anhängen. Alte Blöcke nicht editieren.
 ================================================================================
 
 --------------------------------------------------------------------------------
+[2027-01-02] LIVEGANG · Kursliste «Nächster» (Branch anpassungen-elena, ace3cc1)
+--------------------------------------------------------------------------------
+- Kursliste: klein «Nächster» über dem Datum der Kreativwerkstatt (nur wenn es weitere Termine gibt),
+  Handy: «Nächste Termine» mit Abstand zum Knopf. main per Fast-Forward auf ace3cc1.
+- Stand danach: alle Branches (anpassungen-elena, verwaltung, claude/mobil-c96303) sind in main, keine offene
+  Arbeit in den Worktrees. Verwaltung inkl. Posts war schon live (56d4a05). Keine Datenbank-Änderung.
+- Geprüft: tsc, eslint, build, start:lokal mit echten Daten: 25 Sitemap-Seiten 200, alle Verwaltungsseiten
+  200, Konsole ohne Fehler; Kursliste Desktop und Handy angesehen.
+
+OPEN (next): Posts auf einem echten Handy testen (Teilen an WhatsApp/Instagram). Restliche Angaben laut
+OFFEN.md. Adresse klären: Wolfensbergweg 9 oder Wolfensbergstrasse 9. Impressum «Gestaltung und Umsetzung».
+Kindergeburtstage zeigen in der Kursliste noch «Preis auf Anfrage».
+
+--------------------------------------------------------------------------------
 [2026-12-31] KREATIVWERKSTATT · Schnupper-Karte, Zeitleiste und Kalenderblätter
 --------------------------------------------------------------------------------
 - /kreativwerkstatt: Der Gratis-Schnupperkurs im Kopf ist jetzt eine Karte mit Kalenderblatt (Tag, Monat),
