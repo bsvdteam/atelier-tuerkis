@@ -26,7 +26,7 @@ export async function kursKartenMitWerkstatt(): Promise<KursKarte[]> {
     c.kind === "werkstatt" && naechster ? { ...c, date: naechster.date, t0: e.t0, t1: e.t1, total: naechster.total, booked: naechster.booked } : c,
   );
   return kurseSortieren(liste).map((c) =>
-    c.kind === "werkstatt" && naechster ? { ...kursKarte(c, t), termine: termine.map(werkstattTermin), rhythmus: t("rhythmus") } : kursKarte(c, t),
+    c.kind === "werkstatt" && naechster ? { ...kursKarte(c, t), termine: termine.map(werkstattTermin), rhythmus: t("rhythmus"), naechster: termine.length > 1 ? t("naechster") : undefined } : kursKarte(c, t),
   );
 }
 

@@ -792,6 +792,11 @@ html[data-theme="tuerkis"] .tq-bg b {
   .s-kurse .row .date b {
     font-size: 30px;
   }
+  .s-kurse .row .date-l {
+    left: 50%;
+    bottom: calc(100% + 4px);
+    transform: translateX(-50%);
+  }
   .s-kurse .row .date-s {
     font-size: 10px;
     line-height: 1.3;

@@ -10,6 +10,7 @@
     "mitPausen": "mit Pausen",
     "termin": "Termin",
     "rhythmus": "Jeden zweiten Mittwoch",
+    "naechster": "Nächster",
     "vonBis": "{von} bis {bis}",
     "beginn": "Beginn {zeit}",
     "stunden": "{n, plural, =1 {1 Stunde} other {{text} Stunden}}",

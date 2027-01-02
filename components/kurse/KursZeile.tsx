@@ -21,6 +21,7 @@ export function KursZeile({ c }: { c: KursKarte }) {
       <span className="date">
         {c.dated ? (
           <>
+            {c.naechster && <span className="date-l">{c.naechster}</span>}
             <b className="serif">{c.day}</b>
             <span className="date-s">
               <span>{c.wd}</span>

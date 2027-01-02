@@ -121,6 +121,8 @@ export type KursKarte = {
   termine?: WerkstattTermin[];
   /** Nur Kreativwerkstatt in der Kursliste: "Jeden zweiten Mittwoch" statt der Technik */
   rhythmus?: string;
+  /** Nur Kreativwerkstatt in der Kursliste: «Nächster» über dem Datum, es gibt weitere Termine */
+  naechster?: string;
 };
 
 export function kursKarte(c: Course, t: T): KursKarte {
